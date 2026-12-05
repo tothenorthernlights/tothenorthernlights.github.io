@@ -1,0 +1,962 @@
+<style>
+  .py-301-practice-container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 1rem 0 4rem;
+    font-family:
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      sans-serif;
+    color: #e2e8f0;
+  }
+  .py-301-practice-header {
+    background: linear-gradient(
+      135deg,
+      rgba(56, 189, 248, 0.12),
+      rgba(16, 185, 129, 0.08)
+    );
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 16px;
+    padding: 1.75rem 2rem;
+    margin-bottom: 2.25rem;
+  }
+  .py-301-practice-header h1 {
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: #f8fafc;
+    margin: 0 0 0.75rem 0;
+    letter-spacing: -0.02em;
+  }
+  .py-301-practice-rule {
+    background: rgba(245, 158, 11, 0.12);
+    border-left: 4px solid #f59e0b;
+    padding: 0.85rem 1.15rem;
+    border-radius: 0 10px 10px 0;
+    font-size: 1.05rem;
+    color: #fef3c7;
+    margin: 0;
+  }
+  .py-301-practice-rule code {
+    background: rgba(0, 0, 0, 0.35);
+    padding: 0.15rem 0.45rem;
+    border-radius: 6px;
+    color: #fcd34d;
+    font-weight: 600;
+  }
+  .py-301-question-card {
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    border-left: 5px solid #38bdf8;
+    border-radius: 14px;
+    padding: 1.75rem 2rem;
+    margin-bottom: 1.75rem;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+    transition:
+      transform 0.18s ease,
+      border-color 0.18s ease,
+      box-shadow 0.18s ease;
+  }
+  .py-301-question-card:hover {
+    border-color: #334155;
+    border-left-color: #7dd3fc;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px -5px rgba(0, 0, 0, 0.55);
+  }
+  .py-301-q-top {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 0.9rem;
+  }
+  .py-301-q-badge {
+    background: rgba(56, 189, 248, 0.16);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    font-size: 0.85rem;
+    font-weight: 800;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .py-301-q-topic {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #94a3b8;
+  }
+  .py-301-q-prompt {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.6;
+    color: #f8fafc;
+    margin: 0 0 1.15rem 0;
+  }
+  .py-301-q-prompt code {
+    background: #1e293b;
+    color: #7dd3fc;
+    padding: 0.2rem 0.5rem;
+    border-radius: 6px;
+    font-size: 1.1rem;
+    border: 1px solid #334155;
+  }
+  .py-301-prompt-code {
+    background: #020617;
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+    padding: 0.9rem 1.1rem;
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: #f8fafc;
+    overflow-x: auto;
+    margin: 0.85rem 0 0 0;
+  }
+  .py-301-expected-box {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    background: #020617;
+    border: 1px dashed #334155;
+    border-radius: 10px;
+    padding: 0.85rem 1.15rem;
+    margin-bottom: 1.35rem;
+  }
+  .py-301-expected-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #64748b;
+  }
+  .py-301-expected-output {
+    font-family:
+      ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #34d399;
+    background: rgba(16, 185, 129, 0.1);
+    padding: 0.25rem 0.65rem;
+    border-radius: 6px;
+  }
+  .py-301-help-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  details.py-301-clue-box,
+  details.py-301-answer-box {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #1e293b;
+    background: rgba(15, 23, 42, 0.6);
+  }
+  details.py-301-clue-box summary,
+  details.py-301-answer-box summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.8rem 1.1rem;
+    font-size: 0.98rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+    transition: background 0.15s ease;
+  }
+  details.py-301-clue-box summary::-webkit-details-marker,
+  details.py-301-answer-box summary::-webkit-details-marker {
+    display: none;
+  }
+  details.py-301-clue-box summary {
+    color: #fbbf24;
+    background: rgba(245, 158, 11, 0.08);
+  }
+  details.py-301-clue-box summary:hover {
+    background: rgba(245, 158, 11, 0.15);
+  }
+  details.py-301-answer-box summary {
+    color: #34d399;
+    background: rgba(16, 185, 129, 0.08);
+  }
+  details.py-301-answer-box summary:hover {
+    background: rgba(16, 185, 129, 0.15);
+  }
+  details.py-301-clue-box summary::after,
+  details.py-301-answer-box summary::after {
+    content: "Click to reveal";
+    font-size: 0.8rem;
+    font-weight: 500;
+    opacity: 0.75;
+  }
+  details.py-301-clue-box[open] summary::after,
+  details.py-301-answer-box[open] summary::after {
+    content: "Hide";
+  }
+  .py-301-drawer-content {
+    padding: 1.1rem 1.25rem;
+    border-top: 1px solid #1e293b;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #cbd5e1;
+    background: #090d16;
+  }
+  .py-301-drawer-content pre {
+    background: #020617;
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+    padding: 0.9rem 1.1rem;
+    font-size: 1.05rem;
+    color: #f8fafc;
+    overflow-x: auto;
+    margin: 0 0 0.85rem 0;
+  }
+  .py-301-drawer-content code {
+    background: #1e293b;
+    color: #e2e8f0;
+    padding: 0.15rem 0.4rem;
+    border-radius: 5px;
+    font-size: 0.95rem;
+  }
+  .py-301-lesson-ref {
+    display: inline-block;
+    margin-top: 0.35rem;
+    font-size: 0.9rem;
+    color: #93c5fd;
+    background: rgba(59, 130, 246, 0.12);
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    padding: 0.3rem 0.7rem;
+    border-radius: 6px;
+  }
+</style>
+
+<main class="py-301-practice-container">
+  <header class="py-301-practice-header">
+    <h1>Practice: Conditions (if, elif, else)</h1>
+    <p class="py-301-practice-rule">
+      <span
+        ><strong>Rule:</strong> Use only <code>if</code>, <code>elif</code>,
+        <code>else</code>, the comparison symbols, and <code>and</code>,
+        <code>or</code>, <code>not</code>. No <code>input()</code> and no maths.
+        You <strong>MUST</strong> print <strong>EXACTLY</strong> what each
+        question asks for.</span
+      >
+    </p>
+  </header>
+
+  <!-- Q1 -->
+  <article class="py-301-question-card">
+    <div class="py-301-q-top">
+      <span class="py-301-q-badge">Question 01</span
+      ><span class="py-301-q-topic">Asking a question</span>
+    </div>
+    <p class="py-301-q-prompt">
+      Create a variable <code>score = 50</code> and print whether
+      <code>score</code> is equal to <code>50</code>. Print only the answer.
+    </p>
+    <div class="py-301-expected-box">
+      <span class="py-301-expected-label">Expected Output</span
+      ><span class="py-301-expected-output">True</span>
+    </div>
+    <div class="py-301-help-actions">
+      <details class="py-301-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-301-drawer-content">
+          A condition on its own gives back <code>True</code> or
+          <code>False</code>. Put the question inside <code>print()</code>.
+          Remember that asking “is it equal?” takes two equals signs.
+        </div>
+      </details>
+      <details class="py-301-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-301-drawer-content">
+          <pre>
+score = 50
+print(score == 50)</pre
+          >
+          <p>
+            <code>==</code> asks a question and gives <code>True</code>, while a
+            single <code>=</code> would only store a value.
+          </p>
+          <span class="py-301-lesson-ref"
+            >📖 Review in lesson: Section 1 (What is a condition?) &amp; Section
+            2 (The question-asking symbols)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+
+  <!-- Q2 -->
+  <article class="py-301-question-card">
+    <div class="py-301-q-top">
+      <span class="py-301-q-badge">Question 02</span
+      ><span class="py-301-q-topic">Not equal</span>
+    </div>
+    <p class="py-301-q-prompt">
+      Create a variable <code>colour = "red"</code> and print whether
+      <code>colour</code> is <em>not</em> equal to <code>"red"</code>.
+    </p>
+    <div class="py-301-expected-box">
+      <span class="py-301-expected-label">Expected Output</span
+      ><span class="py-301-expected-output">False</span>
+    </div>
+    <div class="py-301-help-actions">
+      <details class="py-301-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-301-drawer-content">
+          The symbol for “is not equal to” is an exclamation mark followed by an
+          equals sign.
+        </div>
+      </details>
+      <details class="py-301-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-301-drawer-content">
+          <pre>
+colour = "red"
+print(colour != "red")</pre
+          >
+          <p>
+            The colour <em>is</em> red, so asking “is it different from red?”
+            gives <code>False</code>.
+          </p>
+          <span class="py-301-lesson-ref"
+            >📖 Review in lesson: Section 2 (The question-asking symbols)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+
+  <!-- Q3 -->
+  <article class="py-301-question-card">
+    <div class="py-301-q-top">
+      <span class="py-301-q-badge">Question 03</span
+      ><span class="py-301-q-topic">Greater and less</span>
+    </div>
+    <p class="py-301-q-prompt">
+      Create a variable <code>temperature = 25</code>. On the first line, print
+      whether it is greater than <code>30</code>. On the second line, print
+      whether it is less than <code>30</code>.
+    </p>
+    <div class="py-301-expected-box">
+      <span class="py-301-expected-label">Expected Output</span
+      ><span class="py-301-expected-output">False<br />True</span>
+    </div>
+    <div class="py-301-help-actions">
+      <details class="py-301-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-301-drawer-content">
+          You need two separate <code>print()</code> lines, one using
+          <code>&gt;</code> and one using <code>&lt;</code>.
+        </div>
+      </details>
+      <details class="py-301-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-301-drawer-content">
+          <pre>
+temperature = 25
+print(temperature &gt; 30)
+print(temperature &lt; 30)</pre
+          >
+          <p>
+            25 is not greater than 30 (<code>False</code>), but it is less than
+            30 (<code>True</code>).
+          </p>
+          <span class="py-301-lesson-ref"
+            >📖 Review in lesson: Section 2 (The question-asking symbols)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+
+  <!-- Q4 -->
+  <article class="py-301-question-card">
+    <div class="py-301-q-top">
+      <span class="py-301-q-badge">Question 04</span
+      ><span class="py-301-q-topic">A simple if</span>
+    </div>
+    <p class="py-301-q-prompt">
+      Create a variable <code>height = 130</code>. Using an <code>if</code>,
+      print <code>Welcome aboard!</code> only when <code>height</code> is at
+      least <code>120</code>.
+    </p>
+    <div class="py-301-expected-box">
+      <span class="py-301-expected-label">Expected Output</span
+      ><span class="py-301-expected-output">Welcome aboard!</span>
+    </div>
+    <div class="py-301-help-actions">
+      <details class="py-301-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-301-drawer-content">
+          “At least 120” means 120 or more. Don’t forget the colon after the
+          condition, and indent the <code>print()</code> line.
+        </div>
+      </details>
+      <details class="py-301-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-301-drawer-content">
+          <pre>
+height = 130
+if height &gt;= 120:
+    print("Welcome aboard!")</pre
+          >
+          <p>The condition is <code>True</code>, so the indented line runs.</p>
+          <span class="py-301-lesson-ref"
+            >📖 Review in lesson: Section 5 (A simple if)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+
+  <!-- Q5 -->
+  <article class="py-301-question-card">
+    <div class="py-301-q-top">
+      <span class="py-301-q-badge">Question 05</span
+      ><span class="py-301-q-topic">The skipped line</span>
+    </div>
+    <p class="py-301-q-prompt">
+      Create a variable <code>height = 100</code>. Print
+      <code>Welcome aboard!</code> only when <code>height</code> is at least
+      <code>120</code>. After that, always print <code>Enjoy the park!</code>,
+      whatever the height is.
+    </p>
+    <div class="py-301-expected-box">
+      <span class="py-301-expected-label">Expected Output</span
+      ><span class="py-301-expected-output">Enjoy the park!</span>
+    </div>
+    <div class="py-301-help-actions">
+      <details class="py-301-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-301-drawer-content">
+          Only the indented line belongs to the <code>if</code>. A line that is
+          <strong>not</strong> indented always runs.
+        </div>
+      </details>
+      <details class="py-301-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-301-drawer-content">
+          <pre>
+height = 100
+if height &gt;= 120:
+    print("Welcome aboard!")
+print("Enjoy the park!")</pre
+          >
+          <p>
+            100 is not at least 120, so the indented line is skipped. The last
+            line has no indentation, so it is outside the <code>if</code> and
+            still runs.
+          </p>
+          <span class="py-301-lesson-ref"
+            >📖 Review in lesson: Section 5 (A simple if)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+
+  <!-- Q6 -->
+  <article class="py-301-question-card">
+    <div class="py-301-q-top">
+      <span class="py-301-q-badge">Question 06</span
+      ><span class="py-301-q-topic">Two outcomes</span>
+    </div>
+    <p class="py-301-q-prompt">
+      Create a variable <code>lights = "off"</code>. If it is equal to
+      <code>"on"</code>, print <code>Bright room</code>. Otherwise, print
+      <code>Dark room</code>.
+    </p>
+    <div class="py-301-expected-box">
+      <span class="py-301-expected-label">Expected Output</span
+      ><span class="py-301-expected-output">Dark room</span>
+    </div>
+    <div class="py-301-help-actions">
+      <details class="py-301-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-301-drawer-content">
+          There are exactly two outcomes, so use <code>if</code> and
+          <code>else</code>. The <code>else</code> has no condition, only a
+          colon.
+        </div>
+      </details>
+      <details class="py-301-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-301-drawer-content">
+          <pre>
+lights = "off"
+if lights == "on":
+    print("Bright room")
+else:
+    print("Dark room")</pre
+          >
+          <p>
+            <code>"off"</code> is not equal to <code>"on"</code>, so the
+            <code>if</code> is skipped and the <code>else</code> catches it.
+          </p>
+          <span class="py-301-lesson-ref"
+            >📖 Review in lesson: Section 6 (if / else)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+
+  <!-- Q7 -->
+  <article class="py-301-question-card">
+    <div class="py-301-q-top">
+      <span class="py-301-q-badge">Question 07</span
+      ><span class="py-301-q-topic">Staff-only door</span>
+    </div>
+    <p class="py-301-q-prompt">
+      Create a variable <code>password = "rocket"</code>. Use <code>!=</code> in
+      your condition: if the password is <em>not</em> <code>"rocket"</code>,
+      print <code>Access denied</code>, otherwise print
+      <code>Access granted</code>.
+    </p>
+    <div class="py-301-expected-box">
+      <span class="py-301-expected-label">Expected Output</span
+      ><span class="py-301-expected-output">Access granted</span>
+    </div>
+    <div class="py-301-help-actions">
+      <details class="py-301-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-301-drawer-content">
+          The <code>if</code> block is for the “not equal” case, so the good
+          news goes in the <code>else</code>.
+        </div>
+      </details>
+      <details class="py-301-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-301-drawer-content">
+          <pre>
+password = "rocket"
+if password != "rocket":
+    print("Access denied")
+else:
+    print("Access granted")</pre
+          >
+          <p>
+            The password is exactly <code>"rocket"</code>, so
+            <code>!=</code> gives <code>False</code>, the <code>if</code> is
+            skipped, and the <code>else</code> prints.
+          </p>
+          <span class="py-301-lesson-ref"
+            >📖 Review in lesson: Section 2 (!=) &amp; Section 6 (if /
+            else)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+
+  <!-- Q8 -->
+  <article class="py-301-question-card">
+    <div class="py-301-q-top">
+      <span class="py-301-q-badge">Question 08</span
+      ><span class="py-301-q-topic">Both must be true</span>
+    </div>
+    <p class="py-301-q-prompt">
+      Create a variable <code>age = 15</code>. If <code>age</code> is at least
+      <code>13</code> <strong>and</strong> at most <code>19</code>, print
+      <code>Teen</code>. Otherwise, print <code>Not a teen</code>.
+    </p>
+    <div class="py-301-expected-box">
+      <span class="py-301-expected-label">Expected Output</span
+      ><span class="py-301-expected-output">Teen</span>
+    </div>
+    <div class="py-301-help-actions">
+      <details class="py-301-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-301-drawer-content">
+          Write two questions, <code>age &gt;= 13</code> and
+          <code>age &lt;= 19</code>, and join them with the word
+          <code>and</code>.
+        </div>
+      </details>
+      <details class="py-301-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-301-drawer-content">
+          <pre>
+age = 15
+if age &gt;= 13 and age &lt;= 19:
+    print("Teen")
+else:
+    print("Not a teen")</pre
+          >
+          <p>
+            <code>and</code> needs both sides to be <code>True</code>. Both are
+            true for 15.
+          </p>
+          <span class="py-301-lesson-ref"
+            >📖 Review in lesson: Section 3 (and, or, not)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+
+  <!-- Q9 -->
+  <article class="py-301-question-card">
+    <div class="py-301-q-top">
+      <span class="py-301-q-badge">Question 09</span
+      ><span class="py-301-q-topic">One is enough</span>
+    </div>
+    <p class="py-301-q-prompt">
+      Create a variable <code>day = "Sunday"</code>. If the day is
+      <code>"Saturday"</code> <strong>or</strong> <code>"Sunday"</code>, print
+      <code>Weekend</code>. Otherwise, print <code>Weekday</code>.
+    </p>
+    <div class="py-301-expected-box">
+      <span class="py-301-expected-label">Expected Output</span
+      ><span class="py-301-expected-output">Weekend</span>
+    </div>
+    <div class="py-301-help-actions">
+      <details class="py-301-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-301-drawer-content">
+          Each side of <code>or</code> must be a full question. Writing
+          <code>day == "Saturday" or "Sunday"</code> is a common mistake, so
+          repeat <code>day ==</code> on both sides.
+        </div>
+      </details>
+      <details class="py-301-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-301-drawer-content">
+          <pre>
+day = "Sunday"
+if day == "Saturday" or day == "Sunday":
+    print("Weekend")
+else:
+    print("Weekday")</pre
+          >
+          <p>
+            <code>or</code> needs only one side to be <code>True</code>. The
+            first is <code>False</code>, the second is <code>True</code>, so the
+            whole thing is <code>True</code>.
+          </p>
+          <span class="py-301-lesson-ref"
+            >📖 Review in lesson: Section 3 (and, or, not)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+
+  <!-- Q10 -->
+  <article class="py-301-question-card">
+    <div class="py-301-q-top">
+      <span class="py-301-q-badge">Question 10</span
+      ><span class="py-301-q-topic">Flipping the answer</span>
+    </div>
+    <p class="py-301-q-prompt">
+      Create a variable <code>raining = False</code>. Using <code>not</code>,
+      print <code>Go outside</code> when it is <strong>not</strong> raining.
+      Otherwise, print <code>Stay inside</code>.
+    </p>
+    <div class="py-301-expected-box">
+      <span class="py-301-expected-label">Expected Output</span
+      ><span class="py-301-expected-output">Go outside</span>
+    </div>
+    <div class="py-301-help-actions">
+      <details class="py-301-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-301-drawer-content">
+          <code>not</code> flips <code>True</code> into <code>False</code> and
+          <code>False</code> into <code>True</code>. Remember that Python spells
+          it as a word, not <code>!</code>.
+        </div>
+      </details>
+      <details class="py-301-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-301-drawer-content">
+          <pre>
+raining = False
+if not raining:
+    print("Go outside")
+else:
+    print("Stay inside")</pre
+          >
+          <p>
+            <code>raining</code> is <code>False</code>, <code>not</code> flips
+            it to <code>True</code>, so the <code>if</code> block runs.
+          </p>
+          <span class="py-301-lesson-ref"
+            >📖 Review in lesson: Section 3 (and, or, not)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+
+  <!-- Q11 -->
+  <article class="py-301-question-card">
+    <div class="py-301-q-top">
+      <span class="py-301-q-badge">Question 11</span
+      ><span class="py-301-q-topic">Report card</span>
+    </div>
+    <p class="py-301-q-prompt">
+      Create a variable <code>score = 65</code>. Print <code>A</code> for 80 or
+      more, <code>B</code> for 60 or more, <code>C</code> for 40 or more, and
+      <code>F</code> for anything lower.
+    </p>
+    <div class="py-301-expected-box">
+      <span class="py-301-expected-label">Expected Output</span
+      ><span class="py-301-expected-output">B</span>
+    </div>
+    <div class="py-301-help-actions">
+      <details class="py-301-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-301-drawer-content">
+          Four outcomes means <code>if</code>, two <code>elif</code>s, and an
+          <code>else</code>. Start with the highest grade and work down.
+        </div>
+      </details>
+      <details class="py-301-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-301-drawer-content">
+          <pre>
+score = 65
+if score &gt;= 80:
+    print("A")
+elif score &gt;= 60:
+    print("B")
+elif score &gt;= 40:
+    print("C")
+else:
+    print("F")</pre
+          >
+          <p>
+            65 fails the first check, passes the second, and Python stops there,
+            so it prints <code>B</code>.
+          </p>
+          <span class="py-301-lesson-ref"
+            >📖 Review in lesson: Section 7 (elif)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+
+  <!-- Q12 -->
+  <article class="py-301-question-card">
+    <div class="py-301-q-top">
+      <span class="py-301-q-badge">Question 12</span
+      ><span class="py-301-q-topic">The ticket booth bug</span>
+    </div>
+    <div class="py-301-q-prompt">
+      This code prints <code>Adult ticket</code> for a 3-year-old, who should
+      get <code>Free entry</code>. Rewrite it so it prints exactly the expected
+      output. Change the <strong>order</strong> only.
+      <pre class="py-301-prompt-code">
+age = 3
+if age &lt; 60:
+    print("Adult ticket")
+elif age &lt; 18:
+    print("Child ticket")
+elif age &lt; 5:
+    print("Free entry")
+else:
+    print("Senior ticket")</pre
+      >
+    </div>
+    <div class="py-301-expected-box">
+      <span class="py-301-expected-label">Expected Output</span
+      ><span class="py-301-expected-output">Free entry</span>
+    </div>
+    <div class="py-301-help-actions">
+      <details class="py-301-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-301-drawer-content">
+          Python stops at the first <code>True</code> condition.
+          <code>age &lt; 60</code> is true for almost everyone, so it catches
+          the child before the narrow checks get a turn.
+        </div>
+      </details>
+      <details class="py-301-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-301-drawer-content">
+          <pre>
+age = 3
+if age &lt; 5:
+    print("Free entry")
+elif age &lt; 18:
+    print("Child ticket")
+elif age &lt; 60:
+    print("Adult ticket")
+else:
+    print("Senior ticket")</pre
+          >
+          <p>
+            Go from the narrowest condition to the widest, so each person is
+            caught by the right check.
+          </p>
+          <span class="py-301-lesson-ref"
+            >📖 Review in lesson: Section 7 (elif, “order matters”)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+
+  <!-- Q13 -->
+  <article class="py-301-question-card">
+    <div class="py-301-q-top">
+      <span class="py-301-q-badge">Question 13</span
+      ><span class="py-301-q-topic">No else needed</span>
+    </div>
+    <p class="py-301-q-prompt">
+      Create a variable <code>score = 40</code>. Print
+      <code>Gold prize</code> for 90 or more, <code>Silver prize</code> for 70
+      or more, and <code>Bronze prize</code> for 50 or more. Anyone else gets
+      nothing, so do <strong>not</strong> use an <code>else</code>.
+    </p>
+    <div class="py-301-expected-box">
+      <span class="py-301-expected-label">Expected Output</span
+      ><span class="py-301-expected-output">(nothing is printed)</span>
+    </div>
+    <div class="py-301-help-actions">
+      <details class="py-301-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-301-drawer-content">
+          An <code>if</code> followed by two <code>elif</code>s is enough. When
+          no condition is <code>True</code> and there is no <code>else</code>,
+          Python simply does nothing.
+        </div>
+      </details>
+      <details class="py-301-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-301-drawer-content">
+          <pre>
+score = 40
+if score &gt;= 90:
+    print("Gold prize")
+elif score &gt;= 70:
+    print("Silver prize")
+elif score &gt;= 50:
+    print("Bronze prize")</pre
+          >
+          <p>
+            40 matches none of the conditions, so nothing runs. An
+            <code>else</code> is only needed when something should happen for
+            everyone left over.
+          </p>
+          <span class="py-301-lesson-ref"
+            >📖 Review in lesson: Section 7 (Does it always need an else?)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+
+  <!-- Q14 -->
+  <article class="py-301-question-card">
+    <div class="py-301-q-top">
+      <span class="py-301-q-badge">Question 14</span
+      ><span class="py-301-q-topic">Traffic light</span>
+    </div>
+    <p class="py-301-q-prompt">
+      Create a variable <code>colour = "blue"</code>. Print
+      <code>Stop</code> for <code>"red"</code>, <code>Get ready</code> for
+      <code>"yellow"</code>, and <code>Go</code> for <code>"green"</code>. For
+      any other colour, print <code>Broken light</code>.
+    </p>
+    <div class="py-301-expected-box">
+      <span class="py-301-expected-label">Expected Output</span
+      ><span class="py-301-expected-output">Broken light</span>
+    </div>
+    <div class="py-301-help-actions">
+      <details class="py-301-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-301-drawer-content">
+          Three colours need <code>==</code> checks. Which keyword catches “any
+          other colour”?
+        </div>
+      </details>
+      <details class="py-301-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-301-drawer-content">
+          <pre>
+colour = "blue"
+if colour == "red":
+    print("Stop")
+elif colour == "yellow":
+    print("Get ready")
+elif colour == "green":
+    print("Go")
+else:
+    print("Broken light")</pre
+          >
+          <p>
+            <code>"blue"</code> fails all three checks, so the final
+            <code>else</code> catches it. Try changing <code>colour</code> to
+            <code>"green"</code> and run it again.
+          </p>
+          <span class="py-301-lesson-ref"
+            >📖 Review in lesson: Section 7 (elif) &amp; Section 8 (Recap)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+
+  <!-- Q15 -->
+  <article class="py-301-question-card">
+    <div class="py-301-q-top">
+      <span class="py-301-q-badge">Question 15</span
+      ><span class="py-301-q-topic">Putting it all together</span>
+    </div>
+    <p class="py-301-q-prompt">
+      Create variables <code>age = 20</code> and
+      <code>membership = "gold"</code>. If the visitor is at least
+      <code>18</code> <strong>and</strong> the membership is
+      <code>"gold"</code>, print <code>VIP entry</code>. Else if they are at
+      least <code>18</code>, print <code>Normal entry</code>. Otherwise, print
+      <code>Kids entry</code>.
+    </p>
+    <div class="py-301-expected-box">
+      <span class="py-301-expected-label">Expected Output</span
+      ><span class="py-301-expected-output">VIP entry</span>
+    </div>
+    <div class="py-301-help-actions">
+      <details class="py-301-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-301-drawer-content">
+          Use <code>and</code> inside the first condition, then a plain
+          <code>elif</code> and an <code>else</code>. Put the most specific
+          condition (VIP) first, because Python stops at the first
+          <code>True</code>.
+        </div>
+      </details>
+      <details class="py-301-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-301-drawer-content">
+          <pre>
+age = 20
+membership = "gold"
+if age &gt;= 18 and membership == "gold":
+    print("VIP entry")
+elif age &gt;= 18:
+    print("Normal entry")
+else:
+    print("Kids entry")</pre
+          >
+          <p>
+            Both parts of the first condition are <code>True</code>, so
+            <code>VIP entry</code> prints. If VIP were checked second, every
+            adult would get <code>Normal entry</code> first, which is the order
+            bug from Question 12 again.
+          </p>
+          <span class="py-301-lesson-ref"
+            >📖 Review in lesson: Section 3 (and, or, not) &amp; Section 7
+            (elif)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+</main>
