@@ -1,0 +1,536 @@
+<style>
+  .py-301-lesson {
+    --p-ink: #1d2333;
+    --p-muted: #5a6479;
+    --p-accent: #2f4fd8;
+    --p-line: #d9ddea;
+    --p-code: #ebeef7;
+    --p-str: #1b7a4b;
+    --p-com: #7a8499;
+    --p-kw: #b0307a;
+    --p-out: #1b2133;
+    --p-outink: #dbe4ff;
+    --p-errbg: #fdeeee;
+    --p-err: #a11d1d;
+    --p-okbg: #e8f6ee;
+    --p-ok: #17653d;
+    --p-notebg: #eef1ff;
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 1rem;
+    color: var(--p-ink);
+    font:
+      18px/1.65 system-ui,
+      -apple-system,
+      "Segoe UI",
+      Roboto,
+      sans-serif;
+    box-sizing: border-box;
+  }
+  @media (prefers-color-scheme: dark) {
+    .py-301-lesson {
+      --p-ink: #e6e9f4;
+      --p-muted: #9aa3b8;
+      --p-accent: #8ea2ff;
+      --p-line: #2b3144;
+      --p-code: #1b2030;
+      --p-str: #6fd6a1;
+      --p-com: #7f8aa3;
+      --p-kw: #f08ccb;
+      --p-out: #0a0d16;
+      --p-outink: #cfd9ff;
+      --p-errbg: #2a1719;
+      --p-err: #ff9d9d;
+      --p-okbg: #142a1e;
+      --p-ok: #8fe3b4;
+      --p-notebg: #1a2040;
+    }
+  }
+  .py-301-lesson * {
+    box-sizing: border-box;
+  }
+  .py-301-lesson h1 {
+    font-size: 2.2rem;
+    line-height: 1.15;
+    margin: 0 0 0.6rem;
+  }
+  .py-301-lesson h2 {
+    font-size: 1.5rem;
+    line-height: 1.25;
+    margin: 3rem 0 0.6rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--p-line);
+  }
+  .py-301-lesson .py-301-sub {
+    margin-top: 2rem;
+  }
+  .py-301-lesson p {
+    margin: 0.7rem 0;
+    max-width: 40rem;
+  }
+  .py-301-lesson .py-301-lead {
+    color: var(--p-muted);
+    font-size: 1.1rem;
+  }
+  .py-301-lesson code,
+  .py-301-lesson pre {
+    font-family: ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  .py-301-lesson p code,
+  .py-301-lesson li code,
+  .py-301-lesson td code,
+  .py-301-lesson th code {
+    background: var(--p-code);
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+    font-size: 0.88em;
+  }
+  .py-301-lesson pre {
+    margin: 0.9rem 0;
+    padding: 0.9rem 1rem;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    max-width: 100%;
+  }
+  .py-301-lesson .py-301-code {
+    background: var(--p-code);
+    border-left: 4px solid var(--p-accent);
+  }
+  .py-301-lesson .py-301-out {
+    background: var(--p-out);
+    color: var(--p-outink);
+    margin-top: -0.4rem;
+    border-radius: 0 0 8px 8px;
+  }
+  .py-301-lesson .py-301-out::before {
+    content: "Output";
+    display: block;
+    color: #8b97c4;
+    font-size: 0.75rem;
+    margin-bottom: 0.3rem;
+  }
+  .py-301-lesson .py-301-s {
+    color: var(--p-str);
+  }
+  .py-301-lesson .py-301-c {
+    color: var(--p-com);
+    font-style: italic;
+  }
+  .py-301-lesson .py-301-b {
+    color: var(--p-accent);
+    font-weight: 600;
+  }
+  .py-301-lesson .py-301-k {
+    color: var(--p-kw);
+    font-weight: 600;
+  }
+  .py-301-lesson .py-301-note,
+  .py-301-lesson .py-301-good,
+  .py-301-lesson .py-301-warn {
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    margin: 1rem 0;
+  }
+  .py-301-lesson .py-301-note {
+    background: var(--p-notebg);
+  }
+  .py-301-lesson .py-301-good {
+    background: var(--p-okbg);
+    color: var(--p-ok);
+  }
+  .py-301-lesson .py-301-warn {
+    background: var(--p-errbg);
+    color: var(--p-err);
+  }
+  .py-301-lesson .py-301-note p,
+  .py-301-lesson .py-301-good p,
+  .py-301-lesson .py-301-warn p {
+    margin: 0.2rem 0;
+  }
+  .py-301-lesson .py-301-wrap {
+    overflow-x: auto;
+    margin: 1rem 0;
+  }
+  .py-301-lesson table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.95rem;
+  }
+  .py-301-lesson th,
+  .py-301-lesson td {
+    border-bottom: 1px solid var(--p-line);
+    padding: 0.5rem 0.6rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  .py-301-lesson .py-301-nav {
+    margin: 1.2rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    font-size: 0.95rem;
+  }
+  .py-301-lesson .py-301-nav a {
+    color: var(--p-accent);
+  }
+  .py-301-lesson ul,
+  .py-301-lesson ol {
+    padding-left: 1.3rem;
+  }
+  .py-301-lesson li {
+    margin: 0.3rem 0;
+  }
+</style>
+<div class="py-301-lesson">
+  <h1>Teaching your program to decide</h1>
+  <p class="py-301-lead">
+    Today we run a theme park ride. Along the way you will learn what a
+    condition is, and how <code>if</code>, <code>if / else</code> and
+    <code>if / elif / else</code> let your code make choices.
+  </p>
+  <nav class="py-301-nav">
+    <a href="#py-301-cond">1. Conditions</a
+    ><a href="#py-301-ops">2. Operators</a
+    ><a href="#py-301-combine">3. and, or, not</a
+    ><a href="#py-301-why">4. Why if?</a><a href="#py-301-if">5. if</a
+    ><a href="#py-301-else">6. else</a><a href="#py-301-elif">7. elif</a
+    ><a href="#py-301-recap">8. Recap</a>
+  </nav>
+
+  <h2 id="py-301-cond">1. What is a condition?</h2>
+  <p>
+    A condition is a question that has only two possible answers: <b>True</b> or
+    <b>False</b>. Is 5 bigger than 3? Yes. Is 2 bigger than 9? No. Python can
+    answer these for you:
+  </p>
+  <pre class="py-301-code">
+print(5 &gt; 3)
+print(2 &gt; 9)</pre
+  >
+  <pre class="py-301-out">
+True
+False</pre
+  >
+  <p>
+    That is all a condition does: it asks a question and gives back
+    <code>True</code> or <code>False</code>. Notice the capital letters, because
+    <code>true</code> in lowercase is not understood by Python.
+  </p>
+
+  <h2 id="py-301-ops">2. The question-asking symbols</h2>
+  <p>
+    Some of these you know from maths, and some look new. Let’s say a visitor is
+    15 years old:
+  </p>
+  <pre class="py-301-code">
+age = 15
+print(age == 15)
+print(age != 15)
+print(age &gt; 18)
+print(age &lt; 18)
+print(age &gt;= 15)
+print(age &lt;= 10)</pre
+  >
+  <pre class="py-301-out">
+True
+False
+False
+True
+True
+False</pre
+  >
+  <div class="py-301-wrap">
+    <table>
+      <tr>
+        <th>Symbol</th>
+        <th>Asks</th>
+        <th>Example</th>
+        <th>Result</th>
+      </tr>
+      <tr>
+        <td><code>==</code></td>
+        <td>Is it equal to?</td>
+        <td><code>15 == 15</code></td>
+        <td>True</td>
+      </tr>
+      <tr>
+        <td><code>!=</code></td>
+        <td>Is it <em>not</em> equal to?</td>
+        <td><code>15 != 15</code></td>
+        <td>False</td>
+      </tr>
+      <tr>
+        <td><code>&gt;</code></td>
+        <td>Greater than?</td>
+        <td><code>15 &gt; 18</code></td>
+        <td>False</td>
+      </tr>
+      <tr>
+        <td><code>&lt;</code></td>
+        <td>Less than?</td>
+        <td><code>15 &lt; 18</code></td>
+        <td>True</td>
+      </tr>
+      <tr>
+        <td><code>&gt;=</code></td>
+        <td>Greater than or equal to?</td>
+        <td><code>15 &gt;= 15</code></td>
+        <td>True</td>
+      </tr>
+      <tr>
+        <td><code>&lt;=</code></td>
+        <td>Less than or equal to?</td>
+        <td><code>15 &lt;= 10</code></td>
+        <td>False</td>
+      </tr>
+    </table>
+  </div>
+  <div class="py-301-warn">
+    <p>
+      <b>Careful:</b> one <code>=</code> <em>stores</em> a value (<code
+        >age = 15</code
+      >). Two <code>==</code> <em>ask a question</em> (<code>age == 15</code>).
+      Mixing them up is the most common beginner mistake.
+    </p>
+  </div>
+
+  <h2 id="py-301-combine">3. Combining questions: and, or, not</h2>
+  <p>
+    Sometimes one question is not enough, so Python lets you combine them using
+    words:
+  </p>
+  <pre class="py-301-code">
+age = 15
+print(age &gt; 10 and age &lt; 20)   # both must be True
+print(age &lt; 10 or age &gt; 60)    # at least one must be True
+print(not (age &gt; 18))          # flips True to False and back</pre
+  >
+  <pre class="py-301-out">
+True
+False
+True</pre
+  >
+  <div class="py-301-note">
+    <p>
+      <b>About the <code>!</code> sign:</b> in many languages
+      <code>!</code> means “not”. In Python, <code>!</code> only appears inside
+      <code>!=</code>. On its own, “not” is spelled out as the word
+      <code>not</code>.
+    </p>
+  </div>
+
+  <h2 id="py-301-why">4. Why do we need if?</h2>
+  <p>
+    Now the story begins. Our park has a ride called the Rocket, and a sign says
+    you must be at least 120 cm tall. Here is a first attempt, with no condition
+    at all:
+  </p>
+  <pre class="py-301-code">
+height = 100
+print("Welcome aboard the Rocket!")</pre
+  >
+  <pre class="py-301-out">Welcome aboard the Rocket!</pre>
+  <p>
+    Uh oh. A 100 cm child was just welcomed on board, and that is not safe.
+    Without a condition, the program says the same thing to everyone, whatever
+    happens.
+  </p>
+  <p>What if we ask Python the question first?</p>
+  <pre class="py-301-code">
+height = 100
+print(height &gt;= 120)</pre
+  >
+  <pre class="py-301-out">False</pre>
+  <p>
+    Python knows the answer is <code>False</code>, but nothing <em>acts</em> on
+    it. We still need a way to say: “only do this if the answer is True”. That
+    is exactly what <code>if</code> is for.
+  </p>
+
+  <h2 id="py-301-if">5. A simple if</h2>
+  <pre class="py-301-code">
+height = 130
+if height &gt;= 120:
+    print("Welcome aboard the Rocket!")
+print("Enjoy the park!")</pre
+  >
+  <pre class="py-301-out">
+Welcome aboard the Rocket!
+Enjoy the park!</pre
+  >
+  <p>
+    Read it like English: “<b>if</b> height is at least 120, welcome them
+    aboard.” The pieces:
+  </p>
+  <ul>
+    <li>
+      The condition goes after <code>if</code>, and it must end with a
+      <b>colon</b> <code>:</code>.
+    </li>
+    <li>
+      The line(s) that belong to the <code>if</code> are <b>indented</b> (pushed
+      in by 4 spaces). They only run when the condition is True.
+    </li>
+    <li>A line that is <em>not</em> indented always runs, no matter what.</li>
+  </ul>
+  <p>Now change the height to 100 and run it again:</p>
+  <pre class="py-301-code">
+height = 100
+if height &gt;= 120:
+    print("Welcome aboard the Rocket!")
+print("Enjoy the park!")</pre
+  >
+  <pre class="py-301-out">Enjoy the park!</pre>
+  <p>
+    The condition is False, so the indented line was skipped. The unindented
+    line still ran.
+  </p>
+
+  <h2 id="py-301-else">6. When there are exactly two outcomes: if / else</h2>
+  <p>
+    Our short visitor got no message at all, which is confusing. We really have
+    <b>two</b> possible outcomes here: they can ride, or they can’t. For that,
+    add <code>else</code>:
+  </p>
+  <pre class="py-301-code">
+height = 100
+if height &gt;= 120:
+    print("Welcome aboard the Rocket!")
+else:
+    print("Sorry, you are too short for this ride.")</pre
+  >
+  <pre class="py-301-out">Sorry, you are too short for this ride.</pre>
+  <p>
+    <code>else</code> means “in every other case”. It has no condition of its
+    own, because it simply catches whatever the <code>if</code> did not. With
+    <code>if / else</code>, <b>exactly one</b> of the two blocks always runs.
+  </p>
+
+  <h2 id="py-301-elif">7. When there are more than two outcomes: elif</h2>
+  <p>
+    Next door is the ticket booth, and prices depend on age. That is four
+    outcomes, not two: free, child, adult or senior. We can’t do that with a
+    single <code>if / else</code>. Instead, we chain extra questions using
+    <code>elif</code>, short for “else if”:
+  </p>
+  <pre class="py-301-code">
+age = 70
+if age &lt; 5:
+    print("Free entry")
+elif age &lt; 18:
+    print("Child ticket")
+elif age &lt; 60:
+    print("Adult ticket")
+else:
+    print("Senior ticket")</pre
+  >
+  <pre class="py-301-out">Senior ticket</pre>
+  <p>
+    Python goes from top to bottom, and
+    <b>stops at the first condition that is True</b>. If none is True, the final
+    <code>else</code> catches everyone left over. Because of this,
+    <b>order matters</b>: if we had put <code>age &lt; 60</code> first, a
+    3-year-old would be charged for an adult ticket.
+  </p>
+
+  <h3 class="py-301-sub">Does it always need an else?</h3>
+  <p>
+    No. An <code>else</code> is only needed when you want <em>something</em> to
+    happen for everyone who did not match. Look at the prize stand:
+  </p>
+  <pre class="py-301-code">
+score = 40
+if score &gt;= 90:
+    print("Gold prize")
+elif score &gt;= 70:
+    print("Silver prize")
+elif score &gt;= 50:
+    print("Bronze prize")</pre
+  >
+  <pre class="py-301-out">(nothing is printed)</pre>
+  <p>
+    A score of 40 matches none of the conditions, so nothing happens, and that
+    is fine here because there is simply no prize. If we wanted a consolation
+    message, we would add <code>else: print("Thanks for playing!")</code> at the
+    end.
+  </p>
+
+  <h2 id="py-301-recap">8. Recap</h2>
+  <div class="py-301-wrap">
+    <table>
+      <tr>
+        <th>Use</th>
+        <th>When</th>
+        <th>What runs</th>
+      </tr>
+      <tr>
+        <td><code>if</code></td>
+        <td>Do something only if a condition is True</td>
+        <td>Block runs, or nothing</td>
+      </tr>
+      <tr>
+        <td><code>if / else</code></td>
+        <td>Exactly two outcomes</td>
+        <td>Exactly one block</td>
+      </tr>
+      <tr>
+        <td><code>if / elif / else</code></td>
+        <td>Three or more outcomes, and everyone must get an answer</td>
+        <td>Exactly one block</td>
+      </tr>
+      <tr>
+        <td><code>if / elif</code></td>
+        <td>Three or more outcomes, and some people get nothing</td>
+        <td>One block, or nothing</td>
+      </tr>
+    </table>
+  </div>
+  <div class="py-301-good">
+    <p>
+      <b>Remember:</b> a condition is a True/False question.
+      <code>if</code> acts on a True answer, <code>else</code> catches
+      everything else, and <code>elif</code> adds more questions in between.
+    </p>
+  </div>
+
+  <h2>Practice</h2>
+  <ol>
+    <li>
+      Set <code>temperature = 32</code>. Print “It’s hot!” if it is above 30,
+      and “It’s fine.” otherwise.
+    </li>
+    <li>
+      Write a condition that is True only when <code>number</code> is between 1
+      and 10 (hint: <code>and</code>).
+    </li>
+    <li>
+      Ask for a score from 0 to 100 and print A (80 or more), B (60 or more), C
+      (40 or more), or F otherwise.
+    </li>
+  </ol>
+</div>
+<script>
+  (function () {
+    var re =
+      /(#.*$)|(f?"[^"\n]*"|f?'[^'\n]*')|\b(print|input|int|str)\b|\b(if|elif|else|and|or|not|True|False)\b/gm;
+    document
+      .querySelectorAll(".py-301-lesson pre.py-301-code")
+      .forEach(function (el) {
+        var t = el.textContent
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+        el.innerHTML = t.replace(re, function (m, c, s, b, k) {
+          return c
+            ? '<span class="py-301-c">' + c + "</span>"
+            : s
+              ? '<span class="py-301-s">' + s + "</span>"
+              : b
+                ? '<span class="py-301-b">' + b + "</span>"
+                : '<span class="py-301-k">' + k + "</span>";
+        });
+      });
+  })();
+</script>

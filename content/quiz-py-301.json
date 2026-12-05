@@ -1,0 +1,337 @@
+{
+  "title": "Conditions, if, else and elif Quiz",
+  "questions": [
+    {
+      "id": "e1",
+      "level": "easy",
+      "q": "What are the only two possible answers to a condition?",
+      "options": [
+        "Yes and No",
+        "True and False",
+        "0 and 1 only",
+        "Right and Wrong"
+      ],
+      "answer": 1,
+      "explain": "A condition is a question that Python answers with True or False."
+    },
+    {
+      "id": "e2",
+      "level": "easy",
+      "q": "What does this code print?",
+      "code": "print(5 > 3)",
+      "options": ["5", "3", "True", "False"],
+      "answer": 2,
+      "explain": "5 is greater than 3, so the condition is True."
+    },
+    {
+      "id": "e3",
+      "level": "easy",
+      "q": "Which symbol asks \"is it equal to?\"",
+      "options": ["=", "==", "!=", "=>"],
+      "answer": 1,
+      "explain": "Two equals signs ask a question. A single = stores a value."
+    },
+    {
+      "id": "e4",
+      "level": "easy",
+      "q": "Which symbol means \"is not equal to\"?",
+      "options": ["!=", "<>", "=!", "=="],
+      "answer": 0,
+      "explain": "!= asks whether two things are different. 15 != 15 is False."
+    },
+    {
+      "id": "e5",
+      "level": "easy",
+      "q": "What does this code print?",
+      "code": "age = 15\nprint(age < 18)",
+      "options": ["15", "18", "False", "True"],
+      "answer": 3,
+      "explain": "15 is less than 18, so the answer is True."
+    },
+    {
+      "id": "e6",
+      "level": "easy",
+      "q": "What does a single = do in Python?",
+      "code": "age = 15",
+      "options": [
+        "Asks if two things are equal",
+        "Stores a value in a variable",
+        "Prints the value",
+        "Compares two numbers"
+      ],
+      "answer": 1,
+      "explain": "A single = stores a value. To ask a question, use ==."
+    },
+    {
+      "id": "e7",
+      "level": "easy",
+      "q": "Which keyword starts a decision in Python?",
+      "options": ["when", "check", "if", "maybe"],
+      "answer": 2,
+      "explain": "if tells Python to run some code only when a condition is True."
+    },
+    {
+      "id": "e8",
+      "level": "easy",
+      "q": "What must the end of an if line have?",
+      "code": "if height >= 120",
+      "options": ["A semicolon ;", "A period .", "A colon :", "Nothing"],
+      "answer": 2,
+      "explain": "The condition line must end with a colon, like if height >= 120:"
+    },
+    {
+      "id": "e9",
+      "level": "easy",
+      "q": "What does else mean?",
+      "options": [
+        "Run this in every other case",
+        "Run this twice",
+        "Ask another question",
+        "Stop the program"
+      ],
+      "answer": 0,
+      "explain": "else catches everything the if did not catch."
+    },
+    {
+      "id": "e10",
+      "level": "easy",
+      "q": "Which is the correct way to write the True value in Python?",
+      "options": ["true", "TRUE", "True", "\"True\""],
+      "answer": 2,
+      "explain": "Python needs a capital T and lowercase rest. true in lowercase is not understood."
+    },
+    {
+      "id": "m1",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "print(15 >= 15)",
+      "options": ["True", "False", "15", "Error"],
+      "answer": 0,
+      "explain": ">= means greater than or equal to. 15 is equal to 15, so it is True."
+    },
+    {
+      "id": "m2",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "age = 15\nprint(age > 10 and age < 20)",
+      "options": ["False", "15", "Error", "True"],
+      "answer": 3,
+      "explain": "and needs both sides to be True. 15 is above 10 and below 20, so both are True."
+    },
+    {
+      "id": "m3",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "age = 15\nprint(age < 10 or age > 60)",
+      "options": ["True", "False", "15", "Error"],
+      "answer": 1,
+      "explain": "or needs at least one side to be True. 15 is not below 10 and not above 60, so both are False."
+    },
+    {
+      "id": "m4",
+      "level": "medium",
+      "q": "How do you say \"not\" in Python?",
+      "options": [
+        "With the ! sign alone",
+        "With the word not",
+        "With the ~ sign",
+        "With the word no"
+      ],
+      "answer": 1,
+      "explain": "Python uses the word not. The ! sign only appears inside !=."
+    },
+    {
+      "id": "m5",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "height = 130\nif height >= 120:\n    print(\"Welcome aboard!\")\nprint(\"Enjoy the park!\")",
+      "options": [
+        "Welcome aboard! only",
+        "Enjoy the park! only",
+        "Welcome aboard! and then Enjoy the park!",
+        "Nothing"
+      ],
+      "answer": 2,
+      "explain": "The condition is True, so the indented line runs. The unindented line always runs."
+    },
+    {
+      "id": "m6",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "height = 100\nif height >= 120:\n    print(\"Welcome aboard!\")\nprint(\"Enjoy the park!\")",
+      "options": [
+        "Welcome aboard! only",
+        "Enjoy the park! only",
+        "Both lines",
+        "Nothing"
+      ],
+      "answer": 1,
+      "explain": "The condition is False, so the indented line is skipped. The unindented line is not part of the if and still runs."
+    },
+    {
+      "id": "m7",
+      "level": "medium",
+      "q": "How does Python know which lines belong to an if?",
+      "options": [
+        "They are written in capital letters",
+        "They come before the if",
+        "They are indented",
+        "They are inside quotes"
+      ],
+      "answer": 2,
+      "explain": "Lines pushed in by indentation (4 spaces) belong to the if and run only when it is True."
+    },
+    {
+      "id": "m8",
+      "level": "medium",
+      "q": "In an if / else, how many of the two blocks run?",
+      "options": [
+        "Always both",
+        "Exactly one",
+        "Sometimes none",
+        "It depends on the order"
+      ],
+      "answer": 1,
+      "explain": "With if / else, one block is always chosen: the if block, or the else block."
+    },
+    {
+      "id": "m9",
+      "level": "medium",
+      "q": "Why does else have no condition after it?",
+      "code": "else:",
+      "options": [
+        "Because Python forgets it",
+        "Because it is optional to write one",
+        "Because it must be written in capitals",
+        "Because it just catches whatever the earlier conditions did not"
+      ],
+      "answer": 3,
+      "explain": "else means \"in every other case\", so it doesn't need a question of its own."
+    },
+    {
+      "id": "m10",
+      "level": "medium",
+      "q": "What is elif used for?",
+      "options": [
+        "To end the if block",
+        "To add another question when there are more than two outcomes",
+        "To repeat a block of code",
+        "To compare two strings"
+      ],
+      "answer": 1,
+      "explain": "elif means \"else if\". It lets you chain extra conditions between the if and the else."
+    },
+    {
+      "id": "h1",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "age = 3\nif age < 60:\n    print(\"Adult ticket\")\nelif age < 5:\n    print(\"Free entry\")\nelse:\n    print(\"Senior ticket\")",
+      "options": ["Free entry", "Senior ticket", "Adult ticket", "Nothing"],
+      "answer": 2,
+      "explain": "Python stops at the first True condition. 3 < 60 is True, so the elif is never checked. This is why order matters."
+    },
+    {
+      "id": "h2",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "age = 17\nif age < 5:\n    print(\"Free entry\")\nelif age < 18:\n    print(\"Child ticket\")\nelif age < 60:\n    print(\"Adult ticket\")\nelse:\n    print(\"Senior ticket\")",
+      "options": [
+        "Free entry",
+        "Child ticket",
+        "Adult ticket",
+        "Senior ticket"
+      ],
+      "answer": 1,
+      "explain": "17 < 5 is False, then 17 < 18 is True, so Python prints Child ticket and stops."
+    },
+    {
+      "id": "h3",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "score = 40\nif score >= 90:\n    print(\"Gold prize\")\nelif score >= 70:\n    print(\"Silver prize\")\nelif score >= 50:\n    print(\"Bronze prize\")",
+      "options": ["Bronze prize", "Nothing", "Error", "Gold prize"],
+      "answer": 1,
+      "explain": "40 matches none of the conditions and there is no else, so nothing runs."
+    },
+    {
+      "id": "h4",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "score = 70\nif score >= 90:\n    print(\"Gold prize\")\nelif score >= 70:\n    print(\"Silver prize\")\nelif score >= 50:\n    print(\"Bronze prize\")",
+      "options": [
+        "Silver prize",
+        "Bronze prize",
+        "Silver prize and Bronze prize",
+        "Gold prize"
+      ],
+      "answer": 0,
+      "explain": "70 >= 70 is True, so Silver prize prints. Python stops there and never checks the Bronze condition, even though 70 >= 50 is also True."
+    },
+    {
+      "id": "h5",
+      "level": "hard",
+      "q": "Which line contains a mistake?",
+      "options": ["if x == 5:", "if x = 5:", "if x != 5:", "if x >= 5:"],
+      "answer": 1,
+      "explain": "A single = stores a value, so it can't ask a question. It should be if x == 5:"
+    },
+    {
+      "id": "h6",
+      "level": "hard",
+      "q": "Which situation is best handled with if / else, rather than elif?",
+      "options": [
+        "A traffic light that is red, yellow or green",
+        "Grades A, B, C, D or F",
+        "Whether a user is logged in or not",
+        "Ticket prices for four age groups"
+      ],
+      "answer": 2,
+      "explain": "Logged in or not has exactly two outcomes. The others have three or more, so they need elif."
+    },
+    {
+      "id": "h7",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "x = 5\nprint(not (x > 3 and x < 10))",
+      "options": ["True", "False", "5", "Error"],
+      "answer": 1,
+      "explain": "x > 3 and x < 10 is True and True, which is True. not flips it to False."
+    },
+    {
+      "id": "h8",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "x = 10\nif x > 5:\n    print(\"A\")\nelif x > 8:\n    print(\"B\")\nelse:\n    print(\"C\")",
+      "options": ["A", "B", "A and B", "C"],
+      "answer": 0,
+      "explain": "x > 5 is True, so A prints and Python skips the rest, even though x > 8 would also be True."
+    },
+    {
+      "id": "h9",
+      "level": "hard",
+      "q": "Which statement is TRUE?",
+      "options": [
+        "An if / elif chain without else always runs one block",
+        "else must have a condition",
+        "In an if / elif chain, Python stops at the first True condition",
+        "= and == do the same thing"
+      ],
+      "answer": 2,
+      "explain": "Python checks top to bottom and stops at the first True. Without an else, nothing runs if no condition is True."
+    },
+    {
+      "id": "h10",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "temp = 25\nif temp > 30:\n    print(\"Hot\")\nelif temp > 20:\n    print(\"Warm\")\nprint(\"Done\")",
+      "options": [
+        "Hot and Done",
+        "Warm only",
+        "Done only",
+        "Warm and then Done"
+      ],
+      "answer": 3,
+      "explain": "25 > 30 is False, then 25 > 20 is True, so Warm prints. Done is not indented, so it always runs."
+    }
+  ]
+}

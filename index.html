@@ -859,6 +859,40 @@
             },
           ],
         },
+        {
+          id: "topic-conditions",
+          number: "03",
+          title: "Conditional Statements",
+          shortTitle: "Conditions",
+          accent: "emerald",
+          description: "",
+          classes: [
+            {
+              id: "py-301",
+              number: "Class 01",
+              title: "Class 01",
+              duration: "6 min",
+              difficulty: "Beginner",
+              summary: "Conditional Statements",
+            },
+            {
+              id: "py-302",
+              number: "Class 02",
+              title: "Class 02",
+              duration: "8 min",
+              difficulty: "Beginner",
+              summary: "Conditional Statements Quizes",
+            },
+            {
+              id: "py-303",
+              number: "Class 03",
+              title: "Class 03",
+              duration: "9 min",
+              difficulty: "Intermediate",
+              summary: "Conditional Statements Exercises",
+            },
+          ],
+        },
         // // {
         // //   id: "topic-shaders",
         // //   number: "02",
@@ -1361,6 +1395,29 @@
       const spotlightBoxEl = document.getElementById("spotlight-box");
       const contentCache = {};
 
+      function highlightCodeExamples(root) {
+        const re =
+          /(#.*$)|(f?"[^"\n]*"|f?'[^'\n]*')|\b(print|input|int|str|type|upper)\b|\b(if|elif|else|and|or|not|True|False)\b/gm;
+        root.querySelectorAll("pre.code").forEach((el) => {
+          if (el.querySelector("span")) return;
+          const text = el.textContent
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;");
+          el.innerHTML = text.replace(
+            re,
+            (match, comment, string, builtin, keyword) =>
+              comment
+                ? '<span class="c">' + comment + "</span>"
+                : string
+                  ? '<span class="s">' + string + "</span>"
+                  : builtin
+                    ? '<span class="b">' + builtin + "</span>"
+                    : '<span class="k">' + keyword + "</span>",
+          );
+        });
+      }
+
       async function loadClassContent(classId) {
         try {
           if (!contentCache[classId]) {
@@ -1383,6 +1440,7 @@
           }
 
           modalClassBodyEl.innerHTML = tmp.innerHTML;
+          highlightCodeExamples(modalClassBodyEl);
         } catch {
           if (appState.modalClassId === classId) {
             modalClassBodyEl.innerHTML =
