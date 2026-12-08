@@ -1,0 +1,757 @@
+<style>
+  .py-303-lesson {
+    --p-ink: #1d2333;
+    --p-muted: #5a6479;
+    --p-accent: #2f4fd8;
+    --p-line: #d9ddea;
+    --p-code: #ebeef7;
+    --p-str: #1b7a4b;
+    --p-com: #7a8499;
+    --p-kw: #b0307a;
+    --p-out: #1b2133;
+    --p-outink: #dbe4ff;
+    --p-errbg: #fdeeee;
+    --p-err: #a11d1d;
+    --p-okbg: #e8f6ee;
+    --p-ok: #17653d;
+    --p-notebg: #eef1ff;
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 1rem;
+    color: var(--p-ink);
+    font:
+      18px/1.65 system-ui,
+      -apple-system,
+      "Segoe UI",
+      Roboto,
+      sans-serif;
+    box-sizing: border-box;
+  }
+  @media (prefers-color-scheme: dark) {
+    .py-303-lesson {
+      --p-ink: #e6e9f4;
+      --p-muted: #9aa3b8;
+      --p-accent: #8ea2ff;
+      --p-line: #2b3144;
+      --p-code: #1b2030;
+      --p-str: #6fd6a1;
+      --p-com: #7f8aa3;
+      --p-kw: #f08ccb;
+      --p-out: #0a0d16;
+      --p-outink: #cfd9ff;
+      --p-errbg: #2a1719;
+      --p-err: #ff9d9d;
+      --p-okbg: #142a1e;
+      --p-ok: #8fe3b4;
+      --p-notebg: #1a2040;
+    }
+  }
+  .py-303-lesson * {
+    box-sizing: border-box;
+  }
+  .py-303-lesson h1 {
+    font-size: 2.2rem;
+    line-height: 1.15;
+    margin: 0 0 0.6rem;
+  }
+  .py-303-lesson h2 {
+    font-size: 1.5rem;
+    line-height: 1.25;
+    margin: 3rem 0 0.6rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--p-line);
+  }
+  .py-303-lesson .py-303-sub {
+    margin-top: 2rem;
+  }
+  .py-303-lesson p {
+    margin: 0.7rem 0;
+    max-width: 40rem;
+  }
+  .py-303-lesson .py-303-lead {
+    color: var(--p-muted);
+    font-size: 1.1rem;
+  }
+  .py-303-lesson code,
+  .py-303-lesson pre {
+    font-family: ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  .py-303-lesson p code,
+  .py-303-lesson li code,
+  .py-303-lesson td code,
+  .py-303-lesson th code {
+    background: var(--p-code);
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+    font-size: 0.88em;
+  }
+  .py-303-lesson pre {
+    margin: 0.9rem 0;
+    padding: 0.9rem 1rem;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    max-width: 100%;
+  }
+  .py-303-lesson .py-303-code {
+    background: var(--p-code);
+    border-left: 4px solid var(--p-accent);
+  }
+  .py-303-lesson .py-303-out {
+    background: var(--p-out);
+    color: var(--p-outink);
+    margin-top: -0.4rem;
+    border-radius: 0 0 8px 8px;
+  }
+  .py-303-lesson .py-303-out::before {
+    content: "Output";
+    display: block;
+    color: #8b97c4;
+    font-size: 0.75rem;
+    margin-bottom: 0.3rem;
+  }
+  .py-303-lesson .py-303-s {
+    color: var(--p-str);
+  }
+  .py-303-lesson .py-303-c {
+    color: var(--p-com);
+    font-style: italic;
+  }
+  .py-303-lesson .py-303-b {
+    color: var(--p-accent);
+    font-weight: 600;
+  }
+  .py-303-lesson .py-303-k {
+    color: var(--p-kw);
+    font-weight: 600;
+  }
+  .py-303-lesson .py-303-note,
+  .py-303-lesson .py-303-good,
+  .py-303-lesson .py-303-warn {
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    margin: 1rem 0;
+  }
+  .py-303-lesson .py-303-note {
+    background: var(--p-notebg);
+  }
+  .py-303-lesson .py-303-good {
+    background: var(--p-okbg);
+    color: var(--p-ok);
+  }
+  .py-303-lesson .py-303-warn {
+    background: var(--p-errbg);
+    color: var(--p-err);
+  }
+  .py-303-lesson .py-303-note p,
+  .py-303-lesson .py-303-good p,
+  .py-303-lesson .py-303-warn p {
+    margin: 0.2rem 0;
+  }
+  .py-303-lesson .py-303-wrap {
+    overflow-x: auto;
+    margin: 1rem 0;
+  }
+  .py-303-lesson table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.95rem;
+  }
+  .py-303-lesson th,
+  .py-303-lesson td {
+    border-bottom: 1px solid var(--p-line);
+    padding: 0.5rem 0.6rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  .py-303-lesson .py-303-nav {
+    margin: 1.2rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    font-size: 0.95rem;
+  }
+  .py-303-lesson .py-303-nav a {
+    color: var(--p-accent);
+  }
+  .py-303-lesson ul,
+  .py-303-lesson ol {
+    padding-left: 1.3rem;
+  }
+  .py-303-lesson li {
+    margin: 0.3rem 0;
+  }
+</style>
+<div class="py-303-lesson">
+  <h1>match / case: choosing between many options</h1>
+  <p class="py-303-lead">
+    At the park’s snack bar, there are many things a visitor can order, and each
+    one needs its own reply. You already know how to do this with
+    <code>elif</code>. Now you will meet a tidier tool for the job, called
+    <code>match / case</code>, and learn everything it can do, including how to
+    nest it.
+  </p>
+  <div class="py-303-note">
+    <p>
+      <b>Python version:</b> <code>match / case</code> arrived in
+      <b>Python 3.10</b>. On older versions it causes a
+      <code>SyntaxError</code>.
+    </p>
+  </div>
+  <nav class="py-303-nav">
+    <a href="#py-303-why">1. Why?</a><a href="#py-303-syntax">2. Syntax</a
+    ><a href="#py-303-default">3. Default</a
+    ><a href="#py-303-flow">4. First match wins</a
+    ><a href="#py-303-values">5. Values</a
+    ><a href="#py-303-or">6. Many values</a><a href="#py-303-guard">7. Guards</a
+    ><a href="#py-303-capture">8. Capture and as</a
+    ><a href="#py-303-special">9. True, False, None</a
+    ><a href="#py-303-nested">10. Nested</a
+    ><a href="#py-303-vs">11. match or elif?</a
+    ><a href="#py-303-advanced">12. Advanced</a
+    ><a href="#py-303-mistakes">13. Mistakes</a
+    ><a href="#py-303-recap">14. Recap</a>
+  </nav>
+
+  <h2 id="py-303-why">1. Why do we need match?</h2>
+  <p>Here is the snack bar menu written with <code>if / elif / else</code>:</p>
+  <pre class="py-303-code">
+choice = "pizza"
+if choice == "pizza":
+    print("Cheesy pizza, $8")
+elif choice == "burger":
+    print("Juicy burger, $6")
+elif choice == "fries":
+    print("Hot fries, $3")
+else:
+    print("Sorry, not on the menu")</pre
+  >
+  <pre class="py-303-out">Cheesy pizza, $8</pre>
+  <p>
+    It works, but look at the pattern: we keep asking
+    <code>choice ==</code> again and again. We are comparing
+    <b>one variable</b> against a list of <b>fixed options</b>. The longer the
+    menu, the more repetition. <code>match / case</code> is made for exactly
+    this situation: you name the variable <em>once</em>, then list the options.
+  </p>
+  <pre class="py-303-code">
+choice = "pizza"
+match choice:
+    case "pizza":
+        print("Cheesy pizza, $8")
+    case "burger":
+        print("Juicy burger, $6")
+    case "fries":
+        print("Hot fries, $3")
+    case _:
+        print("Sorry, not on the menu")</pre
+  >
+  <pre class="py-303-out">Cheesy pizza, $8</pre>
+  <p>Same result, and it reads like a menu.</p>
+
+  <h2 id="py-303-syntax">2. The syntax, piece by piece</h2>
+  <ul>
+    <li>
+      <code>match choice:</code> names the value to look at (called the
+      <b>subject</b>). It ends with a colon.
+    </li>
+    <li>
+      Each <code>case</code> is indented <b>four spaces</b> under
+      <code>match</code>, and holds one option (a <b>pattern</b>) followed by a
+      colon.
+    </li>
+    <li>
+      The code to run is indented <b>four more spaces</b> under its
+      <code>case</code>.
+    </li>
+    <li>
+      Python checks the cases from top to bottom and runs the first one that
+      fits.
+    </li>
+  </ul>
+  <p>
+    The subject can also be an expression, such as
+    <code>match choice.lower():</code>. Python works it out first and then
+    matches the result.
+  </p>
+
+  <h2 id="py-303-default">3. The default case: case _</h2>
+  <p>
+    The underscore <code>_</code> is called the <b>wildcard</b>. It matches
+    <em>anything</em>, so it acts like the <code>else</code> of a match. What
+    happens if there is no wildcard and nothing matches?
+  </p>
+  <pre class="py-303-code">
+choice = "salad"
+match choice:
+    case "pizza":
+        print("Cheesy pizza, $8")
+    case "burger":
+        print("Juicy burger, $6")</pre
+  >
+  <pre class="py-303-out">(nothing is printed)</pre>
+  <p>
+    No error, and no output: Python simply moves on. Just like an
+    <code>if / elif</code> chain with no <code>else</code>, adding
+    <code>case _:</code> is only necessary when something should happen for the
+    leftovers. The wildcard must always be the <b>last</b> case.
+  </p>
+
+  <h2 id="py-303-flow">4. First match wins, and no falling through</h2>
+  <p>
+    Once a case matches, Python runs its block and then
+    <b>leaves the whole match</b>. It never checks the cases below. If you have
+    used other languages, you may know a <code>break</code> keyword for this,
+    but Python does not need one.
+  </p>
+  <pre class="py-303-code">
+ride = 1
+match ride:
+    case 1:
+        print("Rocket")
+    case 1:
+        print("This line is never reached")
+    case 2:
+        print("Mega Coaster")</pre
+  >
+  <pre class="py-303-out">Rocket</pre>
+  <p>
+    Because the first match wins, the <b>order</b> of your cases matters,
+    exactly like in an <code>elif</code> chain.
+  </p>
+
+  <h2 id="py-303-values">5. Matching numbers and strings</h2>
+  <p>
+    Cases can be numbers (<code>case 2:</code>) or strings (<code
+      >case "pizza":</code
+    >), and the match is an <b>exact</b> one. That means capital letters matter:
+  </p>
+  <pre class="py-303-code">
+choice = "Pizza"
+match choice:
+    case "pizza":
+        print("Cheesy pizza, $8")
+    case _:
+        print("Sorry, not on the menu")</pre
+  >
+  <pre class="py-303-out">Sorry, not on the menu</pre>
+  <p>
+    To make the match friendly, change the subject to lowercase before matching:
+  </p>
+  <pre class="py-303-code">
+choice = "Pizza"
+match choice.lower():
+    case "pizza":
+        print("Cheesy pizza, $8")
+    case _:
+        print("Sorry, not on the menu")</pre
+  >
+  <pre class="py-303-out">Cheesy pizza, $8</pre>
+
+  <h2 id="py-303-or">6. Several values in one case: the | sign</h2>
+  <p>
+    Often, different options lead to the same reply. Join them with a vertical
+    bar <code>|</code>, which you can read as “or”:
+  </p>
+  <pre class="py-303-code">
+day = "Sunday"
+match day:
+    case "Saturday" | "Sunday":
+        print("Weekend: park open until 10 pm")
+    case "Monday" | "Tuesday" | "Wednesday" | "Thursday" | "Friday":
+        print("Weekday: park open until 6 pm")
+    case _:
+        print("That's not a day")</pre
+  >
+  <pre class="py-303-out">Weekend: park open until 10 pm</pre>
+  <div class="py-303-warn">
+    <p>
+      <b>Don’t write</b> <code>case "Saturday" or "Sunday":</code>. In a case,
+      the word <code>or</code> is not allowed and causes a
+      <code>SyntaxError</code>. Use <code>|</code>.
+    </p>
+  </div>
+
+  <h2 id="py-303-guard">7. Guards: adding an if to a case</h2>
+  <p>
+    A case on its own can only match exact values, so how do we handle ranges
+    like “90 or more”? We add a <b>guard</b>, which is an <code>if</code> after
+    the pattern. A name like <code>n</code> catches the value so the guard can
+    use it:
+  </p>
+  <pre class="py-303-code">
+score = 85
+match score:
+    case n if n &gt;= 90:
+        print("Gold prize")
+    case n if n &gt;= 70:
+        print("Silver prize")
+    case n if n &gt;= 50:
+        print("Bronze prize")
+    case _:
+        print("Thanks for playing!")</pre
+  >
+  <pre class="py-303-out">Silver prize</pre>
+  <p>
+    A case with a guard matches only when <b>both</b> parts agree: the pattern
+    fits <em>and</em> the guard is <code>True</code>. Here, <code>n</code> fits
+    any score, so the guard does the real work. You can use <code>and</code>,
+    <code>or</code> and <code>not</code> inside a guard, for example
+    <code>case n if n &gt;= 50 and n &lt; 70:</code>.
+  </p>
+  <p>
+    You can’t write a comparison directly as a pattern, so
+    <code>case &gt; 90:</code> is a <code>SyntaxError</code>. Use a guard
+    instead.
+  </p>
+
+  <h2 id="py-303-capture">8. Capturing the value: names and as</h2>
+  <p>
+    A plain name in a case, like <code>n</code> above,
+    <b>matches anything and stores the value</b> under that name. This gives us
+    a more helpful default than <code>_</code>, because we can use the value:
+  </p>
+  <pre class="py-303-code">
+choice = "salad"
+match choice:
+    case "pizza":
+        print("Cheesy pizza, $8")
+    case other:
+        print(other, "is not on the menu")</pre
+  >
+  <pre class="py-303-out">salad is not on the menu</pre>
+  <p>
+    When you join options with <code>|</code> and still want to know which one
+    matched, use <code>as</code>:
+  </p>
+  <pre class="py-303-code">
+ride = "coaster"
+match ride:
+    case "rocket" | "coaster" as picked:
+        print("Great choice:", picked)
+    case _:
+        print("Ride not found")</pre
+  >
+  <pre class="py-303-out">Great choice: coaster</pre>
+  <div class="py-303-warn">
+    <p>
+      <b>Careful:</b> a bare name is <em>never</em> compared with an existing
+      variable. <code>case color:</code> does not mean “is it equal to color?”.
+      It matches everything and overwrites <code>color</code>. Because a bare
+      name matches everything, it can only appear in the last case (or have a
+      guard).
+    </p>
+  </div>
+
+  <h2 id="py-303-special">9. Matching True, False and None</h2>
+  <p>These three special values can be used directly as patterns:</p>
+  <pre class="py-303-code">
+vip = True
+match vip:
+    case True:
+        print("VIP lane")
+    case False:
+        print("Normal lane")
+    case None:
+        print("Ticket not scanned yet")</pre
+  >
+  <pre class="py-303-out">VIP lane</pre>
+
+  <h2 id="py-303-nested">10. Nested match</h2>
+  <p>
+    A case block can contain <em>any</em> code, including another
+    <code>match</code>. This is a <b>nested match</b>. The snack bar first asks
+    for a category, and then for the item inside it:
+  </p>
+  <pre class="py-303-code">
+category = "drink"
+item = "juice"
+match category:
+    case "food":
+        match item:
+            case "pizza":
+                print("Cheesy pizza, $8")
+            case "fries":
+                print("Hot fries, $3")
+            case _:
+                print("Not on the food menu")
+    case "drink":
+        match item:
+            case "juice":
+                print("Cold juice, $2")
+            case "soda":
+                print("Fizzy soda, $2")
+            case _:
+                print("Not on the drink menu")
+    case _:
+        print("Unknown category")</pre
+  >
+  <pre class="py-303-out">Cold juice, $2</pre>
+  <p>Follow Python’s path:</p>
+  <ol>
+    <li>
+      <code>category</code> is <code>"drink"</code>, so the second outer case
+      matches and the first one is skipped.
+    </li>
+    <li>Inside it, a brand new <code>match item:</code> begins.</li>
+    <li>
+      <code>item</code> is <code>"juice"</code>, so the first inner case matches
+      and prints.
+    </li>
+    <li>
+      Everything else is skipped, including the outer <code>case _</code>.
+    </li>
+  </ol>
+  <p>
+    Each level is indented four spaces further than the one before. The count
+    goes <code>match</code> (0), <code>case</code> (4), inner
+    <code>match</code> (8), inner <code>case</code> (12), and the code to run
+    (16). Notice that each inner <code>case _</code> belongs to its own
+    <code>match</code>, and handles only the leftovers of that level.
+  </p>
+  <p>
+    A case can also hold an ordinary <code>if / else</code>, or mix with the
+    multiple conditions you learned before:
+  </p>
+  <pre class="py-303-code">
+category = "drink"
+age = 8
+match category:
+    case "drink":
+        if age &lt; 12:
+            print("Kids cup")
+        else:
+            print("Large cup")
+    case _:
+        print("Unknown category")</pre
+  >
+  <pre class="py-303-out">Kids cup</pre>
+
+  <h2 id="py-303-vs">11. match or if / elif?</h2>
+  <div class="py-303-wrap">
+    <table>
+      <tr>
+        <th>Use <code>match</code> when…</th>
+        <th>Use <code>if / elif</code> when…</th>
+      </tr>
+      <tr>
+        <td>You compare <b>one value</b> against many fixed options</td>
+        <td>The conditions involve <b>different variables</b></td>
+      </tr>
+      <tr>
+        <td>Several options share one reply (<code>|</code>)</td>
+        <td>
+          The conditions are mostly ranges or complicated <code>and</code> /
+          <code>or</code> mixes
+        </td>
+      </tr>
+      <tr>
+        <td>You want a menu-like layout that is easy to scan</td>
+        <td>There are only one or two checks</td>
+      </tr>
+      <tr>
+        <td>
+          You need to look inside a tuple, list or dictionary (next section)
+        </td>
+        <td>You are working on Python older than 3.10</td>
+      </tr>
+    </table>
+  </div>
+  <p>
+    Guards let a match handle ranges, but if most of your cases are guards, a
+    plain <code>if / elif</code> chain is usually clearer.
+  </p>
+
+  <h2 id="py-303-advanced">12. Advanced preview: matching shapes</h2>
+  <p>
+    So far we matched single values. A match can also look at the
+    <b>shape</b> of data, and pick values out of it. You will meet tuples, lists
+    and dictionaries properly later, so treat this section as a sneak peek.
+  </p>
+  <p>
+    <b>Sequences</b> (tuples and lists): a pair like <code>(0, 5)</code> is a
+    map position. Names in the pattern capture the values:
+  </p>
+  <pre class="py-303-code">
+point = (0, 5)
+match point:
+    case (0, 0):
+        print("Origin")
+    case (0, y):
+        print("On the vertical line at", y)
+    case (x, 0):
+        print("On the horizontal line at", x)
+    case (x, y):
+        print("Somewhere else:", x, y)</pre
+  >
+  <pre class="py-303-out">On the vertical line at 5</pre>
+  <p>A starred name collects “the rest”:</p>
+  <pre class="py-303-code">
+match [1, 2, 3]:
+    case [first, *rest]:
+        print(first, rest)</pre
+  >
+  <pre class="py-303-out">1 [2, 3]</pre>
+  <p>
+    <b>Dictionaries:</b> a pattern lists the keys to look for. Extra keys are
+    ignored:
+  </p>
+  <pre class="py-303-code">
+order = {"item": "pizza", "size": "large"}
+match order:
+    case {"item": "pizza", "size": size}:
+        print("Pizza in size", size)</pre
+  >
+  <pre class="py-303-out">Pizza in size large</pre>
+  <p>
+    There are also <b>class patterns</b>, like
+    <code>case Point(x=0, y=0):</code>, which look inside your own objects. You
+    will learn them when you learn classes. Everything from the earlier sections
+    (<code>|</code>, <code>as</code>, guards and nesting) works with these
+    shapes too.
+  </p>
+
+  <h2 id="py-303-mistakes">13. Common mistakes</h2>
+  <div class="py-303-wrap">
+    <table>
+      <tr>
+        <th>Mistake</th>
+        <th>What goes wrong</th>
+        <th>Fix</th>
+      </tr>
+      <tr>
+        <td>Missing colon after <code>match x</code> or a <code>case</code></td>
+        <td><code>SyntaxError</code></td>
+        <td>End both lines with <code>:</code></td>
+      </tr>
+      <tr>
+        <td><code>case "a" or "b":</code></td>
+        <td><code>SyntaxError</code></td>
+        <td><code>case "a" | "b":</code></td>
+      </tr>
+      <tr>
+        <td><code>case &gt; 5:</code> or <code>case x == 5:</code></td>
+        <td><code>SyntaxError</code></td>
+        <td>Use a guard: <code>case n if n &gt; 5:</code></td>
+      </tr>
+      <tr>
+        <td><code>case color:</code> expecting a comparison</td>
+        <td>
+          Matches everything and overwrites <code>color</code> (a
+          <code>SyntaxError</code> if not last)
+        </td>
+        <td>Use a literal like <code>case "red":</code></td>
+      </tr>
+      <tr>
+        <td><code>case _:</code> placed before other cases</td>
+        <td><code>SyntaxError</code>, since the rest could never run</td>
+        <td>Always put it last</td>
+      </tr>
+      <tr>
+        <td>Writing <code>break</code> after each case</td>
+        <td>
+          <code>SyntaxError</code>, because <code>break</code> belongs to loops
+        </td>
+        <td>Remove it</td>
+      </tr>
+      <tr>
+        <td>Expecting <code>"Pizza"</code> to match <code>"pizza"</code></td>
+        <td>No match</td>
+        <td><code>match choice.lower():</code></td>
+      </tr>
+      <tr>
+        <td>Running on Python older than 3.10</td>
+        <td><code>SyntaxError</code></td>
+        <td>Update Python, or use <code>if / elif</code></td>
+      </tr>
+    </table>
+  </div>
+
+  <h2 id="py-303-recap">14. Recap</h2>
+  <div class="py-303-wrap">
+    <table>
+      <tr>
+        <th>Piece</th>
+        <th>Example</th>
+        <th>Meaning</th>
+      </tr>
+      <tr>
+        <td>Subject</td>
+        <td><code>match choice:</code></td>
+        <td>The value to check</td>
+      </tr>
+      <tr>
+        <td>Literal case</td>
+        <td><code>case "pizza":</code></td>
+        <td>Exact match</td>
+      </tr>
+      <tr>
+        <td>Wildcard</td>
+        <td><code>case _:</code></td>
+        <td>Anything else (put it last)</td>
+      </tr>
+      <tr>
+        <td>Or-pattern</td>
+        <td><code>case "sat" | "sun":</code></td>
+        <td>Any of these values</td>
+      </tr>
+      <tr>
+        <td>Guard</td>
+        <td><code>case n if n &gt;= 90:</code></td>
+        <td>Pattern fits and the condition is True</td>
+      </tr>
+      <tr>
+        <td>Capture</td>
+        <td><code>case other:</code></td>
+        <td>Matches anything and stores it</td>
+      </tr>
+      <tr>
+        <td><code>as</code></td>
+        <td><code>case "a" | "b" as picked:</code></td>
+        <td>Remember which option matched</td>
+      </tr>
+      <tr>
+        <td>Special values</td>
+        <td><code>case True:</code> / <code>case None:</code></td>
+        <td>Match these exactly</td>
+      </tr>
+      <tr>
+        <td>Nested match</td>
+        <td><code>match</code> inside a <code>case</code></td>
+        <td>A second choice after the first</td>
+      </tr>
+    </table>
+  </div>
+  <div class="py-303-good">
+    <p>
+      <b>Remember:</b> <code>match</code> compares one value against many
+      options, the first matching case wins, there is no falling through, and
+      <code>case _</code> catches the rest. Reach for it when
+      <code>elif</code> keeps repeating the same variable.
+    </p>
+  </div>
+</div>
+<script>
+  (function () {
+    var re =
+      /(#.*$)|(f?"[^"\n]*"|f?'[^'\n]*')|\b(print|input|int|str)\b|\b(if|elif|else|and|or|not|True|False|None|match|case|as)\b/gm;
+    document
+      .querySelectorAll(".py-303-lesson pre.py-303-code")
+      .forEach(function (el) {
+        var t = el.textContent
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+        el.innerHTML = t.replace(re, function (m, c, s, b, k) {
+          return c
+            ? '<span class="py-303-c">' + c + "</span>"
+            : s
+              ? '<span class="py-303-s">' + s + "</span>"
+              : b
+                ? '<span class="py-303-b">' + b + "</span>"
+                : '<span class="py-303-k">' + k + "</span>";
+        });
+      });
+  })();
+</script>

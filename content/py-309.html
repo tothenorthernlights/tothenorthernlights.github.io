@@ -1,0 +1,1053 @@
+<style>
+  .py-303-practice-container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 1rem 0 4rem;
+    font-family:
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      sans-serif;
+    color: #e2e8f0;
+  }
+  .py-303-practice-header {
+    background: linear-gradient(
+      135deg,
+      rgba(56, 189, 248, 0.12),
+      rgba(16, 185, 129, 0.08)
+    );
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 16px;
+    padding: 1.75rem 2rem;
+    margin-bottom: 2.25rem;
+  }
+  .py-303-practice-header h1 {
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: #f8fafc;
+    margin: 0 0 0.75rem 0;
+    letter-spacing: -0.02em;
+  }
+  .py-303-practice-rule {
+    background: rgba(245, 158, 11, 0.12);
+    border-left: 4px solid #f59e0b;
+    padding: 0.85rem 1.15rem;
+    border-radius: 0 10px 10px 0;
+    font-size: 1.05rem;
+    color: #fef3c7;
+    margin: 0;
+  }
+  .py-303-practice-rule code {
+    background: rgba(0, 0, 0, 0.35);
+    padding: 0.15rem 0.45rem;
+    border-radius: 6px;
+    color: #fcd34d;
+    font-weight: 600;
+  }
+  .py-303-question-card {
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    border-left: 5px solid #38bdf8;
+    border-radius: 14px;
+    padding: 1.75rem 2rem;
+    margin-bottom: 1.75rem;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+    transition:
+      transform 0.18s ease,
+      border-color 0.18s ease,
+      box-shadow 0.18s ease;
+  }
+  .py-303-question-card:hover {
+    border-color: #334155;
+    border-left-color: #7dd3fc;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px -5px rgba(0, 0, 0, 0.55);
+  }
+  .py-303-q-top {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 0.9rem;
+  }
+  .py-303-q-badge {
+    background: rgba(56, 189, 248, 0.16);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    font-size: 0.85rem;
+    font-weight: 800;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .py-303-q-topic {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #94a3b8;
+  }
+  .py-303-q-prompt {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.6;
+    color: #f8fafc;
+    margin: 0 0 1.15rem 0;
+  }
+  .py-303-q-prompt code {
+    background: #1e293b;
+    color: #7dd3fc;
+    padding: 0.2rem 0.5rem;
+    border-radius: 6px;
+    font-size: 1.1rem;
+    border: 1px solid #334155;
+  }
+  .py-303-prompt-code {
+    background: #020617;
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+    padding: 0.9rem 1.1rem;
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: #f8fafc;
+    overflow-x: auto;
+    margin: 0.85rem 0 0 0;
+  }
+  .py-303-expected-box {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    background: #020617;
+    border: 1px dashed #334155;
+    border-radius: 10px;
+    padding: 0.85rem 1.15rem;
+    margin-bottom: 1.35rem;
+  }
+  .py-303-expected-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #64748b;
+  }
+  .py-303-expected-output {
+    font-family:
+      ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #34d399;
+    background: rgba(16, 185, 129, 0.1);
+    padding: 0.25rem 0.65rem;
+    border-radius: 6px;
+  }
+  .py-303-help-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  details.py-303-clue-box,
+  details.py-303-answer-box {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #1e293b;
+    background: rgba(15, 23, 42, 0.6);
+  }
+  details.py-303-clue-box summary,
+  details.py-303-answer-box summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.8rem 1.1rem;
+    font-size: 0.98rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+    transition: background 0.15s ease;
+  }
+  details.py-303-clue-box summary::-webkit-details-marker,
+  details.py-303-answer-box summary::-webkit-details-marker {
+    display: none;
+  }
+  details.py-303-clue-box summary {
+    color: #fbbf24;
+    background: rgba(245, 158, 11, 0.08);
+  }
+  details.py-303-clue-box summary:hover {
+    background: rgba(245, 158, 11, 0.15);
+  }
+  details.py-303-answer-box summary {
+    color: #34d399;
+    background: rgba(16, 185, 129, 0.08);
+  }
+  details.py-303-answer-box summary:hover {
+    background: rgba(16, 185, 129, 0.15);
+  }
+  details.py-303-clue-box summary::after,
+  details.py-303-answer-box summary::after {
+    content: "Click to reveal";
+    font-size: 0.8rem;
+    font-weight: 500;
+    opacity: 0.75;
+  }
+  details.py-303-clue-box[open] summary::after,
+  details.py-303-answer-box[open] summary::after {
+    content: "Hide";
+  }
+  .py-303-drawer-content {
+    padding: 1.1rem 1.25rem;
+    border-top: 1px solid #1e293b;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #cbd5e1;
+    background: #090d16;
+  }
+  .py-303-drawer-content pre {
+    background: #020617;
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+    padding: 0.9rem 1.1rem;
+    font-size: 1.05rem;
+    color: #f8fafc;
+    overflow-x: auto;
+    margin: 0 0 0.85rem 0;
+  }
+  .py-303-drawer-content code {
+    background: #1e293b;
+    color: #e2e8f0;
+    padding: 0.15rem 0.4rem;
+    border-radius: 5px;
+    font-size: 0.95rem;
+  }
+  .py-303-lesson-ref {
+    display: inline-block;
+    margin-top: 0.35rem;
+    font-size: 0.9rem;
+    color: #93c5fd;
+    background: rgba(59, 130, 246, 0.12);
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    padding: 0.3rem 0.7rem;
+    border-radius: 6px;
+  }
+</style>
+<main class="py-303-practice-container">
+  <header class="py-303-practice-header">
+    <h1>Practice: match / case</h1>
+    <p class="py-303-practice-rule">
+      <span
+        ><strong>Rule:</strong> Use only <code>match</code>, <code>case</code>,
+        <code>case _</code>, <code>|</code>, <code>as</code>, guards, nesting,
+        and <code>if / else</code> where the question says so. No
+        <code>input()</code> and no maths. You <strong>MUST</strong> print
+        <strong>EXACTLY</strong> what each question asks for. The questions get
+        trickier as you go, so think before you type!</span
+      >
+    </p>
+  </header>
+
+  <!-- Q1 -->
+  <article class="py-303-question-card">
+    <div class="py-303-q-top">
+      <span class="py-303-q-badge">Question 01</span
+      ><span class="py-303-q-topic">Your first match</span>
+    </div>
+    <p class="py-303-q-prompt">
+      Create <code>command = "go"</code>. Use <code>match</code> to print
+      <code>Stopping</code> for <code>"stop"</code> and <code>Going</code> for
+      <code>"go"</code>. For anything else, print <code>Unknown command</code>.
+    </p>
+    <div class="py-303-expected-box">
+      <span class="py-303-expected-label">Expected Output</span
+      ><span class="py-303-expected-output">Going</span>
+    </div>
+    <div class="py-303-help-actions">
+      <details class="py-303-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-303-drawer-content">
+          Write <code>match command:</code> first, then one indented
+          <code>case</code> per option. The code to run is indented four more
+          spaces under each <code>case</code>.
+        </div>
+      </details>
+      <details class="py-303-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-303-drawer-content">
+          <pre>
+command = "go"
+match command:
+    case "stop":
+        print("Stopping")
+    case "go":
+        print("Going")
+    case _:
+        print("Unknown command")</pre
+          >
+          <p>
+            <code>command</code> is <code>"go"</code>, so the second case
+            matches and Python leaves the match. The wildcard
+            <code>case _</code> is only for leftovers.
+          </p>
+          <span class="py-303-lesson-ref"
+            >📖 Review in lesson: Section 1 (Why?) &amp; Section 2
+            (Syntax)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q2 -->
+  <article class="py-303-question-card">
+    <div class="py-303-q-top">
+      <span class="py-303-q-badge">Question 02</span
+      ><span class="py-303-q-topic">The default case</span>
+    </div>
+    <p class="py-303-q-prompt">
+      Create <code>drink = "tea"</code>. Print <code>Cold juice</code> for
+      <code>"juice"</code> and <code>Fizzy soda</code> for <code>"soda"</code>.
+      For anything else, print <code>Not on the menu</code>.
+    </p>
+    <div class="py-303-expected-box">
+      <span class="py-303-expected-label">Expected Output</span
+      ><span class="py-303-expected-output">Not on the menu</span>
+    </div>
+    <div class="py-303-help-actions">
+      <details class="py-303-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-303-drawer-content">
+          Which symbol matches anything? It works like the <code>else</code> of
+          an <code>if</code>, and it goes last.
+        </div>
+      </details>
+      <details class="py-303-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-303-drawer-content">
+          <pre>
+drink = "tea"
+match drink:
+    case "juice":
+        print("Cold juice")
+    case "soda":
+        print("Fizzy soda")
+    case _:
+        print("Not on the menu")</pre
+          >
+          <p>
+            <code>"tea"</code> matches neither option, so the wildcard
+            <code>_</code> catches it.
+          </p>
+          <span class="py-303-lesson-ref"
+            >📖 Review in lesson: Section 3 (The default case)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q3 -->
+  <article class="py-303-question-card">
+    <div class="py-303-q-top">
+      <span class="py-303-q-badge">Question 03</span
+      ><span class="py-303-q-topic">Matching numbers</span>
+    </div>
+    <p class="py-303-q-prompt">
+      Create <code>ride = 2</code>. Print <code>Rocket</code> for 1,
+      <code>Mega Coaster</code> for 2, and <code>Water Slide</code> for 3. For
+      any other number, print <code>Ride not found</code>.
+    </p>
+    <div class="py-303-expected-box">
+      <span class="py-303-expected-label">Expected Output</span
+      ><span class="py-303-expected-output">Mega Coaster</span>
+    </div>
+    <div class="py-303-help-actions">
+      <details class="py-303-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-303-drawer-content">
+          Numbers need no quotes in a case: <code>case 1:</code>.
+        </div>
+      </details>
+      <details class="py-303-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-303-drawer-content">
+          <pre>
+ride = 2
+match ride:
+    case 1:
+        print("Rocket")
+    case 2:
+        print("Mega Coaster")
+    case 3:
+        print("Water Slide")
+    case _:
+        print("Ride not found")</pre
+          >
+          <p>
+            Cases can be numbers or strings, and the match is exact. 2 matches
+            the second case.
+          </p>
+          <span class="py-303-lesson-ref"
+            >📖 Review in lesson: Section 5 (Matching numbers and strings)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q4 -->
+  <article class="py-303-question-card">
+    <div class="py-303-q-top">
+      <span class="py-303-q-badge">Question 04</span
+      ><span class="py-303-q-topic">No default</span>
+    </div>
+    <p class="py-303-q-prompt">
+      Create <code>choice = "salad"</code>. Print <code>Cheesy pizza</code> for
+      <code>"pizza"</code> and <code>Juicy burger</code> for
+      <code>"burger"</code>. Nobody else gets anything, so do
+      <strong>not</strong> add a default case.
+    </p>
+    <div class="py-303-expected-box">
+      <span class="py-303-expected-label">Expected Output</span
+      ><span class="py-303-expected-output">(nothing is printed)</span>
+    </div>
+    <div class="py-303-help-actions">
+      <details class="py-303-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-303-drawer-content">
+          Just two cases. When nothing matches and there is no
+          <code>case _</code>, what does Python do?
+        </div>
+      </details>
+      <details class="py-303-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-303-drawer-content">
+          <pre>
+choice = "salad"
+match choice:
+    case "pizza":
+        print("Cheesy pizza")
+    case "burger":
+        print("Juicy burger")</pre
+          >
+          <p>
+            <code>"salad"</code> matches neither case and there is no wildcard,
+            so Python simply moves on. There is no error.
+          </p>
+          <span class="py-303-lesson-ref"
+            >📖 Review in lesson: Section 3 (The default case)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q5 -->
+  <article class="py-303-question-card">
+    <div class="py-303-q-top">
+      <span class="py-303-q-badge">Question 05</span
+      ><span class="py-303-q-topic">Capital letters</span>
+    </div>
+    <p class="py-303-q-prompt">
+      Create <code>choice = "Pizza"</code> (with a capital P). Make your match
+      print <code>Cheesy pizza</code> whatever the capital letters are, and
+      <code>Sorry</code> for anything else.
+    </p>
+    <div class="py-303-expected-box">
+      <span class="py-303-expected-label">Expected Output</span
+      ><span class="py-303-expected-output">Cheesy pizza</span>
+    </div>
+    <div class="py-303-help-actions">
+      <details class="py-303-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-303-drawer-content">
+          Matching is exact, so <code>"Pizza"</code> will not match
+          <code>"pizza"</code>. Change the <strong>subject</strong> to lowercase
+          before matching.
+        </div>
+      </details>
+      <details class="py-303-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-303-drawer-content">
+          <pre>
+choice = "Pizza"
+match choice.lower():
+    case "pizza":
+        print("Cheesy pizza")
+    case _:
+        print("Sorry")</pre
+          >
+          <p>
+            <code>choice.lower()</code> turns <code>"Pizza"</code> into
+            <code>"pizza"</code> before the match happens. The subject can be
+            any expression.
+          </p>
+          <span class="py-303-lesson-ref"
+            >📖 Review in lesson: Section 2 (Syntax) &amp; Section 5 (Matching
+            numbers and strings)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q6 -->
+  <article class="py-303-question-card">
+    <div class="py-303-q-top">
+      <span class="py-303-q-badge">Question 06</span
+      ><span class="py-303-q-topic">Several values, one reply</span>
+    </div>
+    <p class="py-303-q-prompt">
+      Create <code>day = "Saturday"</code>. Print <code>Weekend</code> for
+      Saturday or Sunday, and <code>Weekday</code> for Monday to Friday. For
+      anything else, print <code>Not a day</code>. Use only
+      <strong>three cases</strong>.
+    </p>
+    <div class="py-303-expected-box">
+      <span class="py-303-expected-label">Expected Output</span
+      ><span class="py-303-expected-output">Weekend</span>
+    </div>
+    <div class="py-303-help-actions">
+      <details class="py-303-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-303-drawer-content">
+          Join options with the <code>|</code> sign inside one
+          <code>case</code>. You will need seven day names in total across the
+          first two cases.
+        </div>
+      </details>
+      <details class="py-303-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-303-drawer-content">
+          <pre>
+day = "Saturday"
+match day:
+    case "Saturday" | "Sunday":
+        print("Weekend")
+    case "Monday" | "Tuesday" | "Wednesday" | "Thursday" | "Friday":
+        print("Weekday")
+    case _:
+        print("Not a day")</pre
+          >
+          <p>
+            The first case matches either of its two values, so
+            <code>"Saturday"</code> is caught there.
+          </p>
+          <span class="py-303-lesson-ref"
+            >📖 Review in lesson: Section 6 (Several values in one case)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q7 -->
+  <article class="py-303-question-card">
+    <div class="py-303-q-top">
+      <span class="py-303-q-badge">Question 07</span
+      ><span class="py-303-q-topic">Ranges with guards</span>
+    </div>
+    <p class="py-303-q-prompt">
+      Create <code>score = 85</code>. Print <code>Gold prize</code> for 90 or
+      more, <code>Silver prize</code> for 70 or more,
+      <code>Bronze prize</code> for 50 or more, and
+      <code>Thanks for playing!</code> for anything lower.
+    </p>
+    <div class="py-303-expected-box">
+      <span class="py-303-expected-label">Expected Output</span
+      ><span class="py-303-expected-output">Silver prize</span>
+    </div>
+    <div class="py-303-help-actions">
+      <details class="py-303-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-303-drawer-content">
+          A case can’t compare with <code>&gt;=</code> by itself. Give it a
+          name, then add a <strong>guard</strong>:
+          <code>case n if n &gt;= 90:</code>. Start with the highest prize.
+        </div>
+      </details>
+      <details class="py-303-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-303-drawer-content">
+          <pre>
+score = 85
+match score:
+    case n if n &gt;= 90:
+        print("Gold prize")
+    case n if n &gt;= 70:
+        print("Silver prize")
+    case n if n &gt;= 50:
+        print("Bronze prize")
+    case _:
+        print("Thanks for playing!")</pre
+          >
+          <p>
+            The name <code>n</code> catches 85, and the guard decides whether
+            the case applies. The first guard is <code>False</code>, the second
+            is <code>True</code>, so Silver prints and Python stops.
+          </p>
+          <span class="py-303-lesson-ref"
+            >📖 Review in lesson: Section 7 (Guards)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q8 -->
+  <article class="py-303-question-card">
+    <div class="py-303-q-top">
+      <span class="py-303-q-badge">Question 08</span
+      ><span class="py-303-q-topic">A helpful default</span>
+    </div>
+    <p class="py-303-q-prompt">
+      Create <code>choice = "salad"</code>. Print <code>Cheesy pizza</code> for
+      <code>"pizza"</code>. For anything else, print the
+      <strong>chosen item</strong> followed by <code>is not on the menu</code>,
+      so the output is <code>salad is not on the menu</code>. Do
+      <strong>not</strong> use <code>_</code>.
+    </p>
+    <div class="py-303-expected-box">
+      <span class="py-303-expected-label">Expected Output</span
+      ><span class="py-303-expected-output">salad is not on the menu</span>
+    </div>
+    <div class="py-303-help-actions">
+      <details class="py-303-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-303-drawer-content">
+          A plain name in a case matches anything <em>and stores the value</em>.
+          Use that name inside <code>print()</code>.
+        </div>
+      </details>
+      <details class="py-303-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-303-drawer-content">
+          <pre>
+choice = "salad"
+match choice:
+    case "pizza":
+        print("Cheesy pizza")
+    case other:
+        print(other, "is not on the menu")</pre
+          >
+          <p>
+            <code>other</code> matches whatever is left and holds the value
+            <code>"salad"</code>, so print can use it. The comma adds the space
+            for us.
+          </p>
+          <span class="py-303-lesson-ref"
+            >📖 Review in lesson: Section 8 (Capturing the value: names and
+            as)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q9 -->
+  <article class="py-303-question-card">
+    <div class="py-303-q-top">
+      <span class="py-303-q-badge">Question 09</span
+      ><span class="py-303-q-topic">Which one matched?</span>
+    </div>
+    <p class="py-303-q-prompt">
+      Create <code>ride = "coaster"</code>. If the ride is
+      <code>"rocket"</code>, <code>"coaster"</code> or <code>"slide"</code>,
+      print <code>Great choice:</code> followed by the ride name. Otherwise,
+      print <code>Ride not found</code>. Use a <strong>single case</strong> for
+      the three rides.
+    </p>
+    <div class="py-303-expected-box">
+      <span class="py-303-expected-label">Expected Output</span
+      ><span class="py-303-expected-output">Great choice: coaster</span>
+    </div>
+    <div class="py-303-help-actions">
+      <details class="py-303-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-303-drawer-content">
+          Join the three names with <code>|</code>, then add <code>as</code> and
+          a name to remember which one matched.
+        </div>
+      </details>
+      <details class="py-303-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-303-drawer-content">
+          <pre>
+ride = "coaster"
+match ride:
+    case "rocket" | "coaster" | "slide" as picked:
+        print("Great choice:", picked)
+    case _:
+        print("Ride not found")</pre
+          >
+          <p>
+            <code>as picked</code> stores whichever value matched, which here is
+            <code>"coaster"</code>.
+          </p>
+          <span class="py-303-lesson-ref"
+            >📖 Review in lesson: Section 6 (Several values) &amp; Section 8
+            (Capturing the value: names and as)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q10 -->
+  <article class="py-303-question-card">
+    <div class="py-303-q-top">
+      <span class="py-303-q-badge">Question 10</span
+      ><span class="py-303-q-topic">Fix the SyntaxError</span>
+    </div>
+    <div class="py-303-q-prompt">
+      This code stops with a <code>SyntaxError</code>. Fix the one wrong line so
+      it prints <code>Weekend</code>.
+      <pre class="py-303-prompt-code">
+day = "Sunday"
+match day:
+    case "Saturday" or "Sunday":
+        print("Weekend")
+    case _:
+        print("Weekday")</pre
+      >
+    </div>
+    <div class="py-303-expected-box">
+      <span class="py-303-expected-label">Expected Output</span
+      ><span class="py-303-expected-output">Weekend</span>
+    </div>
+    <div class="py-303-help-actions">
+      <details class="py-303-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-303-drawer-content">
+          In an <code>if</code>, you join questions with the word
+          <code>or</code>. Inside a <code>case</code>, a different symbol is
+          used for “or”.
+        </div>
+      </details>
+      <details class="py-303-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-303-drawer-content">
+          <pre>
+day = "Sunday"
+match day:
+    case "Saturday" | "Sunday":
+        print("Weekend")
+    case _:
+        print("Weekday")</pre
+          >
+          <p>
+            The word <code>or</code> isn’t allowed in a case. The vertical bar
+            <code>|</code> is the way to say “any of these values”.
+          </p>
+          <span class="py-303-lesson-ref"
+            >📖 Review in lesson: Section 6 (Several values) &amp; Section 13
+            (Common mistakes)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q11 -->
+  <article class="py-303-question-card">
+    <div class="py-303-q-top">
+      <span class="py-303-q-badge">Question 11</span
+      ><span class="py-303-q-topic">The prize order bug</span>
+    </div>
+    <div class="py-303-q-prompt">
+      A visitor with a score of <code>95</code> should win the
+      <code>Gold prize</code>, but this code gives them the wrong prize. Fix it
+      by changing the <strong>order</strong> of the cases only.
+      <pre class="py-303-prompt-code">
+score = 95
+match score:
+    case n if n &gt;= 50:
+        print("Bronze prize")
+    case n if n &gt;= 70:
+        print("Silver prize")
+    case n if n &gt;= 90:
+        print("Gold prize")
+    case _:
+        print("Thanks for playing!")</pre
+      >
+    </div>
+    <div class="py-303-expected-box">
+      <span class="py-303-expected-label">Expected Output</span
+      ><span class="py-303-expected-output">Gold prize</span>
+    </div>
+    <div class="py-303-help-actions">
+      <details class="py-303-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-303-drawer-content">
+          The first matching case wins, and Python then leaves the match. Which
+          guard is <code>True</code> for almost every high score? Put the
+          narrowest condition first.
+        </div>
+      </details>
+      <details class="py-303-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-303-drawer-content">
+          <pre>
+score = 95
+match score:
+    case n if n &gt;= 90:
+        print("Gold prize")
+    case n if n &gt;= 70:
+        print("Silver prize")
+    case n if n &gt;= 50:
+        print("Bronze prize")
+    case _:
+        print("Thanks for playing!")</pre
+          >
+          <p>
+            Every guard that fits 95 is <code>True</code>, so the first one in
+            the list wins. Going from the highest to the lowest prize makes each
+            score meet the right case, just like the order rule in an
+            <code>elif</code> chain.
+          </p>
+          <span class="py-303-lesson-ref"
+            >📖 Review in lesson: Section 4 (First match wins) &amp; Section 7
+            (Guards)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q12 -->
+  <article class="py-303-question-card">
+    <div class="py-303-q-top">
+      <span class="py-303-q-badge">Question 12</span
+      ><span class="py-303-q-topic">Match inside a match</span>
+    </div>
+    <p class="py-303-q-prompt">
+      Create <code>category = "drink"</code> and <code>item = "tea"</code>. Use
+      a <strong>nested match</strong>. For <code>"food"</code>, an inner match
+      prints <code>Cheesy pizza</code> for <code>"pizza"</code> or
+      <code>Hot fries</code> for <code>"fries"</code>, and
+      <code>Not on the food menu</code> for anything else. For
+      <code>"drink"</code>, an inner match prints <code>Cold juice</code> for
+      <code>"juice"</code> or <code>Fizzy soda</code> for <code>"soda"</code>,
+      and <code>Not on the drink menu</code> for anything else. Any other
+      category prints <code>Unknown category</code>.
+    </p>
+    <div class="py-303-expected-box">
+      <span class="py-303-expected-label">Expected Output</span
+      ><span class="py-303-expected-output">Not on the drink menu</span>
+    </div>
+    <div class="py-303-help-actions">
+      <details class="py-303-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-303-drawer-content">
+          Each <code>case</code> of the outer match holds its own
+          <code>match item:</code>, indented four spaces further. Each inner
+          match needs its own <code>case _</code>.
+        </div>
+      </details>
+      <details class="py-303-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-303-drawer-content">
+          <pre>
+category = "drink"
+item = "tea"
+match category:
+    case "food":
+        match item:
+            case "pizza":
+                print("Cheesy pizza")
+            case "fries":
+                print("Hot fries")
+            case _:
+                print("Not on the food menu")
+    case "drink":
+        match item:
+            case "juice":
+                print("Cold juice")
+            case "soda":
+                print("Fizzy soda")
+            case _:
+                print("Not on the drink menu")
+    case _:
+        print("Unknown category")</pre
+          >
+          <p>
+            The outer match picks the <code>"drink"</code> branch and starts a
+            new inner match. <code>"tea"</code> matches neither drink, so the
+            <em>inner</em> wildcard runs. The outer <code>case _</code> is never
+            reached.
+          </p>
+          <span class="py-303-lesson-ref"
+            >📖 Review in lesson: Section 10 (Nested match)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q13 -->
+  <article class="py-303-question-card">
+    <div class="py-303-q-top">
+      <span class="py-303-q-badge">Question 13</span
+      ><span class="py-303-q-topic">Ride selector with a height rule</span>
+    </div>
+    <p class="py-303-q-prompt">
+      Create <code>ride = "coaster"</code> and <code>height = 110</code>. Print
+      <code>Rocket: all heights welcome</code> for <code>"rocket"</code>. For
+      <code>"coaster"</code>, use a
+      <strong>nested match on the height</strong> with a guard: print
+      <code>Coaster: welcome aboard!</code> for 120 or more, and
+      <code>Coaster: too short</code> otherwise. Any other ride prints
+      <code>Ride not found</code>.
+    </p>
+    <div class="py-303-expected-box">
+      <span class="py-303-expected-label">Expected Output</span
+      ><span class="py-303-expected-output">Coaster: too short</span>
+    </div>
+    <div class="py-303-help-actions">
+      <details class="py-303-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-303-drawer-content">
+          The <code>"coaster"</code> case holds a second
+          <code>match height:</code>. Inside it, use
+          <code>case h if h &gt;= 120:</code> and then a wildcard for everyone
+          else.
+        </div>
+      </details>
+      <details class="py-303-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-303-drawer-content">
+          <pre>
+ride = "coaster"
+height = 110
+match ride:
+    case "rocket":
+        print("Rocket: all heights welcome")
+    case "coaster":
+        match height:
+            case h if h &gt;= 120:
+                print("Coaster: welcome aboard!")
+            case _:
+                print("Coaster: too short")
+    case _:
+        print("Ride not found")</pre
+          >
+          <p>
+            The outer match enters the <code>"coaster"</code> case. In the inner
+            match, 110 fails the guard <code>h &gt;= 120</code>, so the inner
+            wildcard prints “too short”.
+          </p>
+          <span class="py-303-lesson-ref"
+            >📖 Review in lesson: Section 7 (Guards) &amp; Section 10 (Nested
+            match)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q14 -->
+  <article class="py-303-question-card">
+    <div class="py-303-q-top">
+      <span class="py-303-q-badge">Question 14</span
+      ><span class="py-303-q-topic">The bare name trap</span>
+    </div>
+    <div class="py-303-q-prompt">
+      This code stops with a <code>SyntaxError</code>. Fix it so it prints
+      <code>It is blue</code>.
+      <pre class="py-303-prompt-code">
+color = "red"
+match "blue":
+    case color:
+        print("It is red")
+    case "blue":
+        print("It is blue")</pre
+      >
+    </div>
+    <div class="py-303-expected-box">
+      <span class="py-303-expected-label">Expected Output</span
+      ><span class="py-303-expected-output">It is blue</span>
+    </div>
+    <div class="py-303-help-actions">
+      <details class="py-303-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-303-drawer-content">
+          A bare name like <code>color</code> in a case is
+          <strong>never compared</strong> with the variable. It matches
+          everything, so the case after it could never run. What should the
+          first case be, if you want to test for the text <code>"red"</code>?
+        </div>
+      </details>
+      <details class="py-303-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-303-drawer-content">
+          <pre>
+color = "red"
+match "blue":
+    case "red":
+        print("It is red")
+    case "blue":
+        print("It is blue")</pre
+          >
+          <p>
+            The case needs a literal value, such as <code>"red"</code>. Writing
+            <code>case color:</code> does not compare with the variable; it
+            matches anything and overwrites <code>color</code>.
+          </p>
+          <span class="py-303-lesson-ref"
+            >📖 Review in lesson: Section 8 (Capturing the value) &amp; Section
+            13 (Common mistakes)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q15 -->
+  <article class="py-303-question-card">
+    <div class="py-303-q-top">
+      <span class="py-303-q-badge">Question 15</span
+      ><span class="py-303-q-topic">The full snack bar</span>
+    </div>
+    <p class="py-303-q-prompt">
+      Create <code>category = "Food"</code> and <code>item = "Burger"</code>.
+      Make both subjects <strong>lowercase</strong> before matching. For
+      <code>"food"</code>, an inner match prints <code>Serving</code> followed
+      by the dish name for <code>"pizza"</code> or <code>"burger"</code> (use
+      <code>|</code> and <code>as</code>), and
+      <code>Not on the food menu</code> for anything else. For
+      <code>"drink"</code>, print <code>Cold drinks are at the kiosk</code>. Any
+      other category prints <code>Unknown category</code>.
+    </p>
+    <div class="py-303-expected-box">
+      <span class="py-303-expected-label">Expected Output</span
+      ><span class="py-303-expected-output">Serving burger</span>
+    </div>
+    <div class="py-303-help-actions">
+      <details class="py-303-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-303-drawer-content">
+          This one uses almost everything: <code>.lower()</code> on both
+          subjects, a nested match, <code>|</code> with <code>as</code>, and
+          wildcards. Remember that <code>as</code> stores the
+          <em>lowercase</em> value, because that is what was matched.
+        </div>
+      </details>
+      <details class="py-303-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-303-drawer-content">
+          <pre>
+category = "Food"
+item = "Burger"
+match category.lower():
+    case "food":
+        match item.lower():
+            case "pizza" | "burger" as dish:
+                print("Serving", dish)
+            case _:
+                print("Not on the food menu")
+    case "drink":
+        print("Cold drinks are at the kiosk")
+    case _:
+        print("Unknown category")</pre
+          >
+          <p>
+            <code>"Food"</code> becomes <code>"food"</code> and enters the first
+            case. Inside, <code>"Burger"</code> becomes <code>"burger"</code>,
+            matches the or-pattern, and <code>as dish</code> stores that
+            lowercase word, so the output is <code>Serving burger</code>.
+          </p>
+          <span class="py-303-lesson-ref"
+            >📖 Review in lesson: Sections 5, 6, 8 &amp; 10 (values, many
+            values, as, nested match)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+</main>

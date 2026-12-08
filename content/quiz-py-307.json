@@ -1,0 +1,325 @@
+{
+  "title": "match / case Quiz",
+  "questions": [
+    {
+      "id": "e1",
+      "level": "easy",
+      "q": "Which keyword starts a match block?",
+      "options": ["match", "switch", "case", "select"],
+      "answer": 0,
+      "explain": "A match block starts with the word match, followed by the value to look at and a colon."
+    },
+    {
+      "id": "e2",
+      "level": "easy",
+      "q": "What does match / case compare?",
+      "options": [
+        "Two different variables to each other",
+        "A number against a range only",
+        "Two strings letter by letter",
+        "One value against many fixed options"
+      ],
+      "answer": 3,
+      "explain": "You name one value (the subject) and list the options it could be. That is exactly the job match is made for."
+    },
+    {
+      "id": "e3",
+      "level": "easy",
+      "q": "What must the end of a match line have?",
+      "options": ["A semicolon ;", "A period .", "A colon :", "Nothing"],
+      "answer": 2,
+      "explain": "Like if, the line match choice: ends with a colon. Every case line needs one too."
+    },
+    {
+      "id": "e4",
+      "level": "easy",
+      "q": "Which symbol is the wildcard that matches anything?",
+      "options": ["*", "_", "?", "#"],
+      "answer": 1,
+      "explain": "The underscore _ is the wildcard. case _: catches everything that earlier cases did not."
+    },
+    {
+      "id": "e5",
+      "level": "easy",
+      "q": "What does this code print?",
+      "code": "command = \"go\"\nmatch command:\n    case \"stop\":\n        print(\"Stopping\")\n    case \"go\":\n        print(\"Going\")",
+      "options": ["Stopping", "Nothing", "Both lines", "Going"],
+      "answer": 3,
+      "explain": "command is \"go\", so the second case matches and prints Going."
+    },
+    {
+      "id": "e6",
+      "level": "easy",
+      "q": "How far are the case lines indented under match?",
+      "options": [
+        "Not at all",
+        "Four spaces",
+        "Eight spaces",
+        "One tab and one space"
+      ],
+      "answer": 1,
+      "explain": "Each case is indented four spaces under match, and the code to run is indented four more spaces under its case."
+    },
+    {
+      "id": "e7",
+      "level": "easy",
+      "q": "Which is the first Python version that has match / case?",
+      "options": ["Python 2.7", "Python 3.6", "Python 3.10", "Python 4.0"],
+      "answer": 2,
+      "explain": "match / case arrived in Python 3.10. Older versions give a SyntaxError."
+    },
+    {
+      "id": "e8",
+      "level": "easy",
+      "q": "What happens if no case matches and there is no case _ ?",
+      "options": [
+        "Nothing happens and Python moves on",
+        "Python guesses the closest case",
+        "The last case runs anyway",
+        "An error stops the program"
+      ],
+      "answer": 0,
+      "explain": "Just like an elif chain with no else, nothing runs and there is no error."
+    },
+    {
+      "id": "e9",
+      "level": "easy",
+      "q": "Which part of a match works like the else of an if?",
+      "options": ["case else:", "case _:", "case default:", "case None:"],
+      "answer": 1,
+      "explain": "case _: matches anything left over, so it acts as the default, like else."
+    },
+    {
+      "id": "e10",
+      "level": "easy",
+      "q": "Which symbol joins several values in one case?",
+      "options": ["&", "+", "|", ","],
+      "answer": 2,
+      "explain": "The vertical bar | means “or” inside a case, for example case \"Saturday\" | \"Sunday\":"
+    },
+    {
+      "id": "m1",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "choice = \"Pizza\"\nmatch choice:\n    case \"pizza\":\n        print(\"Pizza\")\n    case _:\n        print(\"Unknown\")",
+      "options": ["Unknown", "Pizza", "Both lines", "Nothing"],
+      "answer": 0,
+      "explain": "Matching is exact, so \"Pizza\" with a capital P does not match \"pizza\". The wildcard catches it."
+    },
+    {
+      "id": "m2",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "choice = \"Pizza\"\nmatch choice.lower():\n    case \"pizza\":\n        print(\"Pizza\")\n    case _:\n        print(\"Unknown\")",
+      "options": ["Unknown", "Error", "Nothing", "Pizza"],
+      "answer": 3,
+      "explain": "choice.lower() changes \"Pizza\" to \"pizza\" before matching, so the first case matches."
+    },
+    {
+      "id": "m3",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "day = \"Sunday\"\nmatch day:\n    case \"Saturday\" | \"Sunday\":\n        print(\"Weekend\")\n    case _:\n        print(\"Weekday\")",
+      "options": ["Weekday", "Both lines", "Weekend", "Nothing"],
+      "answer": 2,
+      "explain": "\"Sunday\" is one of the two values joined by |, so the first case matches."
+    },
+    {
+      "id": "m4",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "number = 15\nmatch number:\n    case n if n > 10:\n        print(\"Big\")\n    case n if n > 5:\n        print(\"Medium\")\n    case _:\n        print(\"Small\")",
+      "options": ["Medium", "Big", "Small", "Big and Medium"],
+      "answer": 1,
+      "explain": "n catches 15 and 15 > 10 is True, so the first case wins. Python never checks the others."
+    },
+    {
+      "id": "m5",
+      "level": "medium",
+      "q": "Why is this case a mistake?",
+      "code": "match score:\n    case > 5:\n        print(\"High\")",
+      "options": [
+        "It must use == instead of >",
+        "The number 5 is too small",
+        "It needs two colons",
+        "Comparisons like > can't be used directly as a pattern; use a guard instead"
+      ],
+      "answer": 3,
+      "explain": "Patterns match exact values and shapes. For ranges, write a guard: case n if n > 5:"
+    },
+    {
+      "id": "m6",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "choice = \"salad\"\nmatch choice:\n    case \"pizza\":\n        print(\"Cheesy pizza\")\n    case other:\n        print(other, \"is not on the menu\")",
+      "options": [
+        "salad is not on the menu",
+        "other is not on the menu",
+        "salad",
+        "Nothing"
+      ],
+      "answer": 0,
+      "explain": "A plain name like other matches anything and stores the value, so print can use it."
+    },
+    {
+      "id": "m7",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "ride = \"rocket\"\nmatch ride:\n    case \"rocket\" | \"coaster\" as picked:\n        print(\"Great choice:\", picked)\n    case _:\n        print(\"Ride not found\")",
+      "options": [
+        "Great choice: picked",
+        "Great choice: rocket",
+        "Great choice: coaster",
+        "Ride not found"
+      ],
+      "answer": 1,
+      "explain": "as stores whichever option matched under the name picked, which here is \"rocket\"."
+    },
+    {
+      "id": "m8",
+      "level": "medium",
+      "q": "Do you need to write break after a case to stop Python from running the next one?",
+      "options": [
+        "Yes, always",
+        "Only for the last case",
+        "No, Python leaves the match after the first matching case",
+        "Only when using |"
+      ],
+      "answer": 2,
+      "explain": "There is no falling through in Python. After one case runs, the whole match is finished."
+    },
+    {
+      "id": "m9",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "vip = False\nmatch vip:\n    case True:\n        print(\"VIP lane\")\n    case False:\n        print(\"Normal lane\")",
+      "options": ["VIP lane", "Both lines", "Normal lane", "Nothing"],
+      "answer": 2,
+      "explain": "vip is False, so case False matches. True, False and None can be used directly as patterns."
+    },
+    {
+      "id": "m10",
+      "level": "medium",
+      "q": "What happens if case _: is placed before other cases?",
+      "options": [
+        "It's a SyntaxError, because the cases after it could never run",
+        "The other cases run first anyway",
+        "It works normally",
+        "Python ignores the wildcard"
+      ],
+      "answer": 0,
+      "explain": "Python refuses: \"wildcard makes remaining patterns unreachable\". The wildcard must always be last."
+    },
+    {
+      "id": "h1",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "category = \"food\"\nitem = \"soda\"\nmatch category:\n    case \"food\":\n        match item:\n            case \"pizza\":\n                print(\"Cheesy pizza\")\n            case \"fries\":\n                print(\"Hot fries\")\n            case _:\n                print(\"Not on the food menu\")\n    case \"drink\":\n        match item:\n            case \"soda\":\n                print(\"Fizzy soda\")\n            case _:\n                print(\"Not on the drink menu\")\n    case _:\n        print(\"Unknown category\")",
+      "options": [
+        "Fizzy soda",
+        "Unknown category",
+        "Not on the drink menu",
+        "Not on the food menu"
+      ],
+      "answer": 3,
+      "explain": "The category is \"food\", so Python enters the food block. Inside it, \"soda\" matches neither case, so the inner wildcard runs. The drink block is never checked."
+    },
+    {
+      "id": "h2",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "category = \"toys\"\nitem = \"soda\"\nmatch category:\n    case \"food\":\n        match item:\n            case \"pizza\":\n                print(\"Cheesy pizza\")\n            case \"fries\":\n                print(\"Hot fries\")\n            case _:\n                print(\"Not on the food menu\")\n    case \"drink\":\n        match item:\n            case \"soda\":\n                print(\"Fizzy soda\")\n            case _:\n                print(\"Not on the drink menu\")\n    case _:\n        print(\"Unknown category\")",
+      "options": [
+        "Not on the drink menu",
+        "Not on the food menu",
+        "Unknown category",
+        "Nothing"
+      ],
+      "answer": 2,
+      "explain": "\"toys\" matches neither outer case, so the outer wildcard runs. Neither inner match is ever started."
+    },
+    {
+      "id": "h3",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "score = 60\nmatch score:\n    case n if n >= 50 and n < 70:\n        print(\"Bronze\")\n    case n if n >= 70:\n        print(\"Silver\")\n    case _:\n        print(\"Nothing\")",
+      "options": ["Silver", "Bronze", "Nothing", "Bronze and Silver"],
+      "answer": 1,
+      "explain": "60 satisfies n >= 50 and n < 70, so the first guard is True. A guard can use and, or and not like any condition."
+    },
+    {
+      "id": "h4",
+      "level": "hard",
+      "q": "What does this code print? Think about the order.",
+      "code": "x = 3\nmatch x:\n    case n if n > 0:\n        print(\"Positive\")\n    case 3:\n        print(\"Three\")",
+      "options": ["Three", "Nothing", "Positive and Three", "Positive"],
+      "answer": 3,
+      "explain": "The first case has a name n that fits 3, and the guard n > 0 is True, so it wins. The more specific case 3 is never reached. Order matters, as with elif."
+    },
+    {
+      "id": "h5",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "color = \"red\"\nmatch \"blue\":\n    case color:\n        print(\"Matched\", color)",
+      "options": ["Matched blue", "Matched red", "Nothing", "An error"],
+      "answer": 0,
+      "explain": "A bare name is never compared with an existing variable. case color: matches anything and stores \"blue\" in color, overwriting \"red\"."
+    },
+    {
+      "id": "h6",
+      "level": "hard",
+      "q": "Which case correctly matches either \"Saturday\" or \"Sunday\"?",
+      "options": [
+        "case \"Saturday\" or \"Sunday\":",
+        "case \"Saturday\" | \"Sunday\":",
+        "case \"Saturday\" and \"Sunday\":",
+        "case \"Saturday\", or \"Sunday\":"
+      ],
+      "answer": 1,
+      "explain": "Inside a case, the | sign means “or”. Using the word or is a SyntaxError."
+    },
+    {
+      "id": "h7",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "category = \"drink\"\nage = 15\nmatch category:\n    case \"drink\":\n        if age < 12:\n            print(\"Kids cup\")\n        else:\n            print(\"Large cup\")\n    case _:\n        print(\"Unknown category\")",
+      "options": ["Kids cup", "Unknown category", "Large cup", "Nothing"],
+      "answer": 2,
+      "explain": "The case matches \"drink\", and inside it an ordinary if / else runs. 15 < 12 is False, so the else prints."
+    },
+    {
+      "id": "h8",
+      "level": "hard",
+      "q": "Which job suits match / case best?",
+      "options": [
+        "Printing a different message for each of five menu items typed by the user",
+        "Checking if the temperature is above 30 and the humidity is below 50",
+        "Checking if one number is bigger than another",
+        "Comparing two different variables to each other"
+      ],
+      "answer": 0,
+      "explain": "match shines when one value is compared against many fixed options. The others involve ranges, different variables, or a single check, where if / elif is clearer."
+    },
+    {
+      "id": "h9",
+      "level": "hard",
+      "q": "In a nested match, how many spaces is the code inside an inner case indented?",
+      "options": ["8", "12", "16", "20"],
+      "answer": 2,
+      "explain": "match is at 0, case at 4, the inner match at 8, the inner case at 12, and the code to run at 16."
+    },
+    {
+      "id": "h10",
+      "level": "hard",
+      "q": "Which statement is TRUE?",
+      "options": [
+        "case _: can be placed anywhere in the match",
+        "After one case runs, Python keeps checking the cases below it",
+        "match / case works in every Python version",
+        "A bare name in a case matches anything and stores the value"
+      ],
+      "answer": 3,
+      "explain": "A bare name matches anything and stores it, which is why it can only be last (or have a guard). The wildcard must be last, the first match wins, and Python 3.10 or newer is needed."
+    }
+  ]
+}
