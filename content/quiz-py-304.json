@@ -1,0 +1,349 @@
+{
+  "title": "Multiple Conditions and Nested if Quiz",
+  "questions": [
+    {
+      "id": "e1",
+      "level": "easy",
+      "q": "Which word means that BOTH conditions must be True?",
+      "options": ["or", "and", "not", "elif"],
+      "answer": 1,
+      "explain": "and is only True when every question on its sides is True."
+    },
+    {
+      "id": "e2",
+      "level": "easy",
+      "q": "Which word means that AT LEAST ONE condition must be True?",
+      "options": ["and", "not", "or", "else"],
+      "answer": 2,
+      "explain": "or is True when one side, or both sides, are True."
+    },
+    {
+      "id": "e3",
+      "level": "easy",
+      "q": "What does this code print?",
+      "code": "print(True and False)",
+      "options": ["True", "False", "Error", "TrueFalse"],
+      "answer": 1,
+      "explain": "and needs both sides to be True. One side is False, so the answer is False."
+    },
+    {
+      "id": "e4",
+      "level": "easy",
+      "q": "What does this code print?",
+      "code": "print(True or False)",
+      "options": ["True", "False", "Error", "TrueFalse"],
+      "answer": 0,
+      "explain": "or only needs one side to be True, and the left side is True."
+    },
+    {
+      "id": "e5",
+      "level": "easy",
+      "q": "What does the word not do?",
+      "options": [
+        "Joins two conditions together",
+        "Ends an if block",
+        "Flips True to False and False to True",
+        "Checks if two values are equal"
+      ],
+      "answer": 2,
+      "explain": "not flips the answer. not True is False, and not False is True."
+    },
+    {
+      "id": "e6",
+      "level": "easy",
+      "q": "What does this code print?",
+      "code": "print(not True)",
+      "options": ["True", "False", "Error", "not True"],
+      "answer": 1,
+      "explain": "not flips True into False."
+    },
+    {
+      "id": "e7",
+      "level": "easy",
+      "q": "What is a nested if?",
+      "options": [
+        "An if with no else",
+        "An if that uses and",
+        "Two if statements in a row",
+        "An if placed inside another if"
+      ],
+      "answer": 3,
+      "explain": "Nested means one thing inside another. A nested if is an if inside an if."
+    },
+    {
+      "id": "e8",
+      "level": "easy",
+      "q": "How is the inner block of a nested if written?",
+      "options": [
+        "Indented four more spaces than the outer if",
+        "At the same indentation as the outer if",
+        "Inside quotes",
+        "On the same line as the outer if"
+      ],
+      "answer": 0,
+      "explain": "Every level of nesting is indented four more spaces."
+    },
+    {
+      "id": "e9",
+      "level": "easy",
+      "q": "What does this code print?",
+      "code": "print(7 > 5 and 7 < 10)",
+      "options": ["False", "7", "Error", "True"],
+      "answer": 3,
+      "explain": "7 > 5 is True and 7 < 10 is True. Both sides are True, so and gives True."
+    },
+    {
+      "id": "e10",
+      "level": "easy",
+      "q": "Which is the shortcut for checking that height is between 120 and 200 (including both)?",
+      "options": [
+        "120 <= height <= 200",
+        "120 and 200 height",
+        "height == 120 to 200",
+        "height >= 120 or 200"
+      ],
+      "answer": 0,
+      "explain": "Python lets you chain comparisons like in maths. It means the same as height >= 120 and height <= 200."
+    },
+    {
+      "id": "m1",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "print(False or False)",
+      "options": ["True", "False", "Error", "FalseFalse"],
+      "answer": 1,
+      "explain": "or needs at least one True side. Both sides are False, so the answer is False."
+    },
+    {
+      "id": "m2",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "age = 70\nif age < 12 or age >= 60:\n    print(\"Discount ticket\")\nelse:\n    print(\"Full price\")",
+      "options": ["Discount ticket", "Full price", "Both lines", "Nothing"],
+      "answer": 0,
+      "explain": "70 < 12 is False, but 70 >= 60 is True. or only needs one True side, so the if block runs."
+    },
+    {
+      "id": "m3",
+      "level": "medium",
+      "q": "Why is this condition a mistake?",
+      "code": "if age == 5 or 6:",
+      "options": [
+        "or can't be used with numbers",
+        "The 6 on its own counts as True, so the condition always passes",
+        "It needs two equals signs after the or",
+        "It should use and instead"
+      ],
+      "answer": 1,
+      "explain": "Each side of or must be a full question. A lone 6 counts as True, so the condition is always True. It should be age == 5 or age == 6."
+    },
+    {
+      "id": "m4",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "print(True or False and False)",
+      "options": ["True", "False", "Error", "None"],
+      "answer": 0,
+      "explain": "and goes before or. False and False is False, then True or False is True."
+    },
+    {
+      "id": "m5",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "print((True or False) and False)",
+      "options": ["True", "Error", "False", "None"],
+      "answer": 2,
+      "explain": "The parentheses make the or go first, giving True. Then True and False is False."
+    },
+    {
+      "id": "m6",
+      "level": "medium",
+      "q": "When you mix them, in which order does Python work them out?",
+      "options": [
+        "or, then and, then not",
+        "and, then or, then not",
+        "not, then and, then or",
+        "left to right, always"
+      ],
+      "answer": 2,
+      "explain": "not goes first, then and, then or. That's why parentheses help when you mix and with or."
+    },
+    {
+      "id": "m7",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "ticket = \"no\"\nheight = 100\nif ticket == \"yes\":\n    if height >= 120:\n        print(\"Welcome aboard!\")\n    else:\n        print(\"Sorry, you are too short.\")\nelse:\n    print(\"Please buy a ticket first.\")",
+      "options": [
+        "Welcome aboard!",
+        "Sorry, you are too short.",
+        "Please buy a ticket first.",
+        "Nothing"
+      ],
+      "answer": 2,
+      "explain": "The outer condition is False, so the inner block is never even checked. The outer else runs."
+    },
+    {
+      "id": "m8",
+      "level": "medium",
+      "q": "Which condition means the same as the one below?",
+      "code": "if not ticket == \"yes\":",
+      "options": [
+        "if ticket == \"no\":",
+        "if ticket != \"yes\":",
+        "if ticket == not \"yes\":",
+        "if not ticket != \"yes\":"
+      ],
+      "answer": 1,
+      "explain": "not (ticket == \"yes\") and ticket != \"yes\" ask the same thing. Note that ticket == \"no\" is different, because the ticket could be something else like \"maybe\"."
+    },
+    {
+      "id": "m9",
+      "level": "medium",
+      "q": "In nested code, which if does an else belong to?",
+      "options": [
+        "The first if in the file",
+        "The closest if above it, whatever its indentation",
+        "The if at the same indentation level",
+        "The last if in the file"
+      ],
+      "answer": 2,
+      "explain": "Indentation decides. An else lines up with the if it belongs to."
+    },
+    {
+      "id": "m10",
+      "level": "medium",
+      "q": "When is this condition True?",
+      "code": "if a and b and c:",
+      "options": [
+        "When at least one of a, b, c is True",
+        "When exactly one of them is True",
+        "Only when all three are True",
+        "Only when a is True"
+      ],
+      "answer": 2,
+      "explain": "and chains need every question to be True. One False ruins it."
+    },
+    {
+      "id": "h1",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "day = \"Saturday\"\nticket = \"no\"\nif day == \"Saturday\" or day == \"Sunday\" and ticket == \"yes\":\n    print(\"Enter the park\")\nelse:\n    print(\"No entry\")",
+      "options": ["No entry", "Enter the park", "Both lines", "Error"],
+      "answer": 1,
+      "explain": "and goes first: day == \"Sunday\" and ticket == \"yes\" is False. Then day == \"Saturday\" or False is True, so a visitor with no ticket gets in. This is the bug that parentheses prevent."
+    },
+    {
+      "id": "h2",
+      "level": "hard",
+      "q": "Which condition correctly means \"it's the weekend AND the visitor has a ticket\"?",
+      "options": [
+        "day == \"Saturday\" or day == \"Sunday\" and ticket == \"yes\"",
+        "(day == \"Saturday\" or day == \"Sunday\") and ticket == \"yes\"",
+        "day == \"Saturday\" or (day == \"Sunday\" and ticket == \"yes\")",
+        "day == \"Saturday\" and day == \"Sunday\" and ticket == \"yes\""
+      ],
+      "answer": 1,
+      "explain": "The parentheses force the weekend check to happen first. The last option can never be True, because a day can't be both Saturday and Sunday."
+    },
+    {
+      "id": "h3",
+      "level": "hard",
+      "q": "With ticket = \"no\" and height = 130, what does this code print?",
+      "code": "if ticket == \"yes\":\n    if height >= 120:\n        print(\"Welcome aboard!\")\n    else:\n        print(\"Too short\")",
+      "options": ["Welcome aboard!", "Too short", "Both lines", "Nothing"],
+      "answer": 3,
+      "explain": "The outer if is False and has no else of its own. The else belongs to the inner if, which is never reached."
+    },
+    {
+      "id": "h4",
+      "level": "hard",
+      "q": "With ticket = \"no\" and height = 130, what does this code print?",
+      "code": "if ticket == \"yes\":\n    if height >= 120:\n        print(\"Welcome aboard!\")\nelse:\n    print(\"Buy a ticket first\")",
+      "options": [
+        "Welcome aboard!",
+        "Nothing",
+        "Buy a ticket first",
+        "Both lines"
+      ],
+      "answer": 2,
+      "explain": "This else is lined up with the outer if. The outer condition is False, so the else runs."
+    },
+    {
+      "id": "h5",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "x = 15\nprint(not (x >= 12 and x <= 19))",
+      "options": ["True", "False", "15", "Error"],
+      "answer": 1,
+      "explain": "x >= 12 and x <= 19 is True and True, which is True. not flips it to False."
+    },
+    {
+      "id": "h6",
+      "level": "hard",
+      "q": "When is a nested if a better choice than and?",
+      "options": [
+        "When you want the code to be as short as possible",
+        "When you need a different message for each reason someone fails",
+        "When you have only one condition",
+        "When you want Python to skip the else"
+      ],
+      "answer": 1,
+      "explain": "With and, any failure gives one else. With nesting, each level can have its own else and its own message."
+    },
+    {
+      "id": "h7",
+      "level": "hard",
+      "q": "Which single if does the same job as this nested code (the inner if has no else)?",
+      "code": "if ticket == \"yes\":\n    if height >= 120:\n        print(\"Welcome\")",
+      "options": [
+        "if ticket == \"yes\" or height >= 120:",
+        "if ticket == \"yes\" and height >= 120:",
+        "if not ticket == \"yes\" and height >= 120:",
+        "if ticket == \"yes\" and height > 120:"
+      ],
+      "answer": 1,
+      "explain": "Both checks must pass, so and is the match. The last option is different because > excludes exactly 120."
+    },
+    {
+      "id": "h8",
+      "level": "hard",
+      "q": "With ticket = \"no\" and age = 70, what does this code print?",
+      "code": "if ticket != \"yes\":\n    print(\"Buy a ticket first\")\nelif age < 12 or age >= 60:\n    print(\"Discount ride\")\nelse:\n    print(\"Standard ride\")",
+      "options": [
+        "Buy a ticket first",
+        "Discount ride",
+        "Standard ride",
+        "Buy a ticket first and Discount ride"
+      ],
+      "answer": 0,
+      "explain": "ticket != \"yes\" is True, so the first block runs and Python skips the elif, even though age >= 60 would also be True."
+    },
+    {
+      "id": "h9",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "day = \"Monday\"\nage = 8\nif day == \"Saturday\" or day == \"Sunday\":\n    if age < 12:\n        print(\"Weekend kids price: $5\")\n    else:\n        print(\"Weekend adult price: $10\")\nelse:\n    if age < 12:\n        print(\"Weekday kids price: $3\")\n    else:\n        print(\"Weekday adult price: $6\")",
+      "options": [
+        "Weekend kids price: $5",
+        "Weekday adult price: $6",
+        "Weekend adult price: $10",
+        "Weekday kids price: $3"
+      ],
+      "answer": 3,
+      "explain": "Monday is not Saturday or Sunday, so the outer else runs. Inside it, 8 < 12 is True, so the kids price prints."
+    },
+    {
+      "id": "h10",
+      "level": "hard",
+      "q": "Which statement is TRUE?",
+      "options": [
+        "and is worked out before not",
+        "Every nested if must have an else",
+        "Parentheses can change the result when you mix and with or",
+        "Each side of or can be just a value, like 6"
+      ],
+      "answer": 2,
+      "explain": "Parentheses change the order of evaluation. not goes first, then and, then or. An else is optional, and each side of or must be a full question."
+    }
+  ]
+}

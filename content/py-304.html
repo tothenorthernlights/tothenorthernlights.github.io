@@ -1,0 +1,718 @@
+<style>
+  .py-302-lesson {
+    --p-ink: #1d2333;
+    --p-muted: #5a6479;
+    --p-accent: #2f4fd8;
+    --p-line: #d9ddea;
+    --p-code: #ebeef7;
+    --p-str: #1b7a4b;
+    --p-com: #7a8499;
+    --p-kw: #b0307a;
+    --p-out: #1b2133;
+    --p-outink: #dbe4ff;
+    --p-errbg: #fdeeee;
+    --p-err: #a11d1d;
+    --p-okbg: #e8f6ee;
+    --p-ok: #17653d;
+    --p-notebg: #eef1ff;
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 1rem;
+    color: var(--p-ink);
+    font:
+      18px/1.65 system-ui,
+      -apple-system,
+      "Segoe UI",
+      Roboto,
+      sans-serif;
+    box-sizing: border-box;
+  }
+  @media (prefers-color-scheme: dark) {
+    .py-302-lesson {
+      --p-ink: #e6e9f4;
+      --p-muted: #9aa3b8;
+      --p-accent: #8ea2ff;
+      --p-line: #2b3144;
+      --p-code: #1b2030;
+      --p-str: #6fd6a1;
+      --p-com: #7f8aa3;
+      --p-kw: #f08ccb;
+      --p-out: #0a0d16;
+      --p-outink: #cfd9ff;
+      --p-errbg: #2a1719;
+      --p-err: #ff9d9d;
+      --p-okbg: #142a1e;
+      --p-ok: #8fe3b4;
+      --p-notebg: #1a2040;
+    }
+  }
+  .py-302-lesson * {
+    box-sizing: border-box;
+  }
+  .py-302-lesson h1 {
+    font-size: 2.2rem;
+    line-height: 1.15;
+    margin: 0 0 0.6rem;
+  }
+  .py-302-lesson h2 {
+    font-size: 1.5rem;
+    line-height: 1.25;
+    margin: 3rem 0 0.6rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--p-line);
+  }
+  .py-302-lesson .py-302-sub {
+    margin-top: 2rem;
+  }
+  .py-302-lesson p {
+    margin: 0.7rem 0;
+    max-width: 40rem;
+  }
+  .py-302-lesson .py-302-lead {
+    color: var(--p-muted);
+    font-size: 1.1rem;
+  }
+  .py-302-lesson code,
+  .py-302-lesson pre {
+    font-family: ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  .py-302-lesson p code,
+  .py-302-lesson li code,
+  .py-302-lesson td code,
+  .py-302-lesson th code {
+    background: var(--p-code);
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+    font-size: 0.88em;
+  }
+  .py-302-lesson pre {
+    margin: 0.9rem 0;
+    padding: 0.9rem 1rem;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    max-width: 100%;
+  }
+  .py-302-lesson .py-302-code {
+    background: var(--p-code);
+    border-left: 4px solid var(--p-accent);
+  }
+  .py-302-lesson .py-302-out {
+    background: var(--p-out);
+    color: var(--p-outink);
+    margin-top: -0.4rem;
+    border-radius: 0 0 8px 8px;
+  }
+  .py-302-lesson .py-302-out::before {
+    content: "Output";
+    display: block;
+    color: #8b97c4;
+    font-size: 0.75rem;
+    margin-bottom: 0.3rem;
+  }
+  .py-302-lesson .py-302-s {
+    color: var(--p-str);
+  }
+  .py-302-lesson .py-302-c {
+    color: var(--p-com);
+    font-style: italic;
+  }
+  .py-302-lesson .py-302-b {
+    color: var(--p-accent);
+    font-weight: 600;
+  }
+  .py-302-lesson .py-302-k {
+    color: var(--p-kw);
+    font-weight: 600;
+  }
+  .py-302-lesson .py-302-note,
+  .py-302-lesson .py-302-good,
+  .py-302-lesson .py-302-warn {
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    margin: 1rem 0;
+  }
+  .py-302-lesson .py-302-note {
+    background: var(--p-notebg);
+  }
+  .py-302-lesson .py-302-good {
+    background: var(--p-okbg);
+    color: var(--p-ok);
+  }
+  .py-302-lesson .py-302-warn {
+    background: var(--p-errbg);
+    color: var(--p-err);
+  }
+  .py-302-lesson .py-302-note p,
+  .py-302-lesson .py-302-good p,
+  .py-302-lesson .py-302-warn p {
+    margin: 0.2rem 0;
+  }
+  .py-302-lesson .py-302-wrap {
+    overflow-x: auto;
+    margin: 1rem 0;
+  }
+  .py-302-lesson table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.95rem;
+  }
+  .py-302-lesson th,
+  .py-302-lesson td {
+    border-bottom: 1px solid var(--p-line);
+    padding: 0.5rem 0.6rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  .py-302-lesson .py-302-nav {
+    margin: 1.2rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    font-size: 0.95rem;
+  }
+  .py-302-lesson .py-302-nav a {
+    color: var(--p-accent);
+  }
+  .py-302-lesson ul,
+  .py-302-lesson ol {
+    padding-left: 1.3rem;
+  }
+  .py-302-lesson li {
+    margin: 0.3rem 0;
+  }
+</style>
+<div class="py-302-lesson">
+  <h1>Multiple conditions and nested if / else</h1>
+  <p class="py-302-lead">
+    The Mega Coaster is the park’s biggest ride, and one question at the gate is
+    no longer enough. In this lesson you will learn how to ask several questions
+    at once, how to put one decision inside another, and how to choose between
+    the two.
+  </p>
+  <nav class="py-302-nav">
+    <a href="#py-302-and">1. and</a><a href="#py-302-or">2. or</a
+    ><a href="#py-302-not">3. not</a><a href="#py-302-mix">4. Mixing them</a
+    ><a href="#py-302-chain">5. Chained comparison</a
+    ><a href="#py-302-elif">6. In elif</a
+    ><a href="#py-302-nested">7. Nested if</a
+    ><a href="#py-302-else">8. Which else?</a
+    ><a href="#py-302-vs">9. and vs nested</a
+    ><a href="#py-302-branches">10. Deeper nesting</a
+    ><a href="#py-302-mistakes">11. Mistakes</a
+    ><a href="#py-302-recap">12. Recap</a>
+  </nav>
+
+  <h2 id="py-302-and">1. Both must be true: and</h2>
+  <p>
+    To ride the Mega Coaster, a visitor needs to be tall enough <b>and</b> hold
+    a ticket. Two questions, and both answers must be <code>True</code>:
+  </p>
+  <pre class="py-302-code">
+height = 130
+ticket = "yes"
+if height &gt;= 120 and ticket == "yes":
+    print("Welcome aboard the Mega Coaster!")
+else:
+    print("Sorry, you can't ride.")</pre
+  >
+  <pre class="py-302-out">Welcome aboard the Mega Coaster!</pre>
+  <p>
+    If <em>either</em> question is <code>False</code> (too short, or no ticket),
+    the whole condition is <code>False</code> and the <code>else</code> runs.
+    Here is every possible combination:
+  </p>
+  <div class="py-302-wrap">
+    <table>
+      <tr>
+        <th>Left side</th>
+        <th>Right side</th>
+        <th><code>left and right</code></th>
+      </tr>
+      <tr>
+        <td>True</td>
+        <td>True</td>
+        <td><b>True</b></td>
+      </tr>
+      <tr>
+        <td>True</td>
+        <td>False</td>
+        <td>False</td>
+      </tr>
+      <tr>
+        <td>False</td>
+        <td>True</td>
+        <td>False</td>
+      </tr>
+      <tr>
+        <td>False</td>
+        <td>False</td>
+        <td>False</td>
+      </tr>
+    </table>
+  </div>
+  <p>
+    You are not limited to two questions. <code>a and b and c</code> is True
+    only if all three are True.
+  </p>
+
+  <h2 id="py-302-or">2. At least one must be true: or</h2>
+  <p>
+    The ticket booth gives a discount to children <b>or</b> seniors. A visitor
+    only has to be one of them:
+  </p>
+  <pre class="py-302-code">
+age = 70
+if age &lt; 12 or age &gt;= 60:
+    print("Discount ticket")
+else:
+    print("Full price")</pre
+  >
+  <pre class="py-302-out">Discount ticket</pre>
+  <div class="py-302-wrap">
+    <table>
+      <tr>
+        <th>Left side</th>
+        <th>Right side</th>
+        <th><code>left or right</code></th>
+      </tr>
+      <tr>
+        <td>True</td>
+        <td>True</td>
+        <td><b>True</b></td>
+      </tr>
+      <tr>
+        <td>True</td>
+        <td>False</td>
+        <td><b>True</b></td>
+      </tr>
+      <tr>
+        <td>False</td>
+        <td>True</td>
+        <td><b>True</b></td>
+      </tr>
+      <tr>
+        <td>False</td>
+        <td>False</td>
+        <td>False</td>
+      </tr>
+    </table>
+  </div>
+  <div class="py-302-warn">
+    <p>
+      <b>A very common mistake:</b> each side of <code>or</code> (and
+      <code>and</code>) must be a <em>complete question</em>.
+    </p>
+  </div>
+  <pre class="py-302-code">
+if age == 5 or 6:        # wrong: always counts as True
+if age == 5 or age == 6: # right</pre
+  >
+  <p>
+    In the wrong version, Python reads <code>6</code> on its own as a second
+    question, and any number other than 0 counts as <code>True</code>. So the
+    condition passes for every age.
+  </p>
+
+  <h2 id="py-302-not">3. Flipping the answer: not</h2>
+  <p>
+    <code>not</code> turns <code>True</code> into <code>False</code>, and
+    <code>False</code> into <code>True</code>. These two conditions mean the
+    same thing:
+  </p>
+  <pre class="py-302-code">
+ticket = "no"
+if not ticket == "yes":
+    print("Please buy a ticket first.")
+if ticket != "yes":
+    print("Please buy a ticket first.")</pre
+  >
+  <pre class="py-302-out">
+Please buy a ticket first.
+Please buy a ticket first.</pre
+  >
+  <p>
+    Use whichever reads more clearly. For simple cases <code>!=</code> is
+    shorter, while <code>not</code> is handy in front of a longer condition,
+    like <code>not (age &gt;= 12 and age &lt;= 19)</code>.
+  </p>
+
+  <h2 id="py-302-mix">4. Mixing and, or, not: who goes first?</h2>
+  <p>
+    When you mix them, Python has an order, just like multiplication goes before
+    addition in maths:
+  </p>
+  <ol>
+    <li><code>not</code> goes first</li>
+    <li>then <code>and</code></li>
+    <li>then <code>or</code></li>
+  </ol>
+  <pre class="py-302-code">
+print(True or False and False)
+print((True or False) and False)</pre
+  >
+  <pre class="py-302-out">
+True
+False</pre
+  >
+  <p>
+    In the first line, <code>False and False</code> is worked out first (False),
+    then <code>True or False</code> gives True. In the second line, the
+    <b>parentheses</b> force the <code>or</code> to go first, which changes the
+    answer. Here is how that causes a real bug at the park. Weekend visitors are
+    allowed in, but only with a ticket:
+  </p>
+  <pre class="py-302-code">
+day = "Saturday"
+ticket = "no"
+if day == "Saturday" or day == "Sunday" and ticket == "yes":
+    print("Enter the park")
+else:
+    print("No entry")</pre
+  >
+  <pre class="py-302-out">Enter the park</pre>
+  <p>
+    Oops, a visitor with no ticket got in. Python worked out
+    <code>day == "Sunday" and ticket == "yes"</code> first, and then the
+    Saturday check on its own was enough. Add parentheses to say what you mean:
+  </p>
+  <pre class="py-302-code">
+if (day == "Saturday" or day == "Sunday") and ticket == "yes":
+    print("Enter the park")
+else:
+    print("No entry")</pre
+  >
+  <pre class="py-302-out">No entry</pre>
+  <div class="py-302-good">
+    <p>
+      <b>Rule of thumb:</b> whenever you mix <code>and</code> with
+      <code>or</code>, use parentheses. It protects you from bugs and makes the
+      code easier to read.
+    </p>
+  </div>
+
+  <h2 id="py-302-chain">5. A shortcut: chained comparisons</h2>
+  <p>
+    To check that a value sits between two numbers, you could write
+    <code>and</code>, but Python lets you write it the way you would in maths:
+  </p>
+  <pre class="py-302-code">
+height = 150
+if 120 &lt;= height &lt;= 200:
+    print("Perfect height for the Mega Coaster")</pre
+  >
+  <pre class="py-302-out">Perfect height for the Mega Coaster</pre>
+  <p>
+    This is exactly the same as
+    <code>height &gt;= 120 and height &lt;= 200</code>, only shorter.
+  </p>
+
+  <h2 id="py-302-elif">6. Multiple conditions inside elif</h2>
+  <p>
+    Every <code>if</code> and <code>elif</code> can use <code>and</code>,
+    <code>or</code> and <code>not</code>. The checks still run from top to
+    bottom, and the first True one wins:
+  </p>
+  <pre class="py-302-code">
+age = 15
+ticket = "yes"
+if ticket != "yes":
+    print("Buy a ticket first")
+elif age &lt; 12 or age &gt;= 60:
+    print("Discount ride")
+else:
+    print("Standard ride")</pre
+  >
+  <pre class="py-302-out">Standard ride</pre>
+  <p>
+    Notice the order: the ticket check is first because it must stop everyone
+    without a ticket, whatever their age.
+  </p>
+
+  <h2 id="py-302-nested">7. Decisions inside decisions: nested if</h2>
+  <p>
+    Sometimes a second question only makes sense <em>after</em> the first one is
+    answered. At the gate, the guard first checks for a ticket, and
+    <em>only then</em> measures your height. That is a <b>nested if</b>, which
+    is an <code>if</code> placed inside another <code>if</code>:
+  </p>
+  <pre class="py-302-code">
+ticket = "yes"
+height = 100
+if ticket == "yes":
+    if height &gt;= 120:
+        print("Welcome aboard!")
+    else:
+        print("Sorry, you are too short.")
+else:
+    print("Please buy a ticket first.")</pre
+  >
+  <pre class="py-302-out">Sorry, you are too short.</pre>
+  <p>
+    Each level of nesting is indented <b>four more spaces</b>. Follow the path
+    Python takes:
+  </p>
+  <ol>
+    <li>
+      <code>ticket == "yes"</code> is True, so we step into the outer block.
+    </li>
+    <li>
+      Now the inner question is asked: <code>height &gt;= 120</code> is False.
+    </li>
+    <li>So the inner <code>else</code> runs and prints “too short”.</li>
+    <li>The outer <code>else</code> is skipped entirely.</li>
+  </ol>
+  <div class="py-302-wrap">
+    <table>
+      <tr>
+        <th>Ticket</th>
+        <th>Height</th>
+        <th>Result</th>
+      </tr>
+      <tr>
+        <td>no</td>
+        <td>(never checked)</td>
+        <td>Please buy a ticket first.</td>
+      </tr>
+      <tr>
+        <td>yes</td>
+        <td>100</td>
+        <td>Sorry, you are too short.</td>
+      </tr>
+      <tr>
+        <td>yes</td>
+        <td>130</td>
+        <td>Welcome aboard!</td>
+      </tr>
+    </table>
+  </div>
+
+  <h2 id="py-302-else">8. Which if does this else belong to?</h2>
+  <p>
+    Python decides using <b>indentation</b>: an <code>else</code> belongs to the
+    <code>if</code> that is lined up directly above it. Look at these two
+    programs. They differ only by the indentation of the <code>else</code>, and
+    we run both with <code>ticket = "no"</code> and <code>height = 130</code>:
+  </p>
+  <pre class="py-302-code">
+if ticket == "yes":
+    if height &gt;= 120:
+        print("Welcome aboard!")
+    else:
+        print("Too short")      # belongs to the inner if</pre
+  >
+  <pre class="py-302-out">(nothing is printed)</pre>
+  <pre class="py-302-code">
+if ticket == "yes":
+    if height &gt;= 120:
+        print("Welcome aboard!")
+else:
+    print("Buy a ticket first") # belongs to the outer if</pre
+  >
+  <pre class="py-302-out">Buy a ticket first</pre>
+  <p>
+    Same words, different program. When you read or write nested code, always
+    trace each <code>else</code> up to the <code>if</code> at the same
+    indentation.
+  </p>
+
+  <h2 id="py-302-vs">9. and vs nested: how to choose</h2>
+  <p>
+    These two programs behave the same, because the inner <code>if</code> has no
+    <code>else</code>:
+  </p>
+  <pre class="py-302-code">
+if ticket == "yes":
+    if height &gt;= 120:
+        print("Welcome aboard!")
+
+if ticket == "yes" and height &gt;= 120:
+    print("Welcome aboard!")</pre
+  >
+  <p>
+    So when would you pick nesting? Ask yourself one question:
+    <b>do I need a different message for each reason someone fails?</b>
+  </p>
+  <div class="py-302-wrap">
+    <table>
+      <tr>
+        <th>Use <code>and</code> when…</th>
+        <th>Use nested <code>if</code> when…</th>
+      </tr>
+      <tr>
+        <td>
+          One outcome for “everything passed”, and one for “anything failed”
+        </td>
+        <td>Each failure needs its own response (no ticket vs too short)</td>
+      </tr>
+      <tr>
+        <td>Both checks are equally important and independent</td>
+        <td>The second check only makes sense after the first passes</td>
+      </tr>
+      <tr>
+        <td>You want short, flat code</td>
+        <td>You want the code to follow the steps a person would take</td>
+      </tr>
+    </table>
+  </div>
+
+  <h2 id="py-302-branches">10. Nesting deeper: inside else and elif</h2>
+  <p>
+    You can nest inside <em>any</em> branch, not only the first <code>if</code>.
+    At the weekend the park has different prices from weekdays, and kids pay
+    less on both:
+  </p>
+  <pre class="py-302-code">
+day = "Sunday"
+age = 8
+if day == "Saturday" or day == "Sunday":
+    if age &lt; 12:
+        print("Weekend kids price: $5")
+    else:
+        print("Weekend adult price: $10")
+else:
+    if age &lt; 12:
+        print("Weekday kids price: $3")
+    else:
+        print("Weekday adult price: $6")</pre
+  >
+  <pre class="py-302-out">Weekend kids price: $5</pre>
+  <p>
+    Notice that the outer condition uses <code>or</code>, and each branch has
+    its own nested <code>if / else</code>. Nesting and multiple conditions work
+    together.
+  </p>
+  <div class="py-302-note">
+    <p>
+      <b>Don’t go too deep.</b> Three or more levels is hard to read, and people
+      call it “arrow code” because the indentation points like an arrow. Flatten
+      it whenever you can:
+    </p>
+  </div>
+  <pre class="py-302-code">
+if ticket == "yes":
+    if height &gt;= 120:
+        if age &gt;= 8:
+            print("Welcome aboard!")
+
+if ticket == "yes" and height &gt;= 120 and age &gt;= 8:
+    print("Welcome aboard!")</pre
+  >
+
+  <h2 id="py-302-mistakes">11. Common mistakes</h2>
+  <div class="py-302-wrap">
+    <table>
+      <tr>
+        <th>Mistake</th>
+        <th>What goes wrong</th>
+        <th>Fix</th>
+      </tr>
+      <tr>
+        <td><code>age == 5 or 6</code></td>
+        <td>Always True</td>
+        <td><code>age == 5 or age == 6</code></td>
+      </tr>
+      <tr>
+        <td>Mixing <code>and</code> / <code>or</code> with no brackets</td>
+        <td><code>and</code> goes first, so the logic isn’t what you meant</td>
+        <td>Add parentheses</td>
+      </tr>
+      <tr>
+        <td><code>else</code> indented to the wrong level</td>
+        <td>It attaches to a different <code>if</code></td>
+        <td>Line it up with its <code>if</code></td>
+      </tr>
+      <tr>
+        <td>Inner block not indented further</td>
+        <td><code>IndentationError</code></td>
+        <td>Add 4 more spaces per level</td>
+      </tr>
+      <tr>
+        <td><code>if x = 5:</code> or a missing colon</td>
+        <td><code>SyntaxError</code></td>
+        <td>Use <code>==</code> and end with <code>:</code></td>
+      </tr>
+      <tr>
+        <td>Nesting three or four levels deep</td>
+        <td>Hard to read and debug</td>
+        <td>Flatten with <code>and</code> or <code>elif</code></td>
+      </tr>
+    </table>
+  </div>
+
+  <h2 id="py-302-recap">12. Recap</h2>
+  <div class="py-302-wrap">
+    <table>
+      <tr>
+        <th>Tool</th>
+        <th>Meaning</th>
+        <th>Remember</th>
+      </tr>
+      <tr>
+        <td><code>and</code></td>
+        <td>All questions must be True</td>
+        <td>One False ruins it</td>
+      </tr>
+      <tr>
+        <td><code>or</code></td>
+        <td>At least one must be True</td>
+        <td>Repeat the full question on each side</td>
+      </tr>
+      <tr>
+        <td><code>not</code></td>
+        <td>Flips True and False</td>
+        <td>Same as <code>!=</code> for simple checks</td>
+      </tr>
+      <tr>
+        <td>Order</td>
+        <td><code>not</code>, then <code>and</code>, then <code>or</code></td>
+        <td>Use parentheses when mixing</td>
+      </tr>
+      <tr>
+        <td><code>a &lt;= x &lt;= b</code></td>
+        <td>Between two values</td>
+        <td>Short for <code>and</code></td>
+      </tr>
+      <tr>
+        <td>Nested <code>if</code></td>
+        <td>A second question after the first passes</td>
+        <td>
+          Each <code>else</code> belongs to the <code>if</code> at its
+          indentation
+        </td>
+      </tr>
+    </table>
+  </div>
+  <div class="py-302-good">
+    <p>
+      <b>Remember:</b> use <code>and</code> / <code>or</code> to ask several
+      questions in one line, and use nesting when you need a different reply for
+      each reason that fails. Keep nesting shallow, and trace every
+      <code>else</code> back to its <code>if</code>.
+    </p>
+  </div>
+</div>
+<script>
+  (function () {
+    var re =
+      /(#.*$)|(f?"[^"\n]*"|f?'[^'\n]*')|\b(print|input|int|str)\b|\b(if|elif|else|and|or|not|True|False)\b/gm;
+    document
+      .querySelectorAll(".py-302-lesson pre.py-302-code")
+      .forEach(function (el) {
+        var t = el.textContent
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+        el.innerHTML = t.replace(re, function (m, c, s, b, k) {
+          return c
+            ? '<span class="py-302-c">' + c + "</span>"
+            : s
+              ? '<span class="py-302-s">' + s + "</span>"
+              : b
+                ? '<span class="py-302-b">' + b + "</span>"
+                : '<span class="py-302-k">' + k + "</span>";
+        });
+      });
+  })();
+</script>
