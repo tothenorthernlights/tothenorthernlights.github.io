@@ -1,0 +1,910 @@
+<style>
+  .py-304-practice-container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 1rem 0 4rem;
+    font-family:
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      sans-serif;
+    color: #e2e8f0;
+  }
+  .py-304-practice-header {
+    background: linear-gradient(
+      135deg,
+      rgba(56, 189, 248, 0.12),
+      rgba(16, 185, 129, 0.08)
+    );
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 16px;
+    padding: 1.75rem 2rem;
+    margin-bottom: 2.25rem;
+  }
+  .py-304-practice-header h1 {
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: #f8fafc;
+    margin: 0 0 0.75rem 0;
+    letter-spacing: -0.02em;
+  }
+  .py-304-practice-rule {
+    background: rgba(245, 158, 11, 0.12);
+    border-left: 4px solid #f59e0b;
+    padding: 0.85rem 1.15rem;
+    border-radius: 0 10px 10px 0;
+    font-size: 1.05rem;
+    color: #fef3c7;
+    margin: 0;
+  }
+  .py-304-practice-rule code {
+    background: rgba(0, 0, 0, 0.35);
+    padding: 0.15rem 0.45rem;
+    border-radius: 6px;
+    color: #fcd34d;
+    font-weight: 600;
+  }
+  .py-304-question-card {
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    border-left: 5px solid #38bdf8;
+    border-radius: 14px;
+    padding: 1.75rem 2rem;
+    margin-bottom: 1.75rem;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+    transition:
+      transform 0.18s ease,
+      border-color 0.18s ease,
+      box-shadow 0.18s ease;
+  }
+  .py-304-question-card:hover {
+    border-color: #334155;
+    border-left-color: #7dd3fc;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px -5px rgba(0, 0, 0, 0.55);
+  }
+  .py-304-q-top {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 0.9rem;
+  }
+  .py-304-q-badge {
+    background: rgba(56, 189, 248, 0.16);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    font-size: 0.85rem;
+    font-weight: 800;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .py-304-q-topic {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #94a3b8;
+  }
+  .py-304-q-prompt {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.6;
+    color: #f8fafc;
+    margin: 0 0 1.15rem 0;
+  }
+  .py-304-q-prompt code {
+    background: #1e293b;
+    color: #7dd3fc;
+    padding: 0.2rem 0.5rem;
+    border-radius: 6px;
+    font-size: 1.1rem;
+    border: 1px solid #334155;
+  }
+  .py-304-prompt-code {
+    background: #020617;
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+    padding: 0.9rem 1.1rem;
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: #f8fafc;
+    overflow-x: auto;
+    margin: 0.85rem 0 0 0;
+  }
+  .py-304-expected-box {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    background: #020617;
+    border: 1px dashed #334155;
+    border-radius: 10px;
+    padding: 0.85rem 1.15rem;
+    margin-bottom: 1.35rem;
+  }
+  .py-304-expected-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #64748b;
+  }
+  .py-304-expected-output {
+    font-family:
+      ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #34d399;
+    background: rgba(16, 185, 129, 0.1);
+    padding: 0.25rem 0.65rem;
+    border-radius: 6px;
+  }
+  .py-304-help-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  details.py-304-clue-box,
+  details.py-304-answer-box {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #1e293b;
+    background: rgba(15, 23, 42, 0.6);
+  }
+  details.py-304-clue-box summary,
+  details.py-304-answer-box summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.8rem 1.1rem;
+    font-size: 0.98rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+    transition: background 0.15s ease;
+  }
+  details.py-304-clue-box summary::-webkit-details-marker,
+  details.py-304-answer-box summary::-webkit-details-marker {
+    display: none;
+  }
+  details.py-304-clue-box summary {
+    color: #fbbf24;
+    background: rgba(245, 158, 11, 0.08);
+  }
+  details.py-304-clue-box summary:hover {
+    background: rgba(245, 158, 11, 0.15);
+  }
+  details.py-304-answer-box summary {
+    color: #34d399;
+    background: rgba(16, 185, 129, 0.08);
+  }
+  details.py-304-answer-box summary:hover {
+    background: rgba(16, 185, 129, 0.15);
+  }
+  details.py-304-clue-box summary::after,
+  details.py-304-answer-box summary::after {
+    content: "Click to reveal";
+    font-size: 0.8rem;
+    font-weight: 500;
+    opacity: 0.75;
+  }
+  details.py-304-clue-box[open] summary::after,
+  details.py-304-answer-box[open] summary::after {
+    content: "Hide";
+  }
+  .py-304-drawer-content {
+    padding: 1.1rem 1.25rem;
+    border-top: 1px solid #1e293b;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #cbd5e1;
+    background: #090d16;
+  }
+  .py-304-drawer-content pre {
+    background: #020617;
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+    padding: 0.9rem 1.1rem;
+    font-size: 1.05rem;
+    color: #f8fafc;
+    overflow-x: auto;
+    margin: 0 0 0.85rem 0;
+  }
+  .py-304-drawer-content code {
+    background: #1e293b;
+    color: #e2e8f0;
+    padding: 0.15rem 0.4rem;
+    border-radius: 5px;
+    font-size: 0.95rem;
+  }
+  .py-304-lesson-ref {
+    display: inline-block;
+    margin-top: 0.35rem;
+    font-size: 0.9rem;
+    color: #93c5fd;
+    background: rgba(59, 130, 246, 0.12);
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    padding: 0.3rem 0.7rem;
+    border-radius: 6px;
+  }
+</style>
+<main class="py-304-practice-container">
+  <header class="py-304-practice-header">
+    <h1>Practice: for loops and range()</h1>
+    <p class="py-304-practice-rule">
+      <span
+        ><strong>Rule:</strong> Use only <code>for</code>, <code>range()</code>,
+        <code>print(..., end=...)</code>, <code>if / else</code>,
+        <code>break</code>, <code>continue</code> and nested loops. No lists and
+        no <code>input()</code>. You <strong>MUST</strong> print
+        <strong>EXACTLY</strong> what each question asks for (a space at the
+        very end of a line is fine). The questions get trickier as you go, so
+        think before you type!</span
+      >
+    </p>
+  </header>
+
+  <!-- Q1 -->
+  <article class="py-304-question-card">
+    <div class="py-304-q-top">
+      <span class="py-304-q-badge">Question 01</span
+      ><span class="py-304-q-topic">Repeat it</span>
+    </div>
+    <p class="py-304-q-prompt">
+      Use a <code>for</code> loop with <code>range</code> to print
+      <code>Safety check done</code> exactly <strong>4 times</strong>, each on
+      its own line.
+    </p>
+    <div class="py-304-expected-box">
+      <span class="py-304-expected-label">Expected Output</span
+      ><span class="py-304-expected-output"
+        >Safety check done<br />Safety check done<br />Safety check done<br />Safety
+        check done</span
+      >
+    </div>
+    <div class="py-304-help-actions">
+      <details class="py-304-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-304-drawer-content">
+          With a single number, <code>range(n)</code> repeats exactly
+          <code>n</code> times. You don’t need to use the loop variable at all.
+        </div>
+      </details>
+      <details class="py-304-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-304-drawer-content">
+          <pre>
+for i in range(4):
+    print("Safety check done")</pre
+          >
+          <p>
+            <code>range(4)</code> produces 0, 1, 2, 3, which is four values, so
+            the body runs four times.
+          </p>
+          <span class="py-304-lesson-ref"
+            >📖 Review in lesson: Section 1 (Why loops?) &amp; Section 4
+            (range(stop))</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q2 -->
+  <article class="py-304-question-card">
+    <div class="py-304-q-top">
+      <span class="py-304-q-badge">Question 02</span
+      ><span class="py-304-q-topic">Counting from zero</span>
+    </div>
+    <p class="py-304-q-prompt">
+      Print the numbers <code>0</code> to <code>4</code> on
+      <strong>one line</strong>, separated by spaces.
+    </p>
+    <div class="py-304-expected-box">
+      <span class="py-304-expected-label">Expected Output</span
+      ><span class="py-304-expected-output">0 1 2 3 4</span>
+    </div>
+    <div class="py-304-help-actions">
+      <details class="py-304-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-304-drawer-content">
+          Use the loop variable inside <code>print()</code>, and add
+          <code>end=" "</code> so each number stays on the same line.
+        </div>
+      </details>
+      <details class="py-304-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-304-drawer-content">
+          <pre>
+for i in range(5):
+    print(i, end=" ")</pre
+          >
+          <p>
+            <code>range(5)</code> starts at 0 and stops before 5.
+            <code>end=" "</code> swaps the new line for a space.
+          </p>
+          <span class="py-304-lesson-ref"
+            >📖 Review in lesson: Section 3 (One-line printing) &amp; Section 4
+            (range(stop))</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q3 -->
+  <article class="py-304-question-card">
+    <div class="py-304-q-top">
+      <span class="py-304-q-badge">Question 03</span
+      ><span class="py-304-q-topic">Pick the start</span>
+    </div>
+    <p class="py-304-q-prompt">
+      Print the numbers <code>1</code> to <code>5</code> on one line, separated
+      by spaces.
+    </p>
+    <div class="py-304-expected-box">
+      <span class="py-304-expected-label">Expected Output</span
+      ><span class="py-304-expected-output">1 2 3 4 5</span>
+    </div>
+    <div class="py-304-help-actions">
+      <details class="py-304-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-304-drawer-content">
+          You need to start at 1, so give <code>range</code> two numbers.
+          Remember that the stop number is <strong>never included</strong>.
+        </div>
+      </details>
+      <details class="py-304-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-304-drawer-content">
+          <pre>
+for i in range(1, 6):
+    print(i, end=" ")</pre
+          >
+          <p>The stop number is excluded, so to reach 5 the stop must be 6.</p>
+          <span class="py-304-lesson-ref"
+            >📖 Review in lesson: Section 5 (range(start, stop))</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q4 -->
+  <article class="py-304-question-card">
+    <div class="py-304-q-top">
+      <span class="py-304-q-badge">Question 04</span
+      ><span class="py-304-q-topic">Jumping by two</span>
+    </div>
+    <p class="py-304-q-prompt">
+      Print the even numbers from <code>0</code> to <code>10</code>,
+      <strong>including 10</strong>, on one line.
+    </p>
+    <div class="py-304-expected-box">
+      <span class="py-304-expected-label">Expected Output</span
+      ><span class="py-304-expected-output">0 2 4 6 8 10</span>
+    </div>
+    <div class="py-304-help-actions">
+      <details class="py-304-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-304-drawer-content">
+          This needs three numbers in <code>range</code>: start, stop and step.
+          Which stop number lets 10 sneak in?
+        </div>
+      </details>
+      <details class="py-304-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-304-drawer-content">
+          <pre>
+for i in range(0, 11, 2):
+    print(i, end=" ")</pre
+          >
+          <p>
+            With a step of 2 the values are 0, 2, 4, 6, 8, 10. The stop must be
+            11, because 10 would be excluded.
+          </p>
+          <span class="py-304-lesson-ref"
+            >📖 Review in lesson: Section 6 (range(start, stop, step))</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q5 -->
+  <article class="py-304-question-card">
+    <div class="py-304-q-top">
+      <span class="py-304-q-badge">Question 05</span
+      ><span class="py-304-q-topic">Rocket countdown</span>
+    </div>
+    <p class="py-304-q-prompt">
+      Print a countdown from <code>5</code> to <code>1</code> on one line, then
+      print <code>Liftoff!</code> on the same line.
+    </p>
+    <div class="py-304-expected-box">
+      <span class="py-304-expected-label">Expected Output</span
+      ><span class="py-304-expected-output">5 4 3 2 1 Liftoff!</span>
+    </div>
+    <div class="py-304-help-actions">
+      <details class="py-304-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-304-drawer-content">
+          Count down with a <strong>negative step</strong>. The
+          <code>print("Liftoff!")</code> must not be indented, so it runs once
+          after the loop.
+        </div>
+      </details>
+      <details class="py-304-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-304-drawer-content">
+          <pre>
+for i in range(5, 0, -1):
+    print(i, end=" ")
+print("Liftoff!")</pre
+          >
+          <p>
+            A step of -1 counts down, and the stop of 0 is excluded, so the last
+            number is 1. The last line is outside the loop.
+          </p>
+          <span class="py-304-lesson-ref"
+            >📖 Review in lesson: Section 7 (Counting down)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q6 -->
+  <article class="py-304-question-card">
+    <div class="py-304-q-top">
+      <span class="py-304-q-badge">Question 06</span
+      ><span class="py-304-q-topic">Down to zero</span>
+    </div>
+    <p class="py-304-q-prompt">
+      Print <code>10 8 6 4 2 0</code> on one line, counting down in steps of 2
+      and <strong>including 0</strong>.
+    </p>
+    <div class="py-304-expected-box">
+      <span class="py-304-expected-label">Expected Output</span
+      ><span class="py-304-expected-output">10 8 6 4 2 0</span>
+    </div>
+    <div class="py-304-help-actions">
+      <details class="py-304-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-304-drawer-content">
+          A negative step of -2. The stop is excluded, so which stop number lets
+          0 through?
+        </div>
+      </details>
+      <details class="py-304-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-304-drawer-content">
+          <pre>
+for i in range(10, -1, -2):
+    print(i, end=" ")</pre
+          >
+          <p>
+            The values are 10, 8, 6, 4, 2, 0. With a stop of -1, the number 0 is
+            still included, and -2 is never reached.
+          </p>
+          <span class="py-304-lesson-ref"
+            >📖 Review in lesson: Section 7 (Counting down)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q7 -->
+  <article class="py-304-question-card">
+    <div class="py-304-q-top">
+      <span class="py-304-q-badge">Question 07</span
+      ><span class="py-304-q-topic">Shout every letter</span>
+    </div>
+    <p class="py-304-q-prompt">
+      Loop over the text <code>"Park"</code> and print each letter followed by
+      <code>!</code> and a space, all on one line.
+    </p>
+    <div class="py-304-expected-box">
+      <span class="py-304-expected-label">Expected Output</span
+      ><span class="py-304-expected-output">P! a! r! k!</span>
+    </div>
+    <div class="py-304-help-actions">
+      <details class="py-304-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-304-drawer-content">
+          A <code>for</code> loop can go through text one character at a time.
+          Use <code>end="! "</code> to add both the exclamation mark and the
+          space.
+        </div>
+      </details>
+      <details class="py-304-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-304-drawer-content">
+          <pre>
+for letter in "Park":
+    print(letter, end="! ")</pre
+          >
+          <p>
+            The loop variable <code>letter</code> becomes <code>"P"</code>, then
+            <code>"a"</code>, and so on. The <code>end</code> text is printed
+            after each letter.
+          </p>
+          <span class="py-304-lesson-ref"
+            >📖 Review in lesson: Section 10 (Looping over text) &amp; Section 3
+            (One-line printing)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q8 -->
+  <article class="py-304-question-card">
+    <div class="py-304-q-top">
+      <span class="py-304-q-badge">Question 08</span
+      ><span class="py-304-q-topic">Ticket prices</span>
+    </div>
+    <p class="py-304-q-prompt">
+      Loop over the ages <code>5</code>, <code>10</code>, <code>15</code> and
+      <code>20</code> (use <code>range</code> with a step). For each age, print
+      the age followed by <code>kids ticket</code> if it is under 12, otherwise
+      <code>adult ticket</code>, each on its own line.
+    </p>
+    <div class="py-304-expected-box">
+      <span class="py-304-expected-label">Expected Output</span
+      ><span class="py-304-expected-output"
+        >5 kids ticket<br />10 kids ticket<br />15 adult ticket<br />20 adult
+        ticket</span
+      >
+    </div>
+    <div class="py-304-help-actions">
+      <details class="py-304-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-304-drawer-content">
+          The stop must be 21 so that 20 is included, and the step is 5. Put an
+          <code>if / else</code> inside the loop, and use a comma to print the
+          age and the text together.
+        </div>
+      </details>
+      <details class="py-304-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-304-drawer-content">
+          <pre>
+for age in range(5, 21, 5):
+    if age &lt; 12:
+        print(age, "kids ticket")
+    else:
+        print(age, "adult ticket")</pre
+          >
+          <p>
+            The <code>if</code> is asked again on every iteration, so each age
+            gets its own answer.
+          </p>
+          <span class="py-304-lesson-ref"
+            >📖 Review in lesson: Section 6 (range with step) &amp; Section 11
+            (Loops and decisions)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q9 -->
+  <article class="py-304-question-card">
+    <div class="py-304-q-top">
+      <span class="py-304-q-badge">Question 09</span
+      ><span class="py-304-q-topic">Don’t need the number</span>
+    </div>
+    <p class="py-304-q-prompt">
+      Print <code>Beep!</code> three times on <strong>one line</strong>,
+      separated by spaces. Name your loop variable <code>_</code>, because you
+      don’t need its value.
+    </p>
+    <div class="py-304-expected-box">
+      <span class="py-304-expected-label">Expected Output</span
+      ><span class="py-304-expected-output">Beep! Beep! Beep!</span>
+    </div>
+    <div class="py-304-help-actions">
+      <details class="py-304-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-304-drawer-content">
+          Use <code>_</code> as the loop variable, and <code>end=" "</code> so
+          the beeps share a line.
+        </div>
+      </details>
+      <details class="py-304-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-304-drawer-content">
+          <pre>
+for _ in range(3):
+    print("Beep!", end=" ")</pre
+          >
+          <p>
+            <code>_</code> is a habit that tells readers “I never use this
+            value”. The loop still runs three times.
+          </p>
+          <span class="py-304-lesson-ref"
+            >📖 Review in lesson: Section 9 (More about the loop variable)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q10 -->
+  <article class="py-304-question-card">
+    <div class="py-304-q-top">
+      <span class="py-304-q-badge">Question 10</span
+      ><span class="py-304-q-topic">The empty countdown</span>
+    </div>
+    <div class="py-304-q-prompt">
+      This countdown prints only <code>Liftoff!</code> and none of the numbers.
+      Fix the <code>range</code> so it prints exactly the expected output.
+      <pre class="py-304-prompt-code">
+for i in range(5, 0):
+    print(i, end=" ")
+print("Liftoff!")</pre
+      >
+    </div>
+    <div class="py-304-expected-box">
+      <span class="py-304-expected-label">Expected Output</span
+      ><span class="py-304-expected-output">5 4 3 2 1 Liftoff!</span>
+    </div>
+    <div class="py-304-help-actions">
+      <details class="py-304-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-304-drawer-content">
+          The start (5) is bigger than the stop (0), but the step is +1 by
+          default. What is missing so <code>range</code> goes downwards?
+        </div>
+      </details>
+      <details class="py-304-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-304-drawer-content">
+          <pre>
+for i in range(5, 0, -1):
+    print(i, end=" ")
+print("Liftoff!")</pre
+          >
+          <p>
+            Without a negative step, <code>range(5, 0)</code> is empty, so the
+            body never runs. Adding <code>-1</code> as the third number makes it
+            count down.
+          </p>
+          <span class="py-304-lesson-ref"
+            >📖 Review in lesson: Section 7 (Counting down) &amp; Section 14
+            (Common mistakes)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q11 -->
+  <article class="py-304-question-card">
+    <div class="py-304-q-top">
+      <span class="py-304-q-badge">Question 11</span
+      ><span class="py-304-q-topic">A block of stars</span>
+    </div>
+    <p class="py-304-q-prompt">
+      Use a <strong>nested loop</strong> to print 3 rows of 4 stars, each row on
+      its own line.
+    </p>
+    <div class="py-304-expected-box">
+      <span class="py-304-expected-label">Expected Output</span
+      ><span class="py-304-expected-output">****<br />****<br />****</span>
+    </div>
+    <div class="py-304-help-actions">
+      <details class="py-304-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-304-drawer-content">
+          The outer loop runs once per row (3 times). The inner loop prints the
+          stars of one row (4 times) with <code>end=""</code>. Finish each row
+          with an empty <code>print()</code>.
+        </div>
+      </details>
+      <details class="py-304-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-304-drawer-content">
+          <pre>
+for row in range(3):
+    for star in range(4):
+        print("*", end="")
+    print()</pre
+          >
+          <p>
+            For each of the 3 rows, the inner loop runs 4 times, and the empty
+            <code>print()</code> (indented under the outer loop only) moves to a
+            new line.
+          </p>
+          <span class="py-304-lesson-ref"
+            >📖 Review in lesson: Section 12 (Loops inside loops)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q12 -->
+  <article class="py-304-question-card">
+    <div class="py-304-q-top">
+      <span class="py-304-q-badge">Question 12</span
+      ><span class="py-304-q-topic">Number staircase</span>
+    </div>
+    <p class="py-304-q-prompt">
+      Print the staircase below. Row 1 has just <code>1</code>, row 2 has
+      <code>1 2</code>, and row 3 has <code>1 2 3</code>. Numbers in a row are
+      separated by spaces.
+    </p>
+    <div class="py-304-expected-box">
+      <span class="py-304-expected-label">Expected Output</span
+      ><span class="py-304-expected-output">1<br />1 2<br />1 2 3</span>
+    </div>
+    <div class="py-304-help-actions">
+      <details class="py-304-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-304-drawer-content">
+          The inner loop must count from 1 up to the
+          <strong>row number</strong>, including it. Which stop number does that
+          need?
+        </div>
+      </details>
+      <details class="py-304-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-304-drawer-content">
+          <pre>
+for row in range(1, 4):
+    for n in range(1, row + 1):
+        print(n, end=" ")
+    print()</pre
+          >
+          <p>
+            The inner range depends on the outer variable. For row 3,
+            <code>range(1, 4)</code> gives 1 2 3. The <code>+ 1</code> is needed
+            because the stop is excluded.
+          </p>
+          <span class="py-304-lesson-ref"
+            >📖 Review in lesson: Section 12 (Loops inside loops) &amp; Section
+            8 (Cheat sheet)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q13 -->
+  <article class="py-304-question-card">
+    <div class="py-304-q-top">
+      <span class="py-304-q-badge">Question 13</span
+      ><span class="py-304-q-topic">Emergency stop</span>
+    </div>
+    <p class="py-304-q-prompt">
+      Loop through the numbers <code>1</code> to <code>10</code>, printing each
+      on one line. The moment you reach <code>7</code>,
+      <strong>leave the loop completely</strong> without printing 7. After the
+      loop, print <code>Done</code>.
+    </p>
+    <div class="py-304-expected-box">
+      <span class="py-304-expected-label">Expected Output</span
+      ><span class="py-304-expected-output">1 2 3 4 5 6 Done</span>
+    </div>
+    <div class="py-304-help-actions">
+      <details class="py-304-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-304-drawer-content">
+          Put an <code>if</code> inside the loop that checks for 7
+          <em>before</em> the <code>print</code>. Which keyword leaves the loop
+          entirely?
+        </div>
+      </details>
+      <details class="py-304-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-304-drawer-content">
+          <pre>
+for i in range(1, 11):
+    if i == 7:
+        break
+    print(i, end=" ")
+print("Done")</pre
+          >
+          <p>
+            <code>break</code> ends the loop at once, so 7 and everything after
+            it are never printed. The last line is outside the loop and still
+            runs.
+          </p>
+          <span class="py-304-lesson-ref"
+            >📖 Review in lesson: Section 13 (break and continue)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q14 -->
+  <article class="py-304-question-card">
+    <div class="py-304-q-top">
+      <span class="py-304-q-badge">Question 14</span
+      ><span class="py-304-q-topic">Skip two numbers</span>
+    </div>
+    <p class="py-304-q-prompt">
+      Print the numbers <code>1</code> to <code>8</code> on one line, but
+      <strong>skip 3 and 6</strong>. Use a single <code>if</code> with
+      <code>or</code>.
+    </p>
+    <div class="py-304-expected-box">
+      <span class="py-304-expected-label">Expected Output</span
+      ><span class="py-304-expected-output">1 2 4 5 7 8</span>
+    </div>
+    <div class="py-304-help-actions">
+      <details class="py-304-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-304-drawer-content">
+          Which keyword skips just the <em>current round</em> and carries on
+          with the next number? Join the two checks with <code>or</code>, and
+          remember each side needs a full question.
+        </div>
+      </details>
+      <details class="py-304-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-304-drawer-content">
+          <pre>
+for i in range(1, 9):
+    if i == 3 or i == 6:
+        continue
+    print(i, end=" ")</pre
+          >
+          <p>
+            <code>continue</code> skips the rest of that iteration only, so the
+            loop carries on. Combine it with <code>or</code> from the earlier
+            lesson.
+          </p>
+          <span class="py-304-lesson-ref"
+            >📖 Review in lesson: Section 13 (break and continue)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q15 -->
+  <article class="py-304-question-card">
+    <div class="py-304-q-top">
+      <span class="py-304-q-badge">Question 15</span
+      ><span class="py-304-q-topic">The upside-down triangle</span>
+    </div>
+    <p class="py-304-q-prompt">
+      Print the triangle below. Each row starts with its
+      <strong>row number</strong> and a colon, then that many stars. The rows
+      count <strong>down</strong> from 4 to 1.
+    </p>
+    <div class="py-304-expected-box">
+      <span class="py-304-expected-label">Expected Output</span
+      ><span class="py-304-expected-output"
+        >4: ****<br />3: ***<br />2: **<br />1: *</span
+      >
+    </div>
+    <div class="py-304-help-actions">
+      <details class="py-304-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-304-drawer-content">
+          The outer loop counts down with a negative step. Inside it, first
+          print the row number with <code>end=": "</code>, then a second loop
+          prints that many stars, and finally an empty <code>print()</code> ends
+          the row.
+        </div>
+      </details>
+      <details class="py-304-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-304-drawer-content">
+          <pre>
+for row in range(4, 0, -1):
+    print(row, end=": ")
+    for star in range(row):
+        print("*", end="")
+    print()</pre
+          >
+          <p>
+            The outer loop gives 4, 3, 2, 1. The inner range uses the outer
+            variable, so row 4 prints 4 stars and row 1 prints 1. This one uses
+            negative steps, <code>end</code>, and a nested loop all together.
+          </p>
+          <span class="py-304-lesson-ref"
+            >📖 Review in lesson: Sections 3, 7 &amp; 12 (end, counting down,
+            nested loops)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+</main>

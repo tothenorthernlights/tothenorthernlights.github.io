@@ -1,0 +1,807 @@
+<style>
+  .py-304-lesson {
+    --p-ink: #1d2333;
+    --p-muted: #5a6479;
+    --p-accent: #2f4fd8;
+    --p-line: #d9ddea;
+    --p-code: #ebeef7;
+    --p-str: #1b7a4b;
+    --p-com: #7a8499;
+    --p-kw: #b0307a;
+    --p-out: #1b2133;
+    --p-outink: #dbe4ff;
+    --p-errbg: #fdeeee;
+    --p-err: #a11d1d;
+    --p-okbg: #e8f6ee;
+    --p-ok: #17653d;
+    --p-notebg: #eef1ff;
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 1rem;
+    color: var(--p-ink);
+    font:
+      18px/1.65 system-ui,
+      -apple-system,
+      "Segoe UI",
+      Roboto,
+      sans-serif;
+    box-sizing: border-box;
+  }
+  @media (prefers-color-scheme: dark) {
+    .py-304-lesson {
+      --p-ink: #e6e9f4;
+      --p-muted: #9aa3b8;
+      --p-accent: #8ea2ff;
+      --p-line: #2b3144;
+      --p-code: #1b2030;
+      --p-str: #6fd6a1;
+      --p-com: #7f8aa3;
+      --p-kw: #f08ccb;
+      --p-out: #0a0d16;
+      --p-outink: #cfd9ff;
+      --p-errbg: #2a1719;
+      --p-err: #ff9d9d;
+      --p-okbg: #142a1e;
+      --p-ok: #8fe3b4;
+      --p-notebg: #1a2040;
+    }
+  }
+  .py-304-lesson * {
+    box-sizing: border-box;
+  }
+  .py-304-lesson h1 {
+    font-size: 2.2rem;
+    line-height: 1.15;
+    margin: 0 0 0.6rem;
+  }
+  .py-304-lesson h2 {
+    font-size: 1.5rem;
+    line-height: 1.25;
+    margin: 3rem 0 0.6rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--p-line);
+  }
+  .py-304-lesson .py-304-sub {
+    margin-top: 2rem;
+  }
+  .py-304-lesson p {
+    margin: 0.7rem 0;
+    max-width: 40rem;
+  }
+  .py-304-lesson .py-304-lead {
+    color: var(--p-muted);
+    font-size: 1.1rem;
+  }
+  .py-304-lesson code,
+  .py-304-lesson pre {
+    font-family: ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  .py-304-lesson p code,
+  .py-304-lesson li code,
+  .py-304-lesson td code,
+  .py-304-lesson th code {
+    background: var(--p-code);
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+    font-size: 0.88em;
+  }
+  .py-304-lesson pre {
+    margin: 0.9rem 0;
+    padding: 0.9rem 1rem;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    max-width: 100%;
+  }
+  .py-304-lesson .py-304-code {
+    background: var(--p-code);
+    border-left: 4px solid var(--p-accent);
+  }
+  .py-304-lesson .py-304-out {
+    background: var(--p-out);
+    color: var(--p-outink);
+    margin-top: -0.4rem;
+    border-radius: 0 0 8px 8px;
+  }
+  .py-304-lesson .py-304-out::before {
+    content: "Output";
+    display: block;
+    color: #8b97c4;
+    font-size: 0.75rem;
+    margin-bottom: 0.3rem;
+  }
+  .py-304-lesson .py-304-s {
+    color: var(--p-str);
+  }
+  .py-304-lesson .py-304-c {
+    color: var(--p-com);
+    font-style: italic;
+  }
+  .py-304-lesson .py-304-b {
+    color: var(--p-accent);
+    font-weight: 600;
+  }
+  .py-304-lesson .py-304-k {
+    color: var(--p-kw);
+    font-weight: 600;
+  }
+  .py-304-lesson .py-304-note,
+  .py-304-lesson .py-304-good,
+  .py-304-lesson .py-304-warn {
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    margin: 1rem 0;
+  }
+  .py-304-lesson .py-304-note {
+    background: var(--p-notebg);
+  }
+  .py-304-lesson .py-304-good {
+    background: var(--p-okbg);
+    color: var(--p-ok);
+  }
+  .py-304-lesson .py-304-warn {
+    background: var(--p-errbg);
+    color: var(--p-err);
+  }
+  .py-304-lesson .py-304-note p,
+  .py-304-lesson .py-304-good p,
+  .py-304-lesson .py-304-warn p {
+    margin: 0.2rem 0;
+  }
+  .py-304-lesson .py-304-wrap {
+    overflow-x: auto;
+    margin: 1rem 0;
+  }
+  .py-304-lesson table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.95rem;
+  }
+  .py-304-lesson th,
+  .py-304-lesson td {
+    border-bottom: 1px solid var(--p-line);
+    padding: 0.5rem 0.6rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  .py-304-lesson .py-304-nav {
+    margin: 1.2rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    font-size: 0.95rem;
+  }
+  .py-304-lesson .py-304-nav a {
+    color: var(--p-accent);
+  }
+  .py-304-lesson ul,
+  .py-304-lesson ol {
+    padding-left: 1.3rem;
+  }
+  .py-304-lesson li {
+    margin: 0.3rem 0;
+  }
+</style>
+<div class="py-304-lesson">
+  <h1>for loops and range()</h1>
+  <p class="py-304-lead">
+    Rocket launch day! The crew has to run the same safety check five times,
+    count down from ten, and fill the rocket with fuel one tank at a time. Doing
+    that by hand is boring. In this lesson you will teach Python to repeat
+    things for you, and learn exactly how <code>for</code> and
+    <code>range()</code> work, down to the last detail.
+  </p>
+  <nav class="py-304-nav">
+    <a href="#py-304-why">1. Why loops?</a
+    ><a href="#py-304-anatomy">2. Anatomy</a
+    ><a href="#py-304-end">3. One-line printing</a
+    ><a href="#py-304-stop">4. range(stop)</a
+    ><a href="#py-304-start">5. range(start, stop)</a
+    ><a href="#py-304-step">6. range(start, stop, step)</a
+    ><a href="#py-304-down">7. Counting down</a
+    ><a href="#py-304-cheat">8. Cheat sheet</a
+    ><a href="#py-304-var">9. Loop variable</a
+    ><a href="#py-304-string">10. Looping over text</a
+    ><a href="#py-304-decide">11. Loops + decisions</a
+    ><a href="#py-304-nested">12. Nested loops</a
+    ><a href="#py-304-break">13. break and continue</a
+    ><a href="#py-304-mistakes">14. Mistakes</a
+    ><a href="#py-304-recap">15. Recap</a>
+  </nav>
+
+  <h2 id="py-304-why">1. Why do we need loops?</h2>
+  <p>Imagine printing a safety message three times:</p>
+  <pre class="py-304-code">
+print("Safety check done")
+print("Safety check done")
+print("Safety check done")</pre
+  >
+  <pre class="py-304-out">
+Safety check done
+Safety check done
+Safety check done</pre
+  >
+  <p>
+    That is fine for three, but what about 1,000? Copying lines is slow and easy
+    to get wrong. A <b>loop</b> repeats a block of code for us. Each repeat is
+    called an <b>iteration</b>.
+  </p>
+  <pre class="py-304-code">
+for i in range(3):
+    print("Safety check done")</pre
+  >
+  <pre class="py-304-out">
+Safety check done
+Safety check done
+Safety check done</pre
+  >
+  <p>
+    Same output, and changing <code>3</code> to <code>1000</code> is a
+    one-character edit.
+  </p>
+
+  <h2 id="py-304-anatomy">2. Anatomy of a for loop</h2>
+  <pre class="py-304-code">
+for number in range(5):
+    print(number)</pre
+  >
+  <pre class="py-304-out">
+0
+1
+2
+3
+4</pre
+  >
+  <ul>
+    <li><code>for</code> starts the loop.</li>
+    <li>
+      <code>number</code> is the <b>loop variable</b>. It is just a name you
+      choose, and Python gives it a new value on every iteration.
+    </li>
+    <li>
+      <code>in range(5)</code> says where the values come from: a sequence of
+      whole numbers.
+    </li>
+    <li>
+      The line ends with a <b>colon</b>, and the code to repeat (the
+      <b>body</b>) is <b>indented four spaces</b>.
+    </li>
+  </ul>
+  <p>
+    Python’s thinking goes like this: “Set <code>number</code> to the first
+    value, run the body. Set it to the next value, run the body. Keep going
+    until the values run out.” A <code>for</code> loop over a range always ends,
+    so it can never run forever.
+  </p>
+  <div class="py-304-note">
+    <p>
+      Notice that it counted from <b>0</b>, not 1, and stopped at <b>4</b>, not
+      5. Both are on purpose, and the next sections explain why.
+    </p>
+  </div>
+
+  <h2 id="py-304-end">3. A handy trick: printing on one line</h2>
+  <p>
+    Normally each <code>print()</code> ends by moving to a new line. Adding
+    <code>end=" "</code> swaps that new line for a space, so the numbers stay on
+    one line. That makes loop results much easier to read:
+  </p>
+  <pre class="py-304-code">
+for i in range(3):
+    print(i, end=" ")
+print("Go!")</pre
+  >
+  <pre class="py-304-out">0 1 2 Go!</pre>
+  <p>
+    The <code>print("Go!")</code> is <b>not indented</b>, so it is outside the
+    loop and runs just once, after the loop finishes. We will use
+    <code>end=" "</code> through the rest of the lesson.
+  </p>
+
+  <h2 id="py-304-stop">4. range with one number: range(stop)</h2>
+  <p>
+    With a single number, <code>range</code> starts at <b>0</b> and counts up
+    to, but <b>not including</b>, that number:
+  </p>
+  <div class="py-304-wrap">
+    <table>
+      <tr>
+        <th>Call</th>
+        <th>Values produced</th>
+        <th>Iterations</th>
+      </tr>
+      <tr>
+        <td><code>range(1)</code></td>
+        <td>0</td>
+        <td>1</td>
+      </tr>
+      <tr>
+        <td><code>range(3)</code></td>
+        <td>0 1 2</td>
+        <td>3</td>
+      </tr>
+      <tr>
+        <td><code>range(5)</code></td>
+        <td>0 1 2 3 4</td>
+        <td>5</td>
+      </tr>
+      <tr>
+        <td><code>range(0)</code></td>
+        <td>(nothing)</td>
+        <td>0</td>
+      </tr>
+    </table>
+  </div>
+  <p>
+    Because it starts at 0 and skips the stop number,
+    <code>range(5)</code> repeats exactly <b>5 times</b>. That is the reason for
+    the design: <code>range(n)</code> means “do it n times”.
+  </p>
+  <div class="py-304-warn">
+    <p>
+      <b>Watch out:</b> the single number is the <em>stop</em>, not the start.
+      <code>range(5)</code> does not begin at 5.
+    </p>
+  </div>
+
+  <h2 id="py-304-start">5. range with two numbers: range(start, stop)</h2>
+  <p>
+    When you want to begin somewhere other than 0, give a start number first.
+    The stop number is still <b>excluded</b>:
+  </p>
+  <pre class="py-304-code">
+for lap in range(1, 6):
+    print(lap, end=" ")</pre
+  >
+  <pre class="py-304-out">1 2 3 4 5</pre>
+  <p>
+    The number of iterations is <code>stop - start</code> here, so 6 − 1 = 5
+    laps. What if the start is not smaller than the stop? There is nothing to
+    count, so the loop body never runs:
+  </p>
+  <pre class="py-304-code">
+for i in range(5, 1):
+    print(i, end=" ")
+print("Done")</pre
+  >
+  <pre class="py-304-out">Done</pre>
+  <p>
+    That is not an error. The loop just has zero iterations.
+    <code>range(3, 3)</code> is empty for the same reason.
+  </p>
+
+  <h2 id="py-304-step">
+    6. range with three numbers: range(start, stop, step)
+  </h2>
+  <p>
+    The third number is the <b>step</b>: how much to add each time. Without it,
+    the step is 1.
+  </p>
+  <pre class="py-304-code">
+for i in range(0, 10, 2):
+    print(i, end=" ")
+print()
+for i in range(1, 10, 3):
+    print(i, end=" ")</pre
+  >
+  <pre class="py-304-out">
+0 2 4 6 8
+1 4 7</pre
+  >
+  <p>
+    Check the first loop: 0, then 2, 4, 6, 8, and the next one would be 10,
+    which is not below the stop of 10, so it ends. The stop number is a limit
+    that is never reached or passed. The empty <code>print()</code> just moves
+    to a new line.
+  </p>
+  <p>
+    Two rules for the step: it must be a <b>whole number</b>, and it can
+    <b>never be 0</b>, because you would never move forward.
+  </p>
+
+  <h2 id="py-304-down">7. Counting down: a negative step</h2>
+  <p>
+    A negative step makes <code>range</code> count <b>backwards</b>. This is how
+    rocket countdowns work:
+  </p>
+  <pre class="py-304-code">
+for i in range(5, 0, -1):
+    print(i, end=" ")
+print("Liftoff!")</pre
+  >
+  <pre class="py-304-out">5 4 3 2 1 Liftoff!</pre>
+  <p>Two details to remember:</p>
+  <ul>
+    <li>
+      When counting down, the <b>start must be bigger than the stop</b>. If it
+      isn’t, the range is empty: <code>range(0, 5, -1)</code> produces nothing.
+    </li>
+    <li>
+      The stop is still excluded, so the countdown above never reaches 0. To
+      include 0, stop one step further: <code>range(5, -1, -1)</code>.
+    </li>
+  </ul>
+  <pre class="py-304-code">
+for i in range(10, 0, -3):
+    print(i, end=" ")
+print()
+for i in range(5, -1, -1):
+    print(i, end=" ")</pre
+  >
+  <pre class="py-304-out">
+10 7 4 1
+5 4 3 2 1 0</pre
+  >
+
+  <h2 id="py-304-cheat">8. The range cheat sheet</h2>
+  <p>
+    <code>range</code> accepts <b>one, two or three</b> numbers, and Python
+    decides what each means from how many you give it:
+  </p>
+  <div class="py-304-wrap">
+    <table>
+      <tr>
+        <th>Call</th>
+        <th>Start</th>
+        <th>Stop (excluded)</th>
+        <th>Step</th>
+        <th>Values</th>
+      </tr>
+      <tr>
+        <td><code>range(5)</code></td>
+        <td>0</td>
+        <td>5</td>
+        <td>1</td>
+        <td>0 1 2 3 4</td>
+      </tr>
+      <tr>
+        <td><code>range(2, 5)</code></td>
+        <td>2</td>
+        <td>5</td>
+        <td>1</td>
+        <td>2 3 4</td>
+      </tr>
+      <tr>
+        <td><code>range(0, 10, 3)</code></td>
+        <td>0</td>
+        <td>10</td>
+        <td>3</td>
+        <td>0 3 6 9</td>
+      </tr>
+      <tr>
+        <td><code>range(10, 0, -2)</code></td>
+        <td>10</td>
+        <td>0</td>
+        <td>-2</td>
+        <td>10 8 6 4 2</td>
+      </tr>
+      <tr>
+        <td><code>range(3, 3)</code></td>
+        <td>3</td>
+        <td>3</td>
+        <td>1</td>
+        <td>(nothing)</td>
+      </tr>
+      <tr>
+        <td><code>range(5, 0)</code></td>
+        <td>5</td>
+        <td>0</td>
+        <td>1</td>
+        <td>(nothing)</td>
+      </tr>
+    </table>
+  </div>
+  <p>
+    The numbers don’t have to be typed in. Variables work too, and so does a
+    small calculation. A common trick to <b>include</b> the last number is to
+    add 1 to the stop:
+  </p>
+  <pre class="py-304-code">
+first = 1
+last = 5
+for i in range(first, last + 1):
+    print(i, end=" ")</pre
+  >
+  <pre class="py-304-out">1 2 3 4 5</pre>
+
+  <h2 id="py-304-var">9. More about the loop variable</h2>
+  <p>
+    <b>Any name works.</b> <code>i</code> is popular, but <code>lap</code>,
+    <code>tank</code> or <code>number</code> can describe the values better. If
+    you don’t need the value at all, a common habit is to name it
+    <code>_</code>:
+  </p>
+  <pre class="py-304-code">
+for _ in range(3):
+    print("Beep!")</pre
+  >
+  <pre class="py-304-out">
+Beep!
+Beep!
+Beep!</pre
+  >
+  <p>
+    <b>Changing it inside the loop does not change the loop.</b> Each iteration,
+    Python sets the variable to the next value from the range, whatever you did
+    to it:
+  </p>
+  <pre class="py-304-code">
+for i in range(3):
+    print(i, end=" ")
+    i = 10
+    print(i, end=" ")</pre
+  >
+  <pre class="py-304-out">0 10 1 10 2 10</pre>
+  <p>
+    <b>It remembers the last value after the loop.</b> The variable is not
+    deleted when the loop ends:
+  </p>
+  <pre class="py-304-code">
+for i in range(3):
+    print("loop", i)
+print("after the loop:", i)</pre
+  >
+  <pre class="py-304-out">
+loop 0
+loop 1
+loop 2
+after the loop: 2</pre
+  >
+  <p>
+    <b>But if the loop never runs, the variable is never created.</b> This
+    catches many people out:
+  </p>
+  <pre class="py-304-code">
+for n in range(0):
+    print(n)
+print(n)</pre
+  >
+  <pre class="py-304-out">NameError: name 'n' is not defined</pre>
+
+  <h2 id="py-304-string">10. Looping over text</h2>
+  <p>
+    <code>range</code> is not the only thing a <code>for</code> loop can use.
+    Text works too, and the loop variable becomes
+    <b>one character at a time</b>:
+  </p>
+  <pre class="py-304-code">
+for letter in "Rocket":
+    print(letter, end=" ")</pre
+  >
+  <pre class="py-304-out">R o c k e t</pre>
+  <p>
+    Six characters means six iterations. A variable holding text works exactly
+    the same way, so <code>for letter in word:</code> is all you need.
+  </p>
+
+  <h2 id="py-304-decide">11. Loops and decisions together</h2>
+  <p>
+    The body of a loop can hold anything you already know:
+    <code>if / else</code>, <code>match</code>, even more loops. Let’s test a
+    row of visitors of different heights for the Rocket, which needs 120 cm:
+  </p>
+  <pre class="py-304-code">
+for height in range(100, 141, 10):
+    if height &gt;= 120:
+        print(height, "can ride")
+    else:
+        print(height, "is too short")</pre
+  >
+  <pre class="py-304-out">
+100 is too short
+110 is too short
+120 can ride
+130 can ride
+140 can ride</pre
+  >
+  <p>
+    The stop is <code>141</code> so that <code>140</code> is included, and the
+    step of <code>10</code> jumps from height to height. The <code>if</code> is
+    checked again on every iteration.
+  </p>
+
+  <h2 id="py-304-nested">12. Loops inside loops</h2>
+  <p>
+    A loop can hold another loop, which is called a <b>nested loop</b>. For
+    <b>every single iteration</b> of the outer loop, the inner loop runs
+    <b>from start to finish</b>:
+  </p>
+  <pre class="py-304-code">
+for ride in range(1, 3):
+    for lap in range(1, 3):
+        print("Ride", ride, "lap", lap)</pre
+  >
+  <pre class="py-304-out">
+Ride 1 lap 1
+Ride 1 lap 2
+Ride 2 lap 1
+Ride 2 lap 2</pre
+  >
+  <p>
+    The outer loop runs 2 times and the inner loop runs 2 times for each of
+    them, so the body runs 2 × 2 = <b>4</b> times. The inner loop’s range can
+    even depend on the outer variable:
+  </p>
+  <pre class="py-304-code">
+for row in range(1, 5):
+    for star in range(row):
+        print("*", end="")
+    print()</pre
+  >
+  <pre class="py-304-out">
+*
+**
+***
+****</pre
+  >
+  <p>
+    On row 1 the inner loop runs once, on row 2 twice, and so on. Two details:
+    <code>end=""</code> prints with <em>nothing</em> in between, and the lone
+    <code>print()</code> at the outer level (indented under
+    <code>for row</code>, but not under <code>for star</code>) finishes each row
+    with a new line.
+  </p>
+
+  <h2 id="py-304-break">13. Leaving early: break and continue</h2>
+  <p>
+    <code>break</code> stops the loop completely and jumps to the code after it:
+  </p>
+  <pre class="py-304-code">
+for i in range(1, 11):
+    if i == 4:
+        break
+    print(i, end=" ")
+print("Stopped!")</pre
+  >
+  <pre class="py-304-out">1 2 3 Stopped!</pre>
+  <p>
+    <code>continue</code> skips the <em>rest of this iteration</em> only, and
+    carries on with the next one:
+  </p>
+  <pre class="py-304-code">
+for i in range(1, 6):
+    if i == 3:
+        continue
+    print(i, end=" ")</pre
+  >
+  <pre class="py-304-out">1 2 4 5</pre>
+  <p>
+    Think of <code>break</code> as “leave the loop” and <code>continue</code> as
+    “skip this round”.
+  </p>
+
+  <h2 id="py-304-mistakes">14. Common mistakes</h2>
+  <div class="py-304-wrap">
+    <table>
+      <tr>
+        <th>Mistake</th>
+        <th>What happens</th>
+        <th>Fix</th>
+      </tr>
+      <tr>
+        <td>
+          Expecting the stop number to be included: <code>range(1, 5)</code>
+        </td>
+        <td>Gives 1 2 3 4</td>
+        <td>Add 1: <code>range(1, 6)</code></td>
+      </tr>
+      <tr>
+        <td>Expecting <code>range(5)</code> to start at 1</td>
+        <td>Gives 0 1 2 3 4</td>
+        <td>Use <code>range(1, 6)</code></td>
+      </tr>
+      <tr>
+        <td>Counting down without a negative step: <code>range(5, 0)</code></td>
+        <td>Empty, loop never runs</td>
+        <td><code>range(5, 0, -1)</code></td>
+      </tr>
+      <tr>
+        <td>A step of zero: <code>range(0, 5, 0)</code></td>
+        <td><code>ValueError: range() arg 3 must not be zero</code></td>
+        <td>Use a non-zero step</td>
+      </tr>
+      <tr>
+        <td>Decimals in range: <code>range(0, 1, 0.1)</code></td>
+        <td><code>TypeError</code>: range only takes whole numbers</td>
+        <td>Use whole numbers</td>
+      </tr>
+      <tr>
+        <td>Forgetting to indent the body</td>
+        <td><code>IndentationError</code>, or the line runs just once</td>
+        <td>Indent four spaces</td>
+      </tr>
+      <tr>
+        <td>Forgetting the colon after <code>range(...)</code></td>
+        <td><code>SyntaxError</code></td>
+        <td>End the line with <code>:</code></td>
+      </tr>
+      <tr>
+        <td>Changing the loop variable to “skip ahead”</td>
+        <td>Python resets it next iteration</td>
+        <td>Use a step, or <code>continue</code></td>
+      </tr>
+      <tr>
+        <td>Using the loop variable after a loop that ran zero times</td>
+        <td><code>NameError</code></td>
+        <td>Give it a value before the loop</td>
+      </tr>
+    </table>
+  </div>
+
+  <h2 id="py-304-recap">15. Recap</h2>
+  <div class="py-304-wrap">
+    <table>
+      <tr>
+        <th>Idea</th>
+        <th>Remember</th>
+      </tr>
+      <tr>
+        <td><code>for i in range(n)</code></td>
+        <td>Runs n times, values 0 to n − 1</td>
+      </tr>
+      <tr>
+        <td><code>range(start, stop)</code></td>
+        <td>Starts at start, stops <b>before</b> stop</td>
+      </tr>
+      <tr>
+        <td><code>range(start, stop, step)</code></td>
+        <td>Jumps by step; a negative step counts down</td>
+      </tr>
+      <tr>
+        <td>Empty ranges</td>
+        <td>The loop body simply never runs</td>
+      </tr>
+      <tr>
+        <td>Loop variable</td>
+        <td>Reset every iteration, keeps its last value afterwards</td>
+      </tr>
+      <tr>
+        <td><code>for letter in text</code></td>
+        <td>One character per iteration</td>
+      </tr>
+      <tr>
+        <td>Nested loops</td>
+        <td>The inner loop completes for every outer iteration</td>
+      </tr>
+      <tr>
+        <td><code>break</code> / <code>continue</code></td>
+        <td>Leave the loop / skip this round</td>
+      </tr>
+      <tr>
+        <td><code>print(x, end=" ")</code></td>
+        <td>Stay on the same line</td>
+      </tr>
+    </table>
+  </div>
+  <div class="py-304-good">
+    <p>
+      <b>Remember:</b> start is included, stop is <em>never</em> included, and
+      the step decides the direction. If you are ever unsure what a range gives,
+      write out its first few values by hand.
+    </p>
+  </div>
+</div>
+<script>
+  (function () {
+    var re =
+      /(#.*$)|(f?"[^"\n]*"|f?'[^'\n]*')|\b(print|input|int|str|range)\b|\b(if|elif|else|and|or|not|True|False|None|match|case|as|for|in|break|continue)\b/gm;
+    document
+      .querySelectorAll(".py-304-lesson pre.py-304-code")
+      .forEach(function (el) {
+        var t = el.textContent
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+        el.innerHTML = t.replace(re, function (m, c, s, b, k) {
+          return c
+            ? '<span class="py-304-c">' + c + "</span>"
+            : s
+              ? '<span class="py-304-s">' + s + "</span>"
+              : b
+                ? '<span class="py-304-b">' + b + "</span>"
+                : '<span class="py-304-k">' + k + "</span>";
+        });
+      });
+  })();
+</script>

@@ -1,0 +1,308 @@
+{
+  "title": "for loops and range() Quiz",
+  "questions": [
+    {
+      "id": "e1",
+      "level": "easy",
+      "q": "Which keyword starts a loop that repeats over a range of numbers?",
+      "options": ["for", "repeat", "loop", "while"],
+      "answer": 0,
+      "explain": "A for loop starts with the word for, followed by a loop variable, in, and the range."
+    },
+    {
+      "id": "e2",
+      "level": "easy",
+      "q": "What is each single repeat of a loop called?",
+      "options": ["A round trip", "A range", "A function", "An iteration"],
+      "answer": 3,
+      "explain": "Every time the body of the loop runs once, that is one iteration."
+    },
+    {
+      "id": "e3",
+      "level": "easy",
+      "q": "How many times does this code print Hi?",
+      "code": "for i in range(3):\n    print(\"Hi\")",
+      "options": ["2", "3", "4", "0"],
+      "answer": 1,
+      "explain": "range(3) produces 0, 1, 2, which is three values, so the body runs three times."
+    },
+    {
+      "id": "e4",
+      "level": "easy",
+      "q": "What does this code print?",
+      "code": "for i in range(5):\n    print(i, end=\" \")",
+      "options": ["1 2 3 4 5", "0 1 2 3 4 5", "0 1 2 3 4", "1 2 3 4"],
+      "answer": 2,
+      "explain": "range(5) starts at 0 and stops before 5, giving 0 1 2 3 4."
+    },
+    {
+      "id": "e5",
+      "level": "easy",
+      "q": "What must the end of a for line have?",
+      "options": ["A semicolon ;", "A colon :", "A period .", "Nothing"],
+      "answer": 1,
+      "explain": "Like if and match, the for line ends with a colon, and the body is indented below it."
+    },
+    {
+      "id": "e6",
+      "level": "easy",
+      "q": "How is the body of a loop written?",
+      "options": [
+        "On the same line with no spaces",
+        "Inside quotes",
+        "In capital letters",
+        "Indented four spaces under the for line"
+      ],
+      "answer": 3,
+      "explain": "The code that repeats is indented four spaces under the for line."
+    },
+    {
+      "id": "e7",
+      "level": "easy",
+      "q": "What does this code print?",
+      "code": "for i in range(1, 4):\n    print(i, end=\" \")",
+      "options": ["1 2 3", "1 2 3 4", "2 3 4", "1 2 3 4 5"],
+      "answer": 0,
+      "explain": "range(1, 4) starts at 1 and stops before 4, so it gives 1 2 3."
+    },
+    {
+      "id": "e8",
+      "level": "easy",
+      "q": "With a single number, range(5) starts counting at:",
+      "options": ["1", "5", "0", "-1"],
+      "answer": 2,
+      "explain": "With one number, range starts at 0, and the number you give is the stop."
+    },
+    {
+      "id": "e9",
+      "level": "easy",
+      "q": "Is the stop number included in the values range produces?",
+      "options": [
+        "Yes, always",
+        "No, it is never included",
+        "Only when the step is 1",
+        "Only for the first loop"
+      ],
+      "answer": 1,
+      "explain": "The stop is a limit that is never reached. range(1, 5) gives 1 2 3 4."
+    },
+    {
+      "id": "e10",
+      "level": "easy",
+      "q": "What does end=\" \" do inside print()?",
+      "options": [
+        "Ends the program",
+        "Stops the loop",
+        "Keeps the next output on the same line, with a space between",
+        "Deletes the last character"
+      ],
+      "answer": 2,
+      "explain": "Normally print ends with a new line. end=\" \" replaces that new line with a space."
+    },
+    {
+      "id": "m1",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "for i in range(2, 6):\n    print(i, end=\" \")",
+      "options": ["2 3 4 5", "2 3 4 5 6", "3 4 5 6", "2 3 4"],
+      "answer": 0,
+      "explain": "Start at 2, stop before 6: the values are 2 3 4 5."
+    },
+    {
+      "id": "m2",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "for i in range(0, 10, 3):\n    print(i, end=\" \")",
+      "options": ["0 3 6", "0 3 6 9 12", "3 6 9", "0 3 6 9"],
+      "answer": 3,
+      "explain": "The step is 3: 0, 3, 6, 9. The next value, 12, is past the stop of 10, so the loop ends."
+    },
+    {
+      "id": "m3",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "for i in range(5, 0, -1):\n    print(i, end=\" \")",
+      "options": ["5 4 3 2 1 0", "4 3 2 1", "5 4 3 2 1", "5 4 3 2"],
+      "answer": 2,
+      "explain": "A negative step counts down. The stop of 0 is excluded, so the countdown ends at 1."
+    },
+    {
+      "id": "m4",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "for i in range(5, 1):\n    print(i, end=\" \")\nprint(\"Done\")",
+      "options": ["5 4 3 2 1 Done", "Done", "An error", "1 2 3 4 Done"],
+      "answer": 1,
+      "explain": "The start (5) is not smaller than the stop (1) and the step is +1, so the range is empty. The body never runs, only the last line does."
+    },
+    {
+      "id": "m5",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "for i in range(2):\n    i = 10\n    print(i, end=\" \")",
+      "options": ["0 1", "10 1", "0 10", "10 10"],
+      "answer": 3,
+      "explain": "Each iteration Python sets i to the next value, then the body sets it to 10 and prints it. The change never affects how many times the loop runs."
+    },
+    {
+      "id": "m6",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "for i in range(3):\n    print(i, end=\" \")\nprint(\"after:\", i)",
+      "options": [
+        "0 1 2 after: 2",
+        "0 1 2 after: 3",
+        "0 1 2 after:",
+        "An error"
+      ],
+      "answer": 0,
+      "explain": "The loop variable keeps its last value after the loop ends, and the last value of range(3) is 2."
+    },
+    {
+      "id": "m7",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "for letter in \"Hi\":\n    print(letter, end=\".\")",
+      "options": ["Hi.", "H.i.", "H i", "Hi"],
+      "answer": 1,
+      "explain": "The loop goes through one character at a time, and end=\".\" puts a dot after each print."
+    },
+    {
+      "id": "m8",
+      "level": "medium",
+      "q": "What happens when Python runs range(0, 5, 0)?",
+      "options": [
+        "It loops forever",
+        "It prints 0 five times",
+        "It gives a ValueError, because the step can't be 0",
+        "It gives an empty range"
+      ],
+      "answer": 2,
+      "explain": "A step of 0 would never move forward, so Python raises a ValueError."
+    },
+    {
+      "id": "m9",
+      "level": "medium",
+      "q": "How many times does the body of a loop with range(4, 10) run?",
+      "options": ["4", "5", "6", "10"],
+      "answer": 2,
+      "explain": "The values are 4 5 6 7 8 9, which is six values (10 - 4 = 6)."
+    },
+    {
+      "id": "m10",
+      "level": "medium",
+      "q": "What does naming the loop variable _ tell a reader?",
+      "options": [
+        "The value is not needed",
+        "The loop counts backwards",
+        "The value is needed later",
+        "The loop will be skipped"
+      ],
+      "answer": 0,
+      "explain": "_ is a habit for “I don't need this value”, for example when you just want to repeat something several times."
+    },
+    {
+      "id": "h1",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "for i in range(10, 0, -3):\n    print(i, end=\" \")",
+      "options": ["9 6 3", "10 7 4 1 -2", "10 7 4", "10 7 4 1"],
+      "answer": 3,
+      "explain": "Step -3 from 10: 10, 7, 4, 1. The next value, -2, is past the stop of 0, so the loop ends."
+    },
+    {
+      "id": "h2",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "for i in range(5, -1, -1):\n    print(i, end=\" \")",
+      "options": ["5 4 3 2 1", "4 3 2 1 0", "5 4 3 2 1 0", "5 4 3 2 1 0 -1"],
+      "answer": 2,
+      "explain": "The stop is -1, so 0 is included and -1 is excluded."
+    },
+    {
+      "id": "h3",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "for i in range(0, 5, -1):\n    print(i, end=\" \")\nprint(\"Done\")",
+      "options": ["4 3 2 1 0 Done", "Done", "0 1 2 3 4 Done", "An error"],
+      "answer": 1,
+      "explain": "The step is negative but the start (0) is smaller than the stop (5), so the range is empty."
+    },
+    {
+      "id": "h4",
+      "level": "hard",
+      "q": "How many stars does this code print in total?",
+      "code": "for a in range(3):\n    for b in range(2):\n        print(\"*\", end=\"\")",
+      "options": ["5", "2", "3", "6"],
+      "answer": 3,
+      "explain": "The outer loop runs 3 times and the inner loop runs 2 times for each of them, so 3 × 2 = 6 stars."
+    },
+    {
+      "id": "h5",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "for row in range(1, 4):\n    for s in range(row):\n        print(\"#\", end=\"\")\n    print()",
+      "options": [
+        "#, then ##, then ###",
+        "###, then ###, then ###",
+        "###, then ##, then #",
+        "#, then #, then #"
+      ],
+      "answer": 0,
+      "explain": "The inner range depends on row, so row 1 prints 1 character, row 2 prints 2, and row 3 prints 3. The empty print() moves to a new line after each row."
+    },
+    {
+      "id": "h6",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "for i in range(1, 10):\n    if i == 3:\n        break\n    print(i, end=\" \")",
+      "options": ["1 2 3", "1 2", "1 2 3 4 5 6 7 8 9", "1 2 Stopped"],
+      "answer": 1,
+      "explain": "When i is 3, break leaves the loop at once, before printing. Only 1 and 2 were printed."
+    },
+    {
+      "id": "h7",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "for i in range(1, 6):\n    if i == 2:\n        continue\n    print(i, end=\" \")",
+      "options": ["1", "1 2 3 4 5", "1 3 4 5", "2"],
+      "answer": 2,
+      "explain": "continue skips the rest of that one iteration, so 2 is not printed. The loop then carries on with 3."
+    },
+    {
+      "id": "h8",
+      "level": "hard",
+      "q": "What happens when this code runs?",
+      "code": "for n in range(0):\n    print(n)\nprint(n)",
+      "options": [
+        "It stops with a NameError on the last line",
+        "It prints nothing and no error",
+        "It prints 0",
+        "It prints None"
+      ],
+      "answer": 0,
+      "explain": "range(0) is empty, so the loop never runs and n is never created. The last print then fails with NameError."
+    },
+    {
+      "id": "h9",
+      "level": "hard",
+      "q": "How many times does the body run for range(3, 12, 3)?",
+      "options": ["3", "4", "9", "12"],
+      "answer": 0,
+      "explain": "The values are 3, 6, 9. The next one, 12, equals the stop, so it is excluded. That is three iterations."
+    },
+    {
+      "id": "h10",
+      "level": "hard",
+      "q": "Which statement is TRUE?",
+      "options": [
+        "range(1, 5) includes the number 5",
+        "Changing the loop variable inside the body skips ahead",
+        "The step in range can be a decimal like 0.5",
+        "A loop over range(0) runs zero times and gives no error"
+      ],
+      "answer": 3,
+      "explain": "An empty range just means zero iterations. The stop is never included, the variable is reset each iteration, and range only takes whole numbers."
+    }
+  ]
+}
