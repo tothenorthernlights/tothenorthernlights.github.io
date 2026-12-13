@@ -1,0 +1,931 @@
+<style>
+  .py-304b-lesson {
+    --p-ink: #1d2333;
+    --p-muted: #5a6479;
+    --p-accent: #2f4fd8;
+    --p-line: #d9ddea;
+    --p-code: #ebeef7;
+    --p-str: #1b7a4b;
+    --p-com: #7a8499;
+    --p-kw: #b0307a;
+    --p-out: #1b2133;
+    --p-outink: #dbe4ff;
+    --p-errbg: #fdeeee;
+    --p-err: #a11d1d;
+    --p-okbg: #e8f6ee;
+    --p-ok: #17653d;
+    --p-notebg: #eef1ff;
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 1rem;
+    color: var(--p-ink);
+    font:
+      18px/1.65 system-ui,
+      -apple-system,
+      "Segoe UI",
+      Roboto,
+      sans-serif;
+    box-sizing: border-box;
+  }
+  @media (prefers-color-scheme: dark) {
+    .py-304b-lesson {
+      --p-ink: #e6e9f4;
+      --p-muted: #9aa3b8;
+      --p-accent: #8ea2ff;
+      --p-line: #2b3144;
+      --p-code: #1b2030;
+      --p-str: #6fd6a1;
+      --p-com: #7f8aa3;
+      --p-kw: #f08ccb;
+      --p-out: #0a0d16;
+      --p-outink: #cfd9ff;
+      --p-errbg: #2a1719;
+      --p-err: #ff9d9d;
+      --p-okbg: #142a1e;
+      --p-ok: #8fe3b4;
+      --p-notebg: #1a2040;
+    }
+  }
+  .py-304b-lesson * {
+    box-sizing: border-box;
+  }
+  .py-304b-lesson h1 {
+    font-size: 2.2rem;
+    line-height: 1.15;
+    margin: 0 0 0.6rem;
+  }
+  .py-304b-lesson h2 {
+    font-size: 1.5rem;
+    line-height: 1.25;
+    margin: 3rem 0 0.6rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--p-line);
+  }
+  .py-304b-lesson .py-304b-sub {
+    margin-top: 2rem;
+  }
+  .py-304b-lesson p {
+    margin: 0.7rem 0;
+    max-width: 40rem;
+  }
+  .py-304b-lesson .py-304b-lead {
+    color: var(--p-muted);
+    font-size: 1.1rem;
+  }
+  .py-304b-lesson code,
+  .py-304b-lesson pre {
+    font-family: ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  .py-304b-lesson p code,
+  .py-304b-lesson li code,
+  .py-304b-lesson td code,
+  .py-304b-lesson th code {
+    background: var(--p-code);
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+    font-size: 0.88em;
+  }
+  .py-304b-lesson pre {
+    margin: 0.9rem 0;
+    padding: 0.9rem 1rem;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    max-width: 100%;
+  }
+  .py-304b-lesson .py-304b-code {
+    background: var(--p-code);
+    border-left: 4px solid var(--p-accent);
+  }
+  .py-304b-lesson .py-304b-out {
+    background: var(--p-out);
+    color: var(--p-outink);
+    margin-top: -0.4rem;
+    border-radius: 0 0 8px 8px;
+  }
+  .py-304b-lesson .py-304b-out::before {
+    content: "Output";
+    display: block;
+    color: #8b97c4;
+    font-size: 0.75rem;
+    margin-bottom: 0.3rem;
+  }
+  .py-304b-lesson .py-304b-s {
+    color: var(--p-str);
+  }
+  .py-304b-lesson .py-304b-c {
+    color: var(--p-com);
+    font-style: italic;
+  }
+  .py-304b-lesson .py-304b-b {
+    color: var(--p-accent);
+    font-weight: 600;
+  }
+  .py-304b-lesson .py-304b-k {
+    color: var(--p-kw);
+    font-weight: 600;
+  }
+  .py-304b-lesson .py-304b-note,
+  .py-304b-lesson .py-304b-good,
+  .py-304b-lesson .py-304b-warn {
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    margin: 1rem 0;
+  }
+  .py-304b-lesson .py-304b-note {
+    background: var(--p-notebg);
+  }
+  .py-304b-lesson .py-304b-good {
+    background: var(--p-okbg);
+    color: var(--p-ok);
+  }
+  .py-304b-lesson .py-304b-warn {
+    background: var(--p-errbg);
+    color: var(--p-err);
+  }
+  .py-304b-lesson .py-304b-note p,
+  .py-304b-lesson .py-304b-good p,
+  .py-304b-lesson .py-304b-warn p {
+    margin: 0.2rem 0;
+  }
+  .py-304b-lesson .py-304b-wrap {
+    overflow-x: auto;
+    margin: 1rem 0;
+  }
+  .py-304b-lesson table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.95rem;
+  }
+  .py-304b-lesson th,
+  .py-304b-lesson td {
+    border-bottom: 1px solid var(--p-line);
+    padding: 0.5rem 0.6rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  .py-304b-lesson .py-304b-nav {
+    margin: 1.2rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    font-size: 0.95rem;
+  }
+  .py-304b-lesson .py-304b-nav a {
+    color: var(--p-accent);
+  }
+  .py-304b-lesson ul,
+  .py-304b-lesson ol {
+    padding-left: 1.3rem;
+  }
+  .py-304b-lesson li {
+    margin: 0.3rem 0;
+  }
+
+  .py-304b-lesson {
+    --p-on: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    .py-304b-lesson {
+      --p-on: #0b1020;
+    }
+  }
+  .py-304b-lesson .py-304b-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 1rem 0 1.6rem;
+    padding-bottom: 1.1rem;
+  }
+  .py-304b-lesson .py-304b-cell {
+    position: relative;
+    min-width: 2.5rem;
+    height: 2.5rem;
+    padding: 0 0.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    border: 2px solid var(--p-line);
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-weight: 600;
+    background: var(--p-code);
+    color: var(--p-muted);
+  }
+  .py-304b-lesson .py-304b-on {
+    background: var(--p-accent);
+    border-color: var(--p-accent);
+    color: var(--p-on);
+  }
+  .py-304b-lesson .py-304b-wall {
+    background: transparent;
+    border: 2px dashed var(--p-err);
+    color: var(--p-err);
+  }
+  .py-304b-lesson .py-304b-cell[data-tag]::after {
+    content: attr(data-tag);
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 3px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    white-space: nowrap;
+    color: var(--p-muted);
+  }
+  .py-304b-lesson .py-304b-wall[data-tag]::after {
+    color: var(--p-err);
+  }
+  .py-304b-lesson .py-304b-chip {
+    display: inline-block;
+    border: 1px solid var(--p-line);
+    border-radius: 10px;
+    padding: 0.35rem 0.7rem;
+    background: var(--p-notebg);
+    margin: 0.2rem 0.3rem 0.2rem 0;
+    font-size: 0.95rem;
+  }
+  .py-304b-lesson .py-304b-hid {
+    opacity: 0.6;
+    border-style: dashed;
+    font-style: italic;
+  }
+  .py-304b-lesson .py-304b-dim {
+    opacity: 0.55;
+    font-style: italic;
+  }
+  .py-304b-lesson .py-304b-legend {
+    font-size: 0.9rem;
+    color: var(--p-muted);
+    margin: -0.8rem 0 1rem;
+  }
+  .py-304b-lesson .py-304b-play {
+    border: 1px solid var(--p-line);
+    border-radius: 12px;
+    padding: 1rem;
+    margin: 1rem 0;
+    background: var(--p-notebg);
+  }
+  .py-304b-lesson .py-304b-modes label {
+    display: block;
+    margin: 0.2rem 0;
+    cursor: pointer;
+  }
+  .py-304b-lesson .py-304b-ctl {
+    display: grid;
+    grid-template-columns: minmax(6rem, auto) 1fr 2.2rem;
+    gap: 0.4rem 0.8rem;
+    align-items: center;
+    margin: 0.8rem 0;
+  }
+  .py-304b-lesson .py-304b-ctl input[type="range"] {
+    width: 100%;
+  }
+  .py-304b-lesson .py-304b-ctl input:disabled {
+    opacity: 0.4;
+  }
+  .py-304b-lesson .py-304b-call {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 0.4rem 0;
+  }
+  .py-304b-lesson .py-304b-result {
+    min-height: 1.6em;
+  }
+  .py-304b-lesson details {
+    margin: 0.5rem 0;
+    border: 1px solid var(--p-line);
+    border-radius: 8px;
+    padding: 0.5rem 0.8rem;
+  }
+  .py-304b-lesson summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--p-accent);
+  }
+</style>
+<div class="py-304b-lesson">
+  <h1>The for loop, made clear</h1>
+  <p class="py-304b-lead">
+    If for loops feel confusing, this lecture is for you. We will build
+    <code>range()</code> one idea at a time, with a picture at every step. Each
+    section answers the question that the previous one leaves behind.
+  </p>
+  <nav class="py-304b-nav">
+    <a href="#py-304b-why">1. Why?</a><a href="#py-304b-stop">2. Counting</a
+    ><a href="#py-304b-surprise">3. Two surprises</a
+    ><a href="#py-304b-start">4. Start</a><a href="#py-304b-step">5. Step</a
+    ><a href="#py-304b-hidden">6. Hidden defaults</a
+    ><a href="#py-304b-play">7. Playground</a
+    ><a href="#py-304b-check">8. Check yourself</a
+    ><a href="#py-304b-recap">9. Recap</a>
+  </nav>
+
+  <h2 id="py-304b-why">1. Why do we need a loop?</h2>
+  <p>
+    Sometimes a program has to do the same thing again and again. Say the rocket
+    crew must announce “Engine ready!” three times. Without a loop, we copy the
+    line three times:
+  </p>
+  <pre class="py-304b-code">
+print("Engine ready!")
+print("Engine ready!")
+print("Engine ready!")</pre
+  >
+  <p>
+    That works, but what if we needed 100 announcements? A <b>loop</b> repeats
+    code for us, and we only have to say <b>how many times</b>. We say it with
+    <code>range()</code>:
+  </p>
+  <pre class="py-304b-code">
+for i in range(3):
+    print("Engine ready!")</pre
+  >
+  <pre class="py-304b-out">
+Engine ready!
+Engine ready!
+Engine ready!</pre
+  >
+  <p>
+    Picture the loop as a machine that runs the indented code once for every
+    round:
+  </p>
+  <div class="py-304b-row">
+    <span class="py-304b-chip"
+      >Round 1: <code>print("Engine ready!")</code></span
+    ><span class="py-304b-chip"
+      >Round 2: <code>print("Engine ready!")</code></span
+    ><span class="py-304b-chip"
+      >Round 3: <code>print("Engine ready!")</code></span
+    >
+  </div>
+  <div class="py-304b-note">
+    <p>
+      <b>In plain English:</b> <code>for i in range(3):</code> means “do the
+      indented code <b>3 times</b>”. For now, the number inside
+      <code>range()</code> is simply <em>how many times</em>.
+    </p>
+  </div>
+
+  <h2 id="py-304b-stop">2. We don’t just repeat. We count.</h2>
+  <p>
+    Repeating the same words is useful, but often we want to <b>count</b>: 0, 1,
+    2, and so on. That is the job of the name between <code>for</code> and
+    <code>in</code>, here <code>i</code>:
+  </p>
+  <pre class="py-304b-code">
+for i in range(3):
+    print(i)</pre
+  >
+  <pre class="py-304b-out">
+0
+1
+2</pre
+  >
+  <p>
+    Think of <code>range(3)</code> as a <b>ticket machine</b> that hands out one
+    number at a time. Each round, the loop takes the next ticket, writes it on a
+    sticky note named <code>i</code>, and then runs the indented code. When the
+    machine has no tickets left, the loop is over.
+  </p>
+  <div class="py-304b-wrap">
+    <table>
+      <tr>
+        <th>Round</th>
+        <th>Ticket the machine gives</th>
+        <th>So <code>i</code> is…</th>
+        <th><code>print(i)</code> shows</th>
+      </tr>
+      <tr>
+        <td>1</td>
+        <td>first ticket</td>
+        <td>0</td>
+        <td>0</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>second ticket</td>
+        <td>1</td>
+        <td>1</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>third ticket</td>
+        <td>2</td>
+        <td>2</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td colspan="3">no tickets left, so the loop ends</td>
+      </tr>
+    </table>
+  </div>
+  <p>
+    The number we give to <code>range()</code> tells the machine
+    <b>where counting must end</b>. Programmers call it the <b>stop</b> value.
+  </p>
+
+  <h2 id="py-304b-surprise">3. Two surprises</h2>
+  <p>Look at the tickets again. Two things might seem strange:</p>
+  <ol>
+    <li>The counting <b>starts at 0</b>, not at 1.</li>
+    <li>
+      With <code>range(3)</code> we never got a 3. The counting stops
+      <b>before</b> the stop value.
+    </li>
+  </ol>
+  <p>
+    Here is <code>range(5)</code> as a picture. The filled boxes are the numbers
+    we get. The dashed box is the stop value:
+  </p>
+  <div class="py-304b-row">
+    <span class="py-304b-cell py-304b-on" data-tag="start">0</span
+    ><span class="py-304b-cell py-304b-on">1</span
+    ><span class="py-304b-cell py-304b-on">2</span
+    ><span class="py-304b-cell py-304b-on">3</span
+    ><span class="py-304b-cell py-304b-on">4</span
+    ><span class="py-304b-cell py-304b-wall" data-tag="stop">5</span>
+  </div>
+  <p class="py-304b-legend">
+    Filled = numbers we get. Dashed = the stop value, which is never given out.
+  </p>
+  <p>
+    Think of the stop value as a <b>fence</b>. You walk towards it, but you must
+    stop <em>before</em> you step on it. Because the walk begins at 0,
+    <code>range(5)</code> gives exactly <b>five numbers</b>: 0, 1, 2, 3, 4. That
+    is why <code>range(5)</code> means “do it 5 times”.
+  </p>
+  <div class="py-304b-warn">
+    <p>
+      <b>The common trap:</b> <code>range(5)</code> does <em>not</em> count 1 to
+      5. It counts 0 to 4. Why does it start at 0? Because when we give only one
+      number, Python quietly chooses the starting point for us. You will see
+      exactly how in section 6.
+    </p>
+  </div>
+  <p>
+    So what if we <em>do</em> want to start somewhere else, like 1? We need a
+    second value.
+  </p>
+
+  <h2 id="py-304b-start">4. Choosing where to start</h2>
+  <p>
+    When we give <b>two</b> numbers, the first is the <b>start</b> and the
+    second is the <b>stop</b>. The order matters: start first, stop second.
+  </p>
+  <pre class="py-304b-code">
+for i in range(3, 7):
+    print(i, end=" ")</pre
+  >
+  <pre class="py-304b-out">3 4 5 6</pre>
+  <div class="py-304b-row">
+    <span class="py-304b-cell">0</span><span class="py-304b-cell">1</span
+    ><span class="py-304b-cell">2</span
+    ><span class="py-304b-cell py-304b-on" data-tag="start">3</span
+    ><span class="py-304b-cell py-304b-on">4</span
+    ><span class="py-304b-cell py-304b-on">5</span
+    ><span class="py-304b-cell py-304b-on">6</span
+    ><span class="py-304b-cell py-304b-wall" data-tag="stop">7</span
+    ><span class="py-304b-cell">8</span>
+  </div>
+  <p class="py-304b-legend">
+    The walk begins at 3 and stops before the fence at 7.
+  </p>
+  <p>
+    Notice that the fence at 7 is still never reached. A handy fact: the number
+    of rounds is <b>stop − start</b>, so here 7 − 3 = 4 rounds.
+  </p>
+  <p>
+    Now counting from 1 to 5 is easy. We start at 1, and put the fence at 6, so
+    that 5 is the last number before it:
+  </p>
+  <pre class="py-304b-code">
+for lap in range(1, 6):
+    print(lap, end=" ")</pre
+  >
+  <pre class="py-304b-out">1 2 3 4 5</pre>
+  <p>Next question: what if we don’t want to visit <em>every</em> number?</p>
+
+  <h2 id="py-304b-step">5. Choosing how big the jumps are</h2>
+  <p>
+    Imagine climbing stairs. You can step on every stair, or skip one each time.
+    The size of each jump is the <b>step</b>, and it is the <b>third</b> value:
+  </p>
+  <pre class="py-304b-code">
+for i in range(0, 10, 2):
+    print(i, end=" ")</pre
+  >
+  <pre class="py-304b-out">0 2 4 6 8</pre>
+  <div class="py-304b-row">
+    <span class="py-304b-cell py-304b-on" data-tag="start">0</span
+    ><span class="py-304b-cell">1</span
+    ><span class="py-304b-cell py-304b-on">2</span
+    ><span class="py-304b-cell">3</span
+    ><span class="py-304b-cell py-304b-on">4</span
+    ><span class="py-304b-cell">5</span
+    ><span class="py-304b-cell py-304b-on">6</span
+    ><span class="py-304b-cell">7</span
+    ><span class="py-304b-cell py-304b-on">8</span
+    ><span class="py-304b-cell">9</span
+    ><span class="py-304b-cell py-304b-wall" data-tag="stop">10</span>
+  </div>
+  <p class="py-304b-legend">
+    Start at 0, jump +2 each round. The next jump would land on 10, the fence,
+    so we stop.
+  </p>
+  <p>
+    After every round, Python <b>adds the step</b> to get the next number: 0 → 2
+    → 4 → 6 → 8 → (10 is the fence, stop).
+  </p>
+  <p>
+    A <b>negative step</b> makes the jumps go backwards, so we can count down.
+    Then the start must be the <em>bigger</em> number:
+  </p>
+  <pre class="py-304b-code">
+for i in range(5, 0, -1):
+    print(i, end=" ")</pre
+  >
+  <pre class="py-304b-out">5 4 3 2 1</pre>
+  <div class="py-304b-row">
+    <span class="py-304b-cell py-304b-wall" data-tag="stop">0</span
+    ><span class="py-304b-cell py-304b-on">1</span
+    ><span class="py-304b-cell py-304b-on">2</span
+    ><span class="py-304b-cell py-304b-on">3</span
+    ><span class="py-304b-cell py-304b-on">4</span
+    ><span class="py-304b-cell py-304b-on" data-tag="start">5</span
+    ><span class="py-304b-cell">6</span>
+  </div>
+  <p class="py-304b-legend">
+    Start at 5, jump −1 each round. The fence at 0 is never reached.
+  </p>
+
+  <h2 id="py-304b-hidden">6. The secret: there are always three values</h2>
+  <p>
+    Here is the key idea that ties everything together: <code>range</code>
+    <b>always</b> works with three values, <b>start</b>, <b>stop</b> and
+    <b>step</b>. When we write fewer, Python fills in the missing ones with
+    <b>default values</b> that we can’t see:
+  </p>
+  <div class="py-304b-wrap">
+    <table>
+      <tr>
+        <th>What you write</th>
+        <th>What Python really uses</th>
+        <th>Hidden defaults</th>
+      </tr>
+      <tr>
+        <td><code>range(5)</code></td>
+        <td>
+          <code
+            >range(<span class="py-304b-dim">0</span>, 5,
+            <span class="py-304b-dim">1</span>)</code
+          >
+        </td>
+        <td>start = 0, step = 1</td>
+      </tr>
+      <tr>
+        <td><code>range(2, 5)</code></td>
+        <td>
+          <code>range(2, 5, <span class="py-304b-dim">1</span>)</code>
+        </td>
+        <td>step = 1</td>
+      </tr>
+      <tr>
+        <td><code>range(2, 5, 2)</code></td>
+        <td><code>range(2, 5, 2)</code></td>
+        <td>none, you gave all three</td>
+      </tr>
+    </table>
+  </div>
+  <p>
+    This explains the two surprises: it starts at <b>0</b> because the hidden
+    start is 0, and it moves one at a time because the hidden step is 1. Prove
+    it to yourself, since both loops below do exactly the same thing:
+  </p>
+  <pre class="py-304b-code">
+for i in range(5):
+    print(i, end=" ")
+print()
+for i in range(0, 5, 1):
+    print(i, end=" ")</pre
+  >
+  <pre class="py-304b-out">
+0 1 2 3 4
+0 1 2 3 4</pre
+  >
+  <p>
+    So how does Python know what your numbers mean?
+    <b>By how many you give it:</b>
+  </p>
+  <ul>
+    <li><b>One</b> number means <b>stop</b>.</li>
+    <li><b>Two</b> numbers mean <b>start, stop</b>.</li>
+    <li><b>Three</b> numbers mean <b>start, stop, step</b>.</li>
+  </ul>
+  <p>
+    The stop is the only value that is always needed, so it is the one you get
+    with a single number. Also note that values are read <b>in order</b>. To set
+    the step, you must write the start and stop as well, so there is no way to
+    write only a step.
+  </p>
+
+  <h2 id="py-304b-play">7. Try it yourself</h2>
+  <p>
+    Pick how many values to write, then move the sliders. Watch the hidden
+    defaults appear, and see which boxes get filled:
+  </p>
+  <div class="py-304b-play">
+    <div
+      class="py-304b-modes"
+      role="radiogroup"
+      aria-label="How many values to write in range"
+    >
+      <label
+        ><input type="radio" name="py-304b-mode" value="1" checked /> 1 value:
+        <code>range(stop)</code></label
+      >
+      <label
+        ><input type="radio" name="py-304b-mode" value="2" /> 2 values:
+        <code>range(start, stop)</code></label
+      >
+      <label
+        ><input type="radio" name="py-304b-mode" value="3" /> 3 values:
+        <code>range(start, stop, step)</code></label
+      >
+    </div>
+    <div class="py-304b-ctl">
+      <label for="py-304b-s-start">start</label
+      ><input
+        id="py-304b-s-start"
+        class="py-304b-s-start"
+        type="range"
+        min="-3"
+        max="12"
+        value="2"
+      /><b class="py-304b-r-start">0</b>
+    </div>
+    <div class="py-304b-ctl">
+      <label for="py-304b-s-stop">stop</label
+      ><input
+        id="py-304b-s-stop"
+        class="py-304b-s-stop"
+        type="range"
+        min="0"
+        max="12"
+        value="6"
+      /><b class="py-304b-r-stop">6</b>
+    </div>
+    <div class="py-304b-ctl">
+      <label for="py-304b-s-step">step</label
+      ><input
+        id="py-304b-s-step"
+        class="py-304b-s-step"
+        type="range"
+        min="-4"
+        max="4"
+        value="2"
+      /><b class="py-304b-r-step">1</b>
+    </div>
+    <div class="py-304b-call"></div>
+    <div class="py-304b-chips"></div>
+    <div class="py-304b-playrow"></div>
+    <div class="py-304b-result" aria-live="polite"></div>
+  </div>
+  <p>
+    Things to try: slide the <b>stop</b> in mode 1 and notice the count always
+    equals the stop. Switch to 2 values and slide <b>start</b> up past
+    <b>stop</b> to see an empty range. Switch to 3 values, make the step
+    <b>negative</b>, and see what must happen to the start.
+  </p>
+
+  <h2 id="py-304b-check">8. Check yourself</h2>
+  <p>
+    Work out each answer on paper first, then click to reveal. Ask: what are the
+    three values, and which are hidden?
+  </p>
+  <details>
+    <summary>1. What numbers does <code>range(4)</code> give?</summary>
+    <p>
+      Hidden: start 0, step 1. So <b>0 1 2 3</b>, four numbers, and the fence at
+      4 is not included.
+    </p>
+  </details>
+  <details>
+    <summary>2. What numbers does <code>range(2, 6)</code> give?</summary>
+    <p>Start 2, stop 6, hidden step 1. So <b>2 3 4 5</b>.</p>
+  </details>
+  <details>
+    <summary>3. What numbers does <code>range(1, 10, 4)</code> give?</summary>
+    <p>
+      Start at 1, jump by 4: 1, 5, 9. The next jump is 13, which is past the
+      fence at 10. So <b>1 5 9</b>.
+    </p>
+  </details>
+  <details>
+    <summary>4. What numbers does <code>range(6, 0, -2)</code> give?</summary>
+    <p>
+      Start at 6, jump −2: 6, 4, 2. The next one would be 0, which is the fence.
+      So <b>6 4 2</b>.
+    </p>
+  </details>
+  <details>
+    <summary>5. How many rounds does <code>range(3, 13)</code> run?</summary>
+    <p>Rounds = stop − start = 13 − 3 = <b>10</b> (the numbers 3 to 12).</p>
+  </details>
+  <details>
+    <summary>6. How do you count from 1 to 10?</summary>
+    <p>
+      Put the fence one past the last number we want: <code>range(1, 11)</code>.
+    </p>
+  </details>
+
+  <h2 id="py-304b-recap">9. Recap: the whole story</h2>
+  <div class="py-304b-wrap">
+    <table>
+      <tr>
+        <th>Value</th>
+        <th>Job</th>
+        <th>If you leave it out</th>
+      </tr>
+      <tr>
+        <td><b>start</b></td>
+        <td>Where the walk begins (included)</td>
+        <td>It is <b>0</b></td>
+      </tr>
+      <tr>
+        <td><b>stop</b></td>
+        <td>The fence, which is never reached</td>
+        <td>You can’t, it is always needed</td>
+      </tr>
+      <tr>
+        <td><b>step</b></td>
+        <td>How big each jump is (negative = backwards)</td>
+        <td>It is <b>1</b></td>
+      </tr>
+    </table>
+  </div>
+  <div class="py-304b-good">
+    <p>
+      <b>Remember:</b> the loop runs once for every number that
+      <code>range</code> hands out. Find the three values (the hidden ones too),
+      start at <b>start</b>, jump by <b>step</b>, and stop <b>before</b> you
+      reach <b>stop</b>.
+    </p>
+  </div>
+</div>
+<script>
+  (function () {
+    var re =
+      /(#.*$)|(f?"[^"\n]*"|f?'[^'\n]*')|\b(print|input|int|str|range)\b|\b(if|elif|else|and|or|not|True|False|None|match|case|as|for|in|break|continue)\b/gm;
+    document
+      .querySelectorAll(".py-304b-lesson pre.py-304b-code")
+      .forEach(function (el) {
+        var t = el.textContent
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+        el.innerHTML = t.replace(re, function (m, c, s, b, k) {
+          return c
+            ? '<span class="py-304b-c">' + c + "</span>"
+            : s
+              ? '<span class="py-304b-s">' + s + "</span>"
+              : b
+                ? '<span class="py-304b-b">' + b + "</span>"
+                : '<span class="py-304b-k">' + k + "</span>";
+        });
+      });
+  })();
+</script>
+<script>
+  (function () {
+    var root = document.querySelector(".py-304b-play");
+    if (!root || root.getAttribute("data-ready")) return;
+    root.setAttribute("data-ready", "1");
+    var q = function (s) {
+      return root.querySelector(s);
+    };
+    var st = { start: 2, stop: 6, step: 2 },
+      mode = 1;
+    var sl = {
+      start: q(".py-304b-s-start"),
+      stop: q(".py-304b-s-stop"),
+      step: q(".py-304b-s-step"),
+    };
+    var rd = {
+      start: q(".py-304b-r-start"),
+      stop: q(".py-304b-r-stop"),
+      step: q(".py-304b-r-step"),
+    };
+    function vals(a, b, c) {
+      var o = [],
+        v;
+      if (c === 0) return null;
+      if (c > 0) {
+        for (v = a; v < b && o.length < 80; v += c) o.push(v);
+      } else {
+        for (v = a; v > b && o.length < 80; v += c) o.push(v);
+      }
+      return o;
+    }
+    function chip(n, v, hid) {
+      return (
+        '<span class="py-304b-chip' +
+        (hid ? " py-304b-hid" : "") +
+        '"><b>' +
+        n +
+        "</b> = " +
+        v +
+        (hid ? " (hidden default)" : "") +
+        "</span>"
+      );
+    }
+    function render() {
+      var e = {
+        start: mode >= 2 ? st.start : 0,
+        stop: st.stop,
+        step: mode === 3 ? st.step : 1,
+      };
+      ["start", "stop", "step"].forEach(function (k) {
+        sl[k].value = e[k];
+        rd[k].textContent = e[k];
+      });
+      sl.start.disabled = mode < 2;
+      sl.step.disabled = mode < 3;
+      q(".py-304b-call").textContent =
+        mode === 1
+          ? "range(" + e.stop + ")"
+          : mode === 2
+            ? "range(" + e.start + ", " + e.stop + ")"
+            : "range(" + e.start + ", " + e.stop + ", " + e.step + ")";
+      q(".py-304b-chips").innerHTML =
+        chip("start", e.start, mode < 2) +
+        chip("stop", e.stop, false) +
+        chip("step", e.step, mode < 3);
+      var v = vals(e.start, e.stop, e.step),
+        set = {},
+        h = "",
+        lo = Math.min(e.start, e.stop) - 1,
+        hi = Math.max(e.start, e.stop) + 1,
+        n;
+      (v || []).forEach(function (x) {
+        set[x] = 1;
+      });
+      for (n = lo; n <= hi; n++) {
+        var c = "py-304b-cell",
+          t = "";
+        if (set[n]) c += " py-304b-on";
+        if (n === e.stop) {
+          c += " py-304b-wall";
+          t = "stop";
+        }
+        if (n === e.start) t = n === e.stop ? "start = stop" : "start";
+        h +=
+          '<span class="' +
+          c +
+          '"' +
+          (t ? ' data-tag="' + t + '"' : "") +
+          ">" +
+          n +
+          "</span>";
+      }
+      q(".py-304b-playrow").innerHTML =
+        '<div class="py-304b-row">' + h + "</div>";
+      var r = q(".py-304b-result");
+      if (v === null)
+        r.textContent =
+          "A step of 0 is not allowed. Python raises a ValueError, because we would never move.";
+      else if (v.length === 0)
+        r.textContent =
+          "Empty range: the loop runs 0 times. With a " +
+          (e.step > 0
+            ? "positive step the start must be smaller"
+            : "negative step the start must be bigger") +
+          " than the stop.";
+      else
+        r.textContent =
+          "Numbers given: " +
+          v.join(", ") +
+          "  (" +
+          v.length +
+          " round" +
+          (v.length === 1 ? "" : "s") +
+          ")";
+    }
+    ["start", "stop", "step"].forEach(function (k) {
+      sl[k].addEventListener("input", function () {
+        st[k] = +this.value;
+        render();
+      });
+    });
+    root.querySelectorAll("input[type=radio]").forEach(function (r) {
+      r.addEventListener("change", function () {
+        mode = +this.value;
+        render();
+      });
+    });
+    render();
+  })();
+</script>
