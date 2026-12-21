@@ -1,0 +1,309 @@
+{
+  "title": "The for Loop Made Clear Quiz",
+  "questions": [
+    {
+      "id": "e1",
+      "level": "easy",
+      "q": "In this loop, what does the 3 control?",
+      "code": "for i in range(3):\n    print(\"Hi\")",
+      "options": [
+        "How many times the loop body runs",
+        "The first number printed",
+        "The size of each jump",
+        "The number of letters in Hi"
+      ],
+      "answer": 0,
+      "explain": "With a single number, range(3) hands out three numbers, so the body runs three times."
+    },
+    {
+      "id": "e2",
+      "level": "easy",
+      "q": "The lecture compared range(3) to a ticket machine. What does i hold in each round?",
+      "options": [
+        "The total number of tickets",
+        "The stop value",
+        "Always the number 3",
+        "The ticket the loop just took from the machine"
+      ],
+      "answer": 3,
+      "explain": "Each round the loop takes the next ticket (the next number) and writes it on the sticky note called i."
+    },
+    {
+      "id": "e3",
+      "level": "easy",
+      "q": "Which of the three range values is the “fence”, where counting ends?",
+      "options": ["start", "step", "stop", "count"],
+      "answer": 2,
+      "explain": "The stop value is the fence. You walk towards it, but you stop before you reach it."
+    },
+    {
+      "id": "e4",
+      "level": "easy",
+      "q": "What number does range(5) start at?",
+      "options": ["1", "0", "5", "It depends on the stop"],
+      "answer": 1,
+      "explain": "When you give only one number, Python quietly uses 0 as the hidden start."
+    },
+    {
+      "id": "e5",
+      "level": "easy",
+      "q": "Does range(5) hand out the number 5?",
+      "options": [
+        "Yes, as the last number",
+        "Only if the step is 1",
+        "Only the first time",
+        "No, it stops before 5"
+      ],
+      "answer": 3,
+      "explain": "The stop value is never handed out. range(5) gives 0, 1, 2, 3, 4."
+    },
+    {
+      "id": "e6",
+      "level": "easy",
+      "q": "How many numbers does range(5) hand out?",
+      "options": ["4", "5", "6", "It depends on the step"],
+      "answer": 1,
+      "explain": "It starts at 0 and stops before 5, so 0, 1, 2, 3, 4: five numbers."
+    },
+    {
+      "id": "e7",
+      "level": "easy",
+      "q": "In range(3, 7), what is the 3?",
+      "options": ["The step", "The stop", "The number of rounds", "The start"],
+      "answer": 3,
+      "explain": "With two numbers, the first one is the start and the second is the stop."
+    },
+    {
+      "id": "e8",
+      "level": "easy",
+      "q": "What is the third value of range called?",
+      "options": ["start", "stop", "step", "skip"],
+      "answer": 2,
+      "explain": "The step is the size of each jump, and it is the third value."
+    },
+    {
+      "id": "e9",
+      "level": "easy",
+      "q": "If you leave the step out, what is it?",
+      "options": ["0", "1", "-1", "2"],
+      "answer": 1,
+      "explain": "The hidden default step is 1, so range counts up one number at a time."
+    },
+    {
+      "id": "e10",
+      "level": "easy",
+      "q": "Which call is exactly the same as range(4)?",
+      "options": [
+        "range(0, 4, 1)",
+        "range(1, 4, 1)",
+        "range(0, 4, 4)",
+        "range(4, 0, 1)"
+      ],
+      "answer": 0,
+      "explain": "range(4) quietly uses start 0 and step 1, so it is range(0, 4, 1)."
+    },
+    {
+      "id": "m1",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "for i in range(2, 6):\n    print(i, end=\" \")",
+      "options": ["2 3 4 5 6", "2 3 4 5", "3 4 5 6", "2 3 4"],
+      "answer": 1,
+      "explain": "Start at 2, stop before the fence at 6. The hidden step is 1, so you get 2 3 4 5."
+    },
+    {
+      "id": "m2",
+      "level": "medium",
+      "q": "How many rounds does range(3, 13) run?",
+      "options": ["9", "10", "11", "13"],
+      "answer": 1,
+      "explain": "The number of rounds is stop minus start: 13 − 3 = 10 (the numbers 3 to 12)."
+    },
+    {
+      "id": "m3",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "for i in range(0, 10, 2):\n    print(i, end=\" \")",
+      "options": ["0 2 4 6 8 10", "2 4 6 8 10", "0 2 4 6 8", "0 1 2 3 4"],
+      "answer": 2,
+      "explain": "Start at 0 and add 2 each round: 0, 2, 4, 6, 8. The next jump lands on 10, which is the fence, so it stops."
+    },
+    {
+      "id": "m4",
+      "level": "medium",
+      "q": "When you write exactly two numbers in range, in which order does Python read them?",
+      "options": [
+        "start, then stop",
+        "stop, then start",
+        "step, then stop",
+        "start, then step"
+      ],
+      "answer": 0,
+      "explain": "Two numbers always mean start first, then stop."
+    },
+    {
+      "id": "m5",
+      "level": "medium",
+      "q": "Which call gives the numbers 1 to 5, including 5?",
+      "options": ["range(1, 6)", "range(5)", "range(1, 5)", "range(0, 5)"],
+      "answer": 0,
+      "explain": "The fence must sit one past the last number you want, so the stop is 6."
+    },
+    {
+      "id": "m6",
+      "level": "medium",
+      "q": "Which value is hidden in range(2, 8)?",
+      "options": ["start", "stop", "none of them", "step"],
+      "answer": 3,
+      "explain": "You wrote the start (2) and the stop (8). The step is hidden, and it is 1."
+    },
+    {
+      "id": "m7",
+      "level": "medium",
+      "q": "Which values are hidden in range(7)?",
+      "options": [
+        "only the start (0)",
+        "only the step (1)",
+        "start (0) and step (1)",
+        "none, all three are written"
+      ],
+      "answer": 2,
+      "explain": "One number means stop. Python fills in the start as 0 and the step as 1."
+    },
+    {
+      "id": "m8",
+      "level": "medium",
+      "q": "Why can't you write range(2) to mean “step of 2”?",
+      "options": [
+        "Because the step must be negative",
+        "Because one number always means the stop",
+        "Because 2 is too small",
+        "Because range needs three numbers"
+      ],
+      "answer": 1,
+      "explain": "Python decides the meaning by how many numbers you give. One number is always the stop, so to set a step you must also write start and stop."
+    },
+    {
+      "id": "m9",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "for i in range(6, 0, -2):\n    print(i, end=\" \")",
+      "options": ["6 4 2 0", "6 5 4 3 2 1", "4 2 0", "6 4 2"],
+      "answer": 3,
+      "explain": "A negative step walks backwards. 6, 4, 2, and the next one would be 0, which is the fence."
+    },
+    {
+      "id": "m10",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "for i in range(5, 2):\n    print(i, end=\" \")\nprint(\"Done\")",
+      "options": ["Done", "3 4 Done", "5 4 3 Done", "An error"],
+      "answer": 0,
+      "explain": "The start (5) is already past the stop (2) and the step is +1, so there are no numbers to hand out. The loop never runs, and only the last line does."
+    },
+    {
+      "id": "h1",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "for i in range(1, 10, 4):\n    print(i, end=\" \")",
+      "options": ["1 5 9 13", "1 5 9", "5 9", "1 4 7 10"],
+      "answer": 1,
+      "explain": "Start at 1 and jump by 4: 1, 5, 9. The next jump is 13, which is past the fence at 10."
+    },
+    {
+      "id": "h2",
+      "level": "hard",
+      "q": "Which two loops give exactly the same numbers?",
+      "options": [
+        "range(3) and range(1, 4)",
+        "range(3) and range(3, 0, -1)",
+        "range(3) and range(0, 3, 1)",
+        "range(3) and range(0, 3, 3)"
+      ],
+      "answer": 2,
+      "explain": "range(3) is range(0, 3, 1) with the hidden values written out. The others start elsewhere, go backwards, or jump by 3."
+    },
+    {
+      "id": "h3",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "for i in range(-2, 3):\n    print(i, end=\" \")",
+      "options": ["-2 -1 0 1 2", "-2 -1 0 1", "-1 0 1 2", "0 1 2"],
+      "answer": 0,
+      "explain": "The start can be negative too. The values run from -2 up to the number before the fence at 3."
+    },
+    {
+      "id": "h4",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "for i in range(4, 4):\n    print(i, end=\" \")\nprint(\"Done\")",
+      "options": ["4", "4 4 4 4", "An error", "Done"],
+      "answer": 3,
+      "explain": "When the start equals the stop, there is nothing between them, so the loop runs zero times. It's an empty range, not an error."
+    },
+    {
+      "id": "h5",
+      "level": "hard",
+      "q": "How many rounds does range(5, 20, 5) run?",
+      "options": ["2", "3", "4", "15"],
+      "answer": 1,
+      "explain": "The numbers are 5, 10, 15. The next one, 20, is the fence, so it is never handed out."
+    },
+    {
+      "id": "h6",
+      "level": "hard",
+      "q": "Which call counts down 10 8 6 4 2?",
+      "options": [
+        "range(10, 2, -2)",
+        "range(2, 10, -2)",
+        "range(10, 0, -2)",
+        "range(10, 1, 2)"
+      ],
+      "answer": 2,
+      "explain": "The start must be the bigger number, and the fence must be below 2, so range(10, 0, -2). With range(10, 2, -2) the fence at 2 would cut the 2 off."
+    },
+    {
+      "id": "h7",
+      "level": "hard",
+      "q": "Which call gives every number from 1 up to and including 10?",
+      "options": ["range(1, 10)", "range(1, 11)", "range(10)", "range(0, 10)"],
+      "answer": 1,
+      "explain": "The fence is never handed out, so put it one past the last number you want: 11."
+    },
+    {
+      "id": "h8",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "for i in range(2, 9, 3):\n    print(i, end=\" \")",
+      "options": ["2 5", "2 5 8 11", "3 6 9", "2 5 8"],
+      "answer": 3,
+      "explain": "Start at 2, add 3 each round: 2, 5, 8. The next one, 11, is past the fence at 9."
+    },
+    {
+      "id": "h9",
+      "level": "hard",
+      "q": "A student says: “range(5) counts from 1 to 5.” What is wrong?",
+      "options": [
+        "It counts 0 to 4, because the hidden start is 0 and the fence at 5 is never reached",
+        "Nothing, that is correct",
+        "It counts 0 to 5, because the stop is included",
+        "It counts 5 down to 1"
+      ],
+      "answer": 0,
+      "explain": "With one number, the start is 0 and the stop is excluded. To count 1 to 5, you write range(1, 6)."
+    },
+    {
+      "id": "h10",
+      "level": "hard",
+      "q": "Which statement is TRUE?",
+      "options": [
+        "range always needs all three numbers written",
+        "With only two numbers, the step is hidden and equals 1",
+        "The stop value is always included",
+        "With one number, that number is the start"
+      ],
+      "answer": 1,
+      "explain": "Two numbers mean start and stop, and the hidden step is 1. One number is the stop, and the stop is never included."
+    }
+  ]
+}

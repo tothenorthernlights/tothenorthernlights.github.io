@@ -1,0 +1,325 @@
+{
+  "title": "for loops + if / else Quiz",
+  "questions": [
+    {
+      "id": "e1",
+      "level": "easy",
+      "q": "What does the % operator give you?",
+      "options": [
+        "The remainder after dividing",
+        "The percentage of a number",
+        "The result of dividing",
+        "The number of digits"
+      ],
+      "answer": 0,
+      "explain": "% gives the remainder. For example, 7 % 2 is 1, because 7 shared between 2 leaves 1 over."
+    },
+    {
+      "id": "e2",
+      "level": "easy",
+      "q": "What does this code print?",
+      "code": "print(7 % 2)",
+      "options": ["3", "3.5", "0", "1"],
+      "answer": 3,
+      "explain": "7 divided by 2 is 3 with 1 left over, so the remainder is 1."
+    },
+    {
+      "id": "e3",
+      "level": "easy",
+      "q": "What does this code print?",
+      "code": "print(8 % 2)",
+      "options": ["1", "4", "0", "2"],
+      "answer": 2,
+      "explain": "8 divides by 2 exactly, so nothing is left over. The remainder is 0."
+    },
+    {
+      "id": "e4",
+      "level": "easy",
+      "q": "Which condition checks that i is an even number?",
+      "options": ["i % 2 == 1", "i % 2 == 0", "i * 2 == 0", "i = 2"],
+      "answer": 1,
+      "explain": "An even number leaves no remainder when divided by 2, so i % 2 == 0."
+    },
+    {
+      "id": "e5",
+      "level": "easy",
+      "q": "What does this code print?",
+      "code": "print(7 ** 2)",
+      "options": ["14", "9", "49", "27"],
+      "answer": 2,
+      "explain": "** means “to the power of”, so 7 ** 2 is 7 squared, which is 49."
+    },
+    {
+      "id": "e6",
+      "level": "easy",
+      "q": "What does this code print?",
+      "code": "for i in range(1, 4):\n    print(i * 2, end=\" \")",
+      "options": ["1 4 9", "1 2 3", "2 4 6 8", "2 4 6"],
+      "answer": 3,
+      "explain": "The loop gives 1, 2, 3 and each one is multiplied by 2."
+    },
+    {
+      "id": "e7",
+      "level": "easy",
+      "q": "In a loop, what happens to the numbers that fail an if that has no else?",
+      "options": [
+        "They are skipped",
+        "They cause an error",
+        "They are printed anyway",
+        "They stop the loop"
+      ],
+      "answer": 0,
+      "explain": "With no else, nothing is done for numbers that fail the test, so they are simply skipped."
+    },
+    {
+      "id": "e8",
+      "level": "easy",
+      "q": "Which symbol multiplies two numbers in Python?",
+      "options": ["x", "*", "+", "%"],
+      "answer": 1,
+      "explain": "The star * means multiply. For example, 7 * 2 is 14."
+    },
+    {
+      "id": "e9",
+      "level": "easy",
+      "q": "Does writing i * 2 on its own line change the value of i?",
+      "options": [
+        "Yes, i becomes twice as big",
+        "Yes, but only inside a loop",
+        "No, it makes a new value and i stays the same",
+        "No, and it causes an error"
+      ],
+      "answer": 2,
+      "explain": "i * 2 produces a new value and leaves i alone. To keep it, store it, like double = i * 2."
+    },
+    {
+      "id": "e10",
+      "level": "easy",
+      "q": "Why do we write count = 0 before the loop?",
+      "options": [
+        "To give the score a starting value that the loop can update",
+        "To stop the loop early",
+        "To count the rounds automatically",
+        "To skip the first number"
+      ],
+      "answer": 0,
+      "explain": "The variable must exist before the loop so each round can add to it. Without a starting value, count + 1 would have nothing to start from."
+    },
+    {
+      "id": "m1",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "for number in range(1, 6):\n    if number > 3:\n        print(\"big\", end=\" \")\n    else:\n        print(\"small\", end=\" \")",
+      "options": [
+        "small big big big big",
+        "big big small small small",
+        "small small big big big",
+        "small small small big big"
+      ],
+      "answer": 3,
+      "explain": "For 1, 2, 3 the condition number > 3 is False, so the else prints small. For 4 and 5 it is True."
+    },
+    {
+      "id": "m2",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "for i in range(1, 7):\n    if i % 2 == 0:\n        print(i, end=\" \")",
+      "options": ["1 3 5", "1 2 3 4 5 6", "2 4 6", "2 4 6 8"],
+      "answer": 2,
+      "explain": "Only the even numbers pass the i % 2 == 0 filter, and there is no else, so the odd ones are skipped."
+    },
+    {
+      "id": "m3",
+      "level": "medium",
+      "q": "What does i % 3 == 0 tell you?",
+      "options": [
+        "i is odd",
+        "i is a multiple of 3",
+        "i is smaller than 3",
+        "i equals 3"
+      ],
+      "answer": 1,
+      "explain": "A remainder of 0 after dividing by 3 means 3 goes into i exactly, so i is a multiple of 3."
+    },
+    {
+      "id": "m4",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "for i in range(1, 5):\n    if i % 2 == 0:\n        print(\"even\", end=\" \")\n    else:\n        print(\"odd\", end=\" \")",
+      "options": [
+        "odd even",
+        "even odd even odd",
+        "odd odd even even",
+        "odd even odd even"
+      ],
+      "answer": 3,
+      "explain": "1 is odd, 2 is even, 3 is odd, 4 is even. The else means every number gets an answer."
+    },
+    {
+      "id": "m5",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "for i in range(1, 11):\n    if i % 2 == 0 and i % 3 == 0:\n        print(i, end=\" \")",
+      "options": ["6", "2 4 6 8 10", "3 6 9", "6 12"],
+      "answer": 0,
+      "explain": "A number must be even and a multiple of 3 to pass. Between 1 and 10, only 6 does."
+    },
+    {
+      "id": "m6",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "for i in range(1, 15):\n    if i % 5 == 0 or i % 7 == 0:\n        print(i, end=\" \")",
+      "options": ["5 10 14", "5 7 10 14", "5 7 10", "7 14"],
+      "answer": 1,
+      "explain": "A number passes if it is a multiple of 5 or of 7. In 1 to 14, that is 5, 7, 10 and 14."
+    },
+    {
+      "id": "m7",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "for i in range(1, 3):\n    print(i, \"times 3 is\", i * 3)",
+      "options": [
+        "3 times 3 is 1 and then 3 times 3 is 2",
+        "1 times 3 is 1 and then 2 times 3 is 2",
+        "1 times 3 is 3 and then 2 times 3 is 6",
+        "1 times 3 is 3 and then 1 times 3 is 3"
+      ],
+      "answer": 2,
+      "explain": "The comma puts the words and numbers together, and i * 3 is worked out each round: 1 * 3 = 3, 2 * 3 = 6."
+    },
+    {
+      "id": "m8",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "count = 0\nfor i in range(1, 8):\n    if i % 2 == 0:\n        count = count + 1\nprint(count)",
+      "options": ["3", "7", "4", "0"],
+      "answer": 0,
+      "explain": "The numbers 2, 4 and 6 are even, so count goes up three times."
+    },
+    {
+      "id": "m9",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "for i in range(1, 6):\n    if i == 3:\n        continue\n    print(i, end=\" \")",
+      "options": ["4 5", "1 2", "1 2 3 4 5", "1 2 4 5"],
+      "answer": 3,
+      "explain": "continue skips the rest of that round when i is 3. The loop then carries on with 4 and 5."
+    },
+    {
+      "id": "m10",
+      "level": "medium",
+      "q": "Why is this line a mistake?",
+      "code": "if i % 2 = 0:",
+      "options": [
+        "0 is not allowed here",
+        "% can't be used inside an if",
+        "A single = stores a value, so you need == to ask a question",
+        "It needs an else"
+      ],
+      "answer": 2,
+      "explain": "= stores a value and == asks a question. This line causes a SyntaxError."
+    },
+    {
+      "id": "h1",
+      "level": "hard",
+      "q": "In the Fizz game, why must the “multiple of 3 and 5” check come first?",
+      "options": [
+        "Because 15 is a big number",
+        "Because the first True condition wins, so 15 would be caught by the multiple-of-3 check and never reach FizzBuzz",
+        "Because and is faster than elif",
+        "Because else must come last"
+      ],
+      "answer": 1,
+      "explain": "Python stops at the first condition that is True. 15 is a multiple of 3, so if that check came first, 15 would print Fizz. The most specific condition goes first."
+    },
+    {
+      "id": "h2",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "total = 0\nfor i in range(1, 5):\n    total = total + i\nprint(total)",
+      "options": ["6", "4", "15", "10"],
+      "answer": 3,
+      "explain": "total grows 1, 3, 6, 10: the numbers 1 + 2 + 3 + 4 added one by one."
+    },
+    {
+      "id": "h3",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "for i in range(1, 7):\n    count = 0\n    if i % 2 == 0:\n        count = count + 1\nprint(count)",
+      "options": ["1", "3", "6", "0"],
+      "answer": 0,
+      "explain": "count = 0 sits inside the loop, so it resets every round. Only the last round counts: 6 is even, so count becomes 1."
+    },
+    {
+      "id": "h4",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "total = 0\nfor i in range(1, 8):\n    if i % 2 == 0:\n        total = total + i\nprint(total)",
+      "options": ["9", "12", "7", "28"],
+      "answer": 1,
+      "explain": "Only the even numbers 2, 4 and 6 are added: 2 + 4 + 6 = 12."
+    },
+    {
+      "id": "h5",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "for i in range(10, 30):\n    if i % 4 == 0:\n        print(i)\n        break",
+      "options": ["11", "10", "12", "14"],
+      "answer": 2,
+      "explain": "The loop checks 10 (no), 11 (no), 12 (yes). It prints 12 and break stops the loop."
+    },
+    {
+      "id": "h6",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "for i in range(1, 5):\n    if i % 2 == 0:\n        print(i * 2, end=\" \")\n    else:\n        print(i * i, end=\" \")",
+      "options": ["1 4 9 8", "2 4 6 8", "1 4 3 8", "1 2 3 4"],
+      "answer": 0,
+      "explain": "Odd numbers are squared (1 * 1, 3 * 3) and even numbers are doubled (2 * 2, 4 * 2), giving 1 4 9 8."
+    },
+    {
+      "id": "h7",
+      "level": "hard",
+      "q": "What does this code print? Look at the indentation.",
+      "code": "for i in range(1, 5):\n    if i % 2 == 0:\n        print(\"even\", end=\" \")\n    print(i, end=\" \")",
+      "options": [
+        "1 2 3 4 even even",
+        "even 2 even 4",
+        "1 2 3 4",
+        "1 even 2 3 even 4"
+      ],
+      "answer": 3,
+      "explain": "The print(i) is not inside the if, so it runs every round. The word even only prints when i is even, and it prints first."
+    },
+    {
+      "id": "h8",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "print(4 / 2)",
+      "options": ["2", "2.5", "2.0", "Error"],
+      "answer": 2,
+      "explain": "The / operator always gives a decimal result, so 4 / 2 is 2.0, not 2."
+    },
+    {
+      "id": "h9",
+      "level": "hard",
+      "q": "How many numbers from 1 to 20 are multiples of 5?",
+      "options": ["3", "4", "5", "20"],
+      "answer": 1,
+      "explain": "5, 10, 15 and 20 are multiples of 5, so a counter ends at 4."
+    },
+    {
+      "id": "h10",
+      "level": "hard",
+      "q": "Which statement is TRUE?",
+      "options": [
+        "i * 2 changes the value of i",
+        "n % 2 == 1 means n is odd",
+        "A counter set to 0 inside the loop remembers its value between rounds",
+        "An if with an else skips the numbers that fail"
+      ],
+      "answer": 1,
+      "explain": "An odd number leaves a remainder of 1 when divided by 2. i * 2 makes a new value, a counter set inside the loop resets every round, and an else gives every number an answer."
+    }
+  ]
+}

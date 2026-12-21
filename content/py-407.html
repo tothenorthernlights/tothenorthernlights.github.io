@@ -1,0 +1,1069 @@
+<style>
+  .py-305-lesson {
+    --p-ink: #1d2333;
+    --p-muted: #5a6479;
+    --p-accent: #2f4fd8;
+    --p-line: #d9ddea;
+    --p-code: #ebeef7;
+    --p-str: #1b7a4b;
+    --p-com: #7a8499;
+    --p-kw: #b0307a;
+    --p-out: #1b2133;
+    --p-outink: #dbe4ff;
+    --p-errbg: #fdeeee;
+    --p-err: #a11d1d;
+    --p-okbg: #e8f6ee;
+    --p-ok: #17653d;
+    --p-notebg: #eef1ff;
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 1rem;
+    color: var(--p-ink);
+    font:
+      18px/1.65 system-ui,
+      -apple-system,
+      "Segoe UI",
+      Roboto,
+      sans-serif;
+    box-sizing: border-box;
+  }
+  @media (prefers-color-scheme: dark) {
+    .py-305-lesson {
+      --p-ink: #e6e9f4;
+      --p-muted: #9aa3b8;
+      --p-accent: #8ea2ff;
+      --p-line: #2b3144;
+      --p-code: #1b2030;
+      --p-str: #6fd6a1;
+      --p-com: #7f8aa3;
+      --p-kw: #f08ccb;
+      --p-out: #0a0d16;
+      --p-outink: #cfd9ff;
+      --p-errbg: #2a1719;
+      --p-err: #ff9d9d;
+      --p-okbg: #142a1e;
+      --p-ok: #8fe3b4;
+      --p-notebg: #1a2040;
+    }
+  }
+  .py-305-lesson * {
+    box-sizing: border-box;
+  }
+  .py-305-lesson h1 {
+    font-size: 2.2rem;
+    line-height: 1.15;
+    margin: 0 0 0.6rem;
+  }
+  .py-305-lesson h2 {
+    font-size: 1.5rem;
+    line-height: 1.25;
+    margin: 3rem 0 0.6rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--p-line);
+  }
+  .py-305-lesson .py-305-sub {
+    margin-top: 2rem;
+  }
+  .py-305-lesson p {
+    margin: 0.7rem 0;
+    max-width: 40rem;
+  }
+  .py-305-lesson .py-305-lead {
+    color: var(--p-muted);
+    font-size: 1.1rem;
+  }
+  .py-305-lesson code,
+  .py-305-lesson pre {
+    font-family: ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  .py-305-lesson p code,
+  .py-305-lesson li code,
+  .py-305-lesson td code,
+  .py-305-lesson th code {
+    background: var(--p-code);
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+    font-size: 0.88em;
+  }
+  .py-305-lesson pre {
+    margin: 0.9rem 0;
+    padding: 0.9rem 1rem;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    max-width: 100%;
+  }
+  .py-305-lesson .py-305-code {
+    background: var(--p-code);
+    border-left: 4px solid var(--p-accent);
+  }
+  .py-305-lesson .py-305-out {
+    background: var(--p-out);
+    color: var(--p-outink);
+    margin-top: -0.4rem;
+    border-radius: 0 0 8px 8px;
+  }
+  .py-305-lesson .py-305-out::before {
+    content: "Output";
+    display: block;
+    color: #8b97c4;
+    font-size: 0.75rem;
+    margin-bottom: 0.3rem;
+  }
+  .py-305-lesson .py-305-s {
+    color: var(--p-str);
+  }
+  .py-305-lesson .py-305-c {
+    color: var(--p-com);
+    font-style: italic;
+  }
+  .py-305-lesson .py-305-b {
+    color: var(--p-accent);
+    font-weight: 600;
+  }
+  .py-305-lesson .py-305-k {
+    color: var(--p-kw);
+    font-weight: 600;
+  }
+  .py-305-lesson .py-305-note,
+  .py-305-lesson .py-305-good,
+  .py-305-lesson .py-305-warn {
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    margin: 1rem 0;
+  }
+  .py-305-lesson .py-305-note {
+    background: var(--p-notebg);
+  }
+  .py-305-lesson .py-305-good {
+    background: var(--p-okbg);
+    color: var(--p-ok);
+  }
+  .py-305-lesson .py-305-warn {
+    background: var(--p-errbg);
+    color: var(--p-err);
+  }
+  .py-305-lesson .py-305-note p,
+  .py-305-lesson .py-305-good p,
+  .py-305-lesson .py-305-warn p {
+    margin: 0.2rem 0;
+  }
+  .py-305-lesson .py-305-wrap {
+    overflow-x: auto;
+    margin: 1rem 0;
+  }
+  .py-305-lesson table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.95rem;
+  }
+  .py-305-lesson th,
+  .py-305-lesson td {
+    border-bottom: 1px solid var(--p-line);
+    padding: 0.5rem 0.6rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  .py-305-lesson .py-305-nav {
+    margin: 1.2rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    font-size: 0.95rem;
+  }
+  .py-305-lesson .py-305-nav a {
+    color: var(--p-accent);
+  }
+  .py-305-lesson ul,
+  .py-305-lesson ol {
+    padding-left: 1.3rem;
+  }
+  .py-305-lesson li {
+    margin: 0.3rem 0;
+  }
+
+  .py-305-lesson {
+    --p-on: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    .py-305-lesson {
+      --p-on: #0b1020;
+    }
+  }
+  .py-305-lesson .py-305-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 1rem 0 1.6rem;
+    padding-bottom: 1.1rem;
+  }
+  .py-305-lesson .py-305-cell {
+    position: relative;
+    min-width: 2.5rem;
+    height: 2.5rem;
+    padding: 0 0.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    border: 2px solid var(--p-line);
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-weight: 600;
+    background: var(--p-code);
+    color: var(--p-muted);
+  }
+  .py-305-lesson .py-305-on {
+    background: var(--p-accent);
+    border-color: var(--p-accent);
+    color: var(--p-on);
+  }
+  .py-305-lesson .py-305-wall {
+    background: transparent;
+    border: 2px dashed var(--p-err);
+    color: var(--p-err);
+  }
+  .py-305-lesson .py-305-cell[data-tag]::after {
+    content: attr(data-tag);
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 3px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    white-space: nowrap;
+    color: var(--p-muted);
+  }
+  .py-305-lesson .py-305-wall[data-tag]::after {
+    color: var(--p-err);
+  }
+  .py-305-lesson .py-305-chip {
+    display: inline-block;
+    border: 1px solid var(--p-line);
+    border-radius: 10px;
+    padding: 0.35rem 0.7rem;
+    background: var(--p-notebg);
+    margin: 0.2rem 0.3rem 0.2rem 0;
+    font-size: 0.95rem;
+  }
+  .py-305-lesson .py-305-hid {
+    opacity: 0.6;
+    border-style: dashed;
+    font-style: italic;
+  }
+  .py-305-lesson .py-305-dim {
+    opacity: 0.55;
+    font-style: italic;
+  }
+  .py-305-lesson .py-305-legend {
+    font-size: 0.9rem;
+    color: var(--p-muted);
+    margin: -0.8rem 0 1rem;
+  }
+  .py-305-lesson .py-305-play {
+    border: 1px solid var(--p-line);
+    border-radius: 12px;
+    padding: 1rem;
+    margin: 1rem 0;
+    background: var(--p-notebg);
+  }
+  .py-305-lesson .py-305-modes label {
+    display: block;
+    margin: 0.2rem 0;
+    cursor: pointer;
+  }
+  .py-305-lesson .py-305-ctl {
+    display: grid;
+    grid-template-columns: minmax(6rem, auto) 1fr 2.2rem;
+    gap: 0.4rem 0.8rem;
+    align-items: center;
+    margin: 0.8rem 0;
+  }
+  .py-305-lesson .py-305-ctl input[type="range"] {
+    width: 100%;
+  }
+  .py-305-lesson .py-305-ctl input:disabled {
+    opacity: 0.4;
+  }
+  .py-305-lesson .py-305-call {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 0.4rem 0;
+  }
+  .py-305-lesson .py-305-result {
+    min-height: 1.6em;
+  }
+  .py-305-lesson details {
+    margin: 0.5rem 0;
+    border: 1px solid var(--p-line);
+    border-radius: 8px;
+    padding: 0.5rem 0.8rem;
+  }
+  .py-305-lesson summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--p-accent);
+  }
+
+  .py-305-lesson .py-305-alt {
+    background: #f59e0b;
+    border-color: #f59e0b;
+    color: #1a1200;
+    font-weight: 700;
+  }
+  .py-305-lesson .py-305-cap {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--p-muted);
+    margin: 0.9rem 0 -0.7rem;
+  }
+</style>
+<div class="py-305-lesson">
+  <h1>for loops + if / else</h1>
+  <p class="py-305-lead">
+    You now have two powerful tools. A <code>for</code> loop hands out numbers
+    one by one, and <code>if / else</code> makes decisions. Put them together
+    and your program can look at every number, do maths with it, ignore the ones
+    it doesn’t care about, and treat the rest differently. No lists needed,
+    because <code>range()</code> makes the numbers for us.
+  </p>
+  <nav class="py-305-nav">
+    <a href="#py-305-idea">1. The idea</a><a href="#py-305-maths">2. Maths</a
+    ><a href="#py-305-remainder">3. Remainder</a
+    ><a href="#py-305-filter">4. Filtering</a
+    ><a href="#py-305-ifelse">5. if / elif / else</a
+    ><a href="#py-305-many">6. Many things</a
+    ><a href="#py-305-search">7. Searching</a
+    ><a href="#py-305-score">8. Keeping score</a
+    ><a href="#py-305-match">9. match</a
+    ><a href="#py-305-mistakes">10. Mistakes</a
+    ><a href="#py-305-recap">11. Recap</a>
+  </nav>
+
+  <h2 id="py-305-idea">1. The big idea: ask a question about every number</h2>
+  <p>
+    Inside a loop, the loop variable holds a
+    <b>different number every round</b>. So an <code>if</code> placed in the
+    loop body gets asked again for each number, and can give a different answer
+    each time:
+  </p>
+  <pre class="py-305-code">
+for number in range(1, 6):
+    if number &gt; 3:
+        print(number, "is big")
+    else:
+        print(number, "is small")</pre
+  >
+  <pre class="py-305-out">
+1 is small
+2 is small
+3 is small
+4 is big
+5 is big</pre
+  >
+  <p>Follow what happens round by round:</p>
+  <div class="py-305-wrap">
+    <table>
+      <tr>
+        <th>Round</th>
+        <th><code>number</code></th>
+        <th><code>number &gt; 3</code></th>
+        <th>Branch that runs</th>
+      </tr>
+      <tr>
+        <td>1</td>
+        <td>1</td>
+        <td>False</td>
+        <td><code>else</code></td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>2</td>
+        <td>False</td>
+        <td><code>else</code></td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>3</td>
+        <td>False</td>
+        <td><code>else</code></td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>4</td>
+        <td>True</td>
+        <td><code>if</code></td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td>5</td>
+        <td>True</td>
+        <td><code>if</code></td>
+      </tr>
+    </table>
+  </div>
+  <div class="py-305-note">
+    <p>
+      <b>Think of it like a checkpoint.</b> The loop is a belt carrying numbers
+      one at a time. The <code>if</code> is a guard at the checkpoint who
+      decides what happens to each number as it passes.
+    </p>
+  </div>
+
+  <h2 id="py-305-maths">2. Doing maths with the loop variable</h2>
+  <p>
+    The loop variable is a normal number, so you can calculate with it. Here are
+    the operators we need:
+  </p>
+  <div class="py-305-wrap">
+    <table>
+      <tr>
+        <th>Symbol</th>
+        <th>Meaning</th>
+        <th>Example</th>
+        <th>Result</th>
+      </tr>
+      <tr>
+        <td><code>+</code></td>
+        <td>add</td>
+        <td><code>7 + 2</code></td>
+        <td>9</td>
+      </tr>
+      <tr>
+        <td><code>-</code></td>
+        <td>subtract</td>
+        <td><code>7 - 2</code></td>
+        <td>5</td>
+      </tr>
+      <tr>
+        <td><code>*</code></td>
+        <td>multiply</td>
+        <td><code>7 * 2</code></td>
+        <td>14</td>
+      </tr>
+      <tr>
+        <td><code>**</code></td>
+        <td>power (squared, cubed…)</td>
+        <td><code>7 ** 2</code></td>
+        <td>49</td>
+      </tr>
+      <tr>
+        <td><code>%</code></td>
+        <td>remainder (next section)</td>
+        <td><code>7 % 2</code></td>
+        <td>1</td>
+      </tr>
+    </table>
+  </div>
+  <p>Let’s double the numbers 1 to 5, and then square them:</p>
+  <pre class="py-305-code">
+for i in range(1, 6):
+    print(i * 2, end=" ")
+print()
+for i in range(1, 6):
+    print(i * i, end=" ")</pre
+  >
+  <pre class="py-305-out">
+2 4 6 8 10
+1 4 9 16 25</pre
+  >
+  <p>
+    You can mix words and calculations in one <code>print</code> by using
+    commas:
+  </p>
+  <pre class="py-305-code">
+for i in range(1, 4):
+    print(i, "times 3 is", i * 3)</pre
+  >
+  <pre class="py-305-out">
+1 times 3 is 3
+2 times 3 is 6
+3 times 3 is 9</pre
+  >
+  <p>
+    <b>A detail that matters:</b> writing <code>i * 2</code> does
+    <em>not</em> change <code>i</code>. It makes a new value. If you want to
+    keep that value, store it in another variable:
+  </p>
+  <pre class="py-305-code">
+for i in range(1, 4):
+    double = i * 2
+    print(i, double)</pre
+  >
+  <pre class="py-305-out">
+1 2
+2 4
+3 6</pre
+  >
+  <p>
+    Notice that <code>i</code> is still 1, 2, 3, and <code>double</code> is a
+    separate variable. (One warning: <code>/</code> gives decimal results, so
+    <code>4 / 2</code> is <code>2.0</code>. We will avoid it for now.)
+  </p>
+
+  <h2 id="py-305-remainder">3. The remainder operator: %</h2>
+  <p>
+    This is the operator that makes filtering possible. <code>%</code> gives the
+    <b>remainder</b> after dividing. Imagine sharing 7 sweets between 2
+    children. Each gets 3, and <b>1 is left over</b>. So <code>7 % 2</code> is
+    <code>1</code>.
+  </p>
+  <pre class="py-305-code">print(7 % 2, 8 % 2, 9 % 2)</pre>
+  <pre class="py-305-out">1 0 1</pre>
+  <p>Look at what <code>% 2</code> does to the numbers 1 to 6:</p>
+  <div class="py-305-wrap">
+    <table>
+      <tr>
+        <th><code>n</code></th>
+        <td>1</td>
+        <td>2</td>
+        <td>3</td>
+        <td>4</td>
+        <td>5</td>
+        <td>6</td>
+      </tr>
+      <tr>
+        <th><code>n % 2</code></th>
+        <td>1</td>
+        <td>0</td>
+        <td>1</td>
+        <td>0</td>
+        <td>1</td>
+        <td>0</td>
+      </tr>
+      <tr>
+        <th><code>n % 3</code></th>
+        <td>1</td>
+        <td>2</td>
+        <td>0</td>
+        <td>1</td>
+        <td>2</td>
+        <td>0</td>
+      </tr>
+    </table>
+  </div>
+  <p>
+    The pattern is the key: when the remainder is <b>0</b>, the number divides
+    exactly. So:
+  </p>
+  <ul>
+    <li><code>n % 2 == 0</code> means <b>n is even</b>.</li>
+    <li><code>n % 2 == 1</code> means <b>n is odd</b>.</li>
+    <li><code>n % 3 == 0</code> means <b>n is a multiple of 3</b>.</li>
+  </ul>
+  <p>
+    Remember, <code>==</code> asks a question, while a single
+    <code>=</code> stores a value.
+  </p>
+
+  <h2 id="py-305-filter">4. Filtering: keep only some numbers</h2>
+  <p>
+    Let’s print only the even numbers from 1 to 10. The <code>if</code> acts as
+    a filter, and there is no <code>else</code>, so numbers that fail the test
+    are simply skipped:
+  </p>
+  <pre class="py-305-code">
+for i in range(1, 11):
+    if i % 2 == 0:
+        print(i, end=" ")</pre
+  >
+  <pre class="py-305-out">2 4 6 8 10</pre>
+  <div class="py-305-row">
+    <span class="py-305-cell">1</span
+    ><span class="py-305-cell py-305-on">2</span
+    ><span class="py-305-cell">3</span
+    ><span class="py-305-cell py-305-on">4</span
+    ><span class="py-305-cell">5</span
+    ><span class="py-305-cell py-305-on">6</span
+    ><span class="py-305-cell">7</span
+    ><span class="py-305-cell py-305-on">8</span
+    ><span class="py-305-cell">9</span
+    ><span class="py-305-cell py-305-on">10</span>
+  </div>
+  <p class="py-305-legend">
+    Blue = passes the test and gets printed. Grey = filtered out.
+  </p>
+  <p>
+    There is another way to get the same result: use a <b>step</b> and skip the
+    <code>if</code> entirely:
+  </p>
+  <pre class="py-305-code">
+for i in range(2, 11, 2):
+    print(i, end=" ")</pre
+  >
+  <pre class="py-305-out">2 4 6 8 10</pre>
+  <div class="py-305-wrap">
+    <table>
+      <tr>
+        <th>Use a step in <code>range</code> when…</th>
+        <th>Use <code>if</code> when…</th>
+      </tr>
+      <tr>
+        <td>The numbers are evenly spaced (every 2nd, every 5th)</td>
+        <td>The rule isn’t evenly spaced, or has several conditions</td>
+      </tr>
+      <tr>
+        <td>You don’t need to test anything</td>
+        <td>You want different actions for different numbers</td>
+      </tr>
+    </table>
+  </div>
+  <p>
+    Filters can use <code>and</code> and <code>or</code>, just like before. Here
+    are the numbers that are multiples of <b>both</b> 2 and 3, followed by those
+    that are multiples of <b>either</b> 5 or 7:
+  </p>
+  <pre class="py-305-code">
+for i in range(1, 21):
+    if i % 2 == 0 and i % 3 == 0:
+        print(i, end=" ")
+print()
+for i in range(1, 20):
+    if i % 5 == 0 or i % 7 == 0:
+        print(i, end=" ")</pre
+  >
+  <pre class="py-305-out">
+6 12 18
+5 7 10 14 15</pre
+  >
+  <div class="py-305-cap">Multiples of 2</div>
+  <div class="py-305-row">
+    <span class="py-305-cell">1</span
+    ><span class="py-305-cell py-305-on">2</span
+    ><span class="py-305-cell">3</span
+    ><span class="py-305-cell py-305-on">4</span
+    ><span class="py-305-cell">5</span
+    ><span class="py-305-cell py-305-on">6</span
+    ><span class="py-305-cell">7</span
+    ><span class="py-305-cell py-305-on">8</span
+    ><span class="py-305-cell">9</span
+    ><span class="py-305-cell py-305-on">10</span
+    ><span class="py-305-cell">11</span
+    ><span class="py-305-cell py-305-on">12</span
+    ><span class="py-305-cell">13</span
+    ><span class="py-305-cell py-305-on">14</span
+    ><span class="py-305-cell">15</span
+    ><span class="py-305-cell py-305-on">16</span
+    ><span class="py-305-cell">17</span
+    ><span class="py-305-cell py-305-on">18</span
+    ><span class="py-305-cell">19</span
+    ><span class="py-305-cell py-305-on">20</span>
+  </div>
+  <div class="py-305-cap">Multiples of 3</div>
+  <div class="py-305-row">
+    <span class="py-305-cell">1</span><span class="py-305-cell">2</span
+    ><span class="py-305-cell py-305-on">3</span
+    ><span class="py-305-cell">4</span><span class="py-305-cell">5</span
+    ><span class="py-305-cell py-305-on">6</span
+    ><span class="py-305-cell">7</span><span class="py-305-cell">8</span
+    ><span class="py-305-cell py-305-on">9</span
+    ><span class="py-305-cell">10</span><span class="py-305-cell">11</span
+    ><span class="py-305-cell py-305-on">12</span
+    ><span class="py-305-cell">13</span><span class="py-305-cell">14</span
+    ><span class="py-305-cell py-305-on">15</span
+    ><span class="py-305-cell">16</span><span class="py-305-cell">17</span
+    ><span class="py-305-cell py-305-on">18</span
+    ><span class="py-305-cell">19</span><span class="py-305-cell">20</span>
+  </div>
+  <div class="py-305-cap">Both (they pass <code>and</code>)</div>
+  <div class="py-305-row">
+    <span class="py-305-cell">1</span><span class="py-305-cell">2</span
+    ><span class="py-305-cell">3</span><span class="py-305-cell">4</span
+    ><span class="py-305-cell">5</span
+    ><span class="py-305-cell py-305-on">6</span
+    ><span class="py-305-cell">7</span><span class="py-305-cell">8</span
+    ><span class="py-305-cell">9</span><span class="py-305-cell">10</span
+    ><span class="py-305-cell">11</span
+    ><span class="py-305-cell py-305-on">12</span
+    ><span class="py-305-cell">13</span><span class="py-305-cell">14</span
+    ><span class="py-305-cell">15</span><span class="py-305-cell">16</span
+    ><span class="py-305-cell">17</span
+    ><span class="py-305-cell py-305-on">18</span
+    ><span class="py-305-cell">19</span><span class="py-305-cell">20</span>
+  </div>
+  <p class="py-305-legend">
+    With <code>and</code>, only numbers that are blue in both of the first two
+    rows survive.
+  </p>
+
+  <h2 id="py-305-ifelse">
+    5. Different treatment for every number: if / elif / else
+  </h2>
+  <p>
+    Add an <code>else</code> and <b>no number is skipped</b>. Every one gets an
+    answer:
+  </p>
+  <pre class="py-305-code">
+for i in range(1, 7):
+    if i % 2 == 0:
+        print(i, "is even")
+    else:
+        print(i, "is odd")</pre
+  >
+  <pre class="py-305-out">
+1 is odd
+2 is even
+3 is odd
+4 is even
+5 is odd
+6 is even</pre
+  >
+  <div class="py-305-row">
+    <span class="py-305-cell py-305-alt">1</span
+    ><span class="py-305-cell py-305-on">2</span
+    ><span class="py-305-cell py-305-alt">3</span
+    ><span class="py-305-cell py-305-on">4</span
+    ><span class="py-305-cell py-305-alt">5</span
+    ><span class="py-305-cell py-305-on">6</span>
+  </div>
+  <p class="py-305-legend">
+    Blue = even, amber = odd. Each number is sent down exactly one path.
+  </p>
+  <p>
+    For more than two outcomes, use <code>elif</code>. Here is a famous game
+    called <b>Fizz</b>: for each number from 1 to 15, print <code>Fizz</code> if
+    it is a multiple of 3, <code>Buzz</code> if it is a multiple of 5,
+    <code>FizzBuzz</code> if it is both, and the number itself otherwise.
+  </p>
+  <pre class="py-305-code">
+for i in range(1, 16):
+    if i % 3 == 0 and i % 5 == 0:
+        print("FizzBuzz", end=" ")
+    elif i % 3 == 0:
+        print("Fizz", end=" ")
+    elif i % 5 == 0:
+        print("Buzz", end=" ")
+    else:
+        print(i, end=" ")</pre
+  >
+  <pre class="py-305-out">
+1 2 Fizz 4 Buzz Fizz 7 8 Fizz Buzz 11 Fizz 13 14 FizzBuzz</pre
+  >
+  <p>
+    Why is the “both” check first? Remember that the first
+    <code>True</code> wins. If <code>i % 3 == 0</code> came first, the number 15
+    would print <code>Fizz</code> and never reach the
+    <code>FizzBuzz</code> case. Specific conditions go first, exactly as in the
+    ticket-booth lesson.
+  </p>
+
+  <h2 id="py-305-many">6. Many things in every round</h2>
+  <p>
+    A loop body can hold <b>as many lines as you like</b>, and each branch of an
+    <code>if</code> can hold many lines too. Everything indented under the
+    <code>for</code> runs on every round:
+  </p>
+  <pre class="py-305-code">
+for i in range(1, 4):
+    print("Number", i)
+    print("  double:", i * 2)
+    if i % 2 == 0:
+        print("  it is even")
+    else:
+        print("  it is odd")</pre
+  >
+  <pre class="py-305-out">
+Number 1
+  double: 2
+  it is odd
+Number 2
+  double: 4
+  it is even
+Number 3
+  double: 6
+  it is odd</pre
+  >
+  <p>
+    Look at the indentation ladder: <code>for</code> is at 0 spaces, the lines
+    in the loop are at 4, the <code>if</code> and <code>else</code> are at 4,
+    and the lines inside them are at 8. Indentation decides who belongs to whom.
+  </p>
+  <p>The branches can also do <b>different operations</b>:</p>
+  <pre class="py-305-code">
+for i in range(1, 6):
+    if i % 2 == 0:
+        print(i, "doubled is", i * 2)
+    else:
+        print(i, "squared is", i * i)</pre
+  >
+  <pre class="py-305-out">
+1 squared is 1
+2 doubled is 4
+3 squared is 9
+4 doubled is 8
+5 squared is 25</pre
+  >
+
+  <h2 id="py-305-search">7. Searching, skipping and stopping</h2>
+  <p>
+    The loop control words from before become really useful with
+    <code>if</code>. To <b>find the first</b> number that passes a test, use
+    <code>break</code> as soon as you find it:
+  </p>
+  <pre class="py-305-code">
+for i in range(20, 50):
+    if i % 7 == 0:
+        print("First multiple of 7:", i)
+        break</pre
+  >
+  <pre class="py-305-out">First multiple of 7: 21</pre>
+  <p>
+    The loop stopped at 21, so it never looked at the other 28 numbers. To
+    <b>skip</b> unwanted numbers, use <code>continue</code>:
+  </p>
+  <pre class="py-305-code">
+for i in range(1, 11):
+    if i % 3 == 0:
+        continue
+    print(i, end=" ")</pre
+  >
+  <pre class="py-305-out">1 2 4 5 7 8 10</pre>
+
+  <h2 id="py-305-score">8. Keeping score: counting and adding up</h2>
+  <p>
+    Often we don’t just want to print the numbers that pass. We want to
+    <b>count</b> them, or <b>add them up</b>. For that, we need a variable that
+    <b>lives outside the loop</b> and remembers its value from round to round:
+  </p>
+  <pre class="py-305-code">
+count = 0
+for i in range(1, 11):
+    if i % 2 == 0:
+        count = count + 1
+print("Evens:", count)</pre
+  >
+  <pre class="py-305-out">Evens: 5</pre>
+  <p>Here is the scoreboard for the first six rounds:</p>
+  <div class="py-305-wrap">
+    <table>
+      <tr>
+        <th><code>i</code></th>
+        <td>1</td>
+        <td>2</td>
+        <td>3</td>
+        <td>4</td>
+        <td>5</td>
+        <td>6</td>
+      </tr>
+      <tr>
+        <th>Even?</th>
+        <td>no</td>
+        <td>yes</td>
+        <td>no</td>
+        <td>yes</td>
+        <td>no</td>
+        <td>yes</td>
+      </tr>
+      <tr>
+        <th><code>count</code> after the round</th>
+        <td>0</td>
+        <td>1</td>
+        <td>1</td>
+        <td>2</td>
+        <td>2</td>
+        <td>3</td>
+      </tr>
+    </table>
+  </div>
+  <p>
+    <code>count = count + 1</code> reads as “take the current count, add 1, and
+    store it back”. The same idea adds up numbers. This loop also prints a
+    running total after each round:
+  </p>
+  <pre class="py-305-code">
+total = 0
+for i in range(1, 6):
+    total = total + i
+    print("added", i, "total is", total)
+print("Final total:", total)</pre
+  >
+  <pre class="py-305-out">
+added 1 total is 1
+added 2 total is 3
+added 3 total is 6
+added 4 total is 10
+added 5 total is 15
+Final total: 15</pre
+  >
+  <p>
+    Now combine everything. Add up <b>only the even numbers</b> from 1 to 10:
+  </p>
+  <pre class="py-305-code">
+total = 0
+for i in range(1, 11):
+    if i % 2 == 0:
+        total = total + i
+print(total)</pre
+  >
+  <pre class="py-305-out">30</pre>
+  <div class="py-305-warn">
+    <p>
+      <b>Always set the score before the loop.</b> If you write
+      <code>count = 0</code> <em>inside</em> the loop, it resets to 0 every
+      round, and the earlier work is lost:
+    </p>
+  </div>
+  <pre class="py-305-code">
+for i in range(1, 11):
+    count = 0
+    if i % 2 == 0:
+        count = count + 1
+print("Evens:", count)</pre
+  >
+  <pre class="py-305-out">Evens: 1</pre>
+
+  <h2 id="py-305-match">9. A match inside a loop</h2>
+  <p>
+    You can also put a <code>match</code> in the loop body. It reads the loop
+    variable just like any other value:
+  </p>
+  <pre class="py-305-code">
+for ride in range(1, 4):
+    match ride:
+        case 1:
+            print("Rocket")
+        case 2:
+            print("Mega Coaster")
+        case _:
+            print("Water Slide")</pre
+  >
+  <pre class="py-305-out">
+Rocket
+Mega Coaster
+Water Slide</pre
+  >
+
+  <h2 id="py-305-mistakes">10. Common mistakes</h2>
+  <div class="py-305-wrap">
+    <table>
+      <tr>
+        <th>Mistake</th>
+        <th>What happens</th>
+        <th>Fix</th>
+      </tr>
+      <tr>
+        <td><code>if i % 2 = 0:</code></td>
+        <td><code>SyntaxError</code></td>
+        <td>Use <code>==</code> to ask a question</td>
+      </tr>
+      <tr>
+        <td>Writing <code>i * 2</code> on its own line</td>
+        <td>The result is thrown away</td>
+        <td>Print it or store it: <code>double = i * 2</code></td>
+      </tr>
+      <tr>
+        <td><code>print()</code> not indented under the <code>if</code></td>
+        <td>It runs for <em>every</em> number, not only the ones that pass</td>
+        <td>Indent it one more level</td>
+      </tr>
+      <tr>
+        <td><code>count = 0</code> inside the loop</td>
+        <td>The score resets each round</td>
+        <td>Set it once, before the loop</td>
+      </tr>
+      <tr>
+        <td>
+          Putting <code>i % 3 == 0</code> before the “both” check in the Fizz
+          game
+        </td>
+        <td>The more specific case never runs</td>
+        <td>Most specific condition first</td>
+      </tr>
+      <tr>
+        <td>
+          <code>else</code> lined up with <code>for</code> instead of its
+          <code>if</code>
+        </td>
+        <td>It no longer belongs to the <code>if</code></td>
+        <td>Line it up with its <code>if</code></td>
+      </tr>
+      <tr>
+        <td>Forgetting the stop is excluded: <code>range(1, 10)</code></td>
+        <td>10 is never tested</td>
+        <td><code>range(1, 11)</code></td>
+      </tr>
+      <tr>
+        <td>Using <code>/</code> to halve a number</td>
+        <td>Gives a decimal such as <code>2.0</code></td>
+        <td>Avoid <code>/</code> for now</td>
+      </tr>
+    </table>
+  </div>
+
+  <h2 id="py-305-recap">11. Recap</h2>
+  <div class="py-305-wrap">
+    <table>
+      <tr>
+        <th>I want to…</th>
+        <th>Pattern</th>
+      </tr>
+      <tr>
+        <td>Calculate with each number</td>
+        <td><code>print(i * 2)</code></td>
+      </tr>
+      <tr>
+        <td>Keep only some numbers</td>
+        <td><code>if i % 2 == 0:</code> with no <code>else</code></td>
+      </tr>
+      <tr>
+        <td>Treat every number somehow</td>
+        <td><code>if / elif / else</code> in the loop</td>
+      </tr>
+      <tr>
+        <td>Do several things per round</td>
+        <td>Several indented lines in the body</td>
+      </tr>
+      <tr>
+        <td>Find the first match</td>
+        <td><code>if ...:</code> then <code>break</code></td>
+      </tr>
+      <tr>
+        <td>Skip some numbers</td>
+        <td><code>if ...:</code> then <code>continue</code></td>
+      </tr>
+      <tr>
+        <td>Count, or add up</td>
+        <td>
+          Set <code>count = 0</code> before the loop, then
+          <code>count = count + 1</code>
+        </td>
+      </tr>
+      <tr>
+        <td>Test divisibility</td>
+        <td><code>i % n == 0</code></td>
+      </tr>
+    </table>
+  </div>
+  <div class="py-305-good">
+    <p>
+      <b>Remember:</b> the loop brings the numbers, the <code>if</code> decides
+      what to do with each one, and variables outside the loop remember the
+      results.
+    </p>
+  </div>
+</div>
+<script>
+  (function () {
+    var re =
+      /(#.*$)|(f?"[^"\n]*"|f?'[^'\n]*')|\b(print|input|int|str|range)\b|\b(if|elif|else|and|or|not|True|False|None|match|case|as|for|in|break|continue)\b/gm;
+    document
+      .querySelectorAll(".py-305-lesson pre.py-305-code")
+      .forEach(function (el) {
+        var t = el.textContent
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+        el.innerHTML = t.replace(re, function (m, c, s, b, k) {
+          return c
+            ? '<span class="py-305-c">' + c + "</span>"
+            : s
+              ? '<span class="py-305-s">' + s + "</span>"
+              : b
+                ? '<span class="py-305-b">' + b + "</span>"
+                : '<span class="py-305-k">' + k + "</span>";
+        });
+      });
+  })();
+</script>
