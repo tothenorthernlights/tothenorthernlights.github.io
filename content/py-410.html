@@ -1,0 +1,1095 @@
+<style>
+  .py-308-lesson {
+    --p-ink: #1d2333;
+    --p-muted: #5a6479;
+    --p-accent: #2f4fd8;
+    --p-line: #d9ddea;
+    --p-code: #ebeef7;
+    --p-str: #1b7a4b;
+    --p-com: #7a8499;
+    --p-kw: #b0307a;
+    --p-out: #1b2133;
+    --p-outink: #dbe4ff;
+    --p-errbg: #fdeeee;
+    --p-err: #a11d1d;
+    --p-okbg: #e8f6ee;
+    --p-ok: #17653d;
+    --p-notebg: #eef1ff;
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 1rem;
+    color: var(--p-ink);
+    font:
+      18px/1.65 system-ui,
+      -apple-system,
+      "Segoe UI",
+      Roboto,
+      sans-serif;
+    box-sizing: border-box;
+  }
+  @media (prefers-color-scheme: dark) {
+    .py-308-lesson {
+      --p-ink: #e6e9f4;
+      --p-muted: #9aa3b8;
+      --p-accent: #8ea2ff;
+      --p-line: #2b3144;
+      --p-code: #1b2030;
+      --p-str: #6fd6a1;
+      --p-com: #7f8aa3;
+      --p-kw: #f08ccb;
+      --p-out: #0a0d16;
+      --p-outink: #cfd9ff;
+      --p-errbg: #2a1719;
+      --p-err: #ff9d9d;
+      --p-okbg: #142a1e;
+      --p-ok: #8fe3b4;
+      --p-notebg: #1a2040;
+    }
+  }
+  .py-308-lesson * {
+    box-sizing: border-box;
+  }
+  .py-308-lesson h1 {
+    font-size: 2.2rem;
+    line-height: 1.15;
+    margin: 0 0 0.6rem;
+  }
+  .py-308-lesson h2 {
+    font-size: 1.5rem;
+    line-height: 1.25;
+    margin: 3rem 0 0.6rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--p-line);
+  }
+  .py-308-lesson .py-308-sub {
+    margin-top: 2rem;
+  }
+  .py-308-lesson p {
+    margin: 0.7rem 0;
+    max-width: 40rem;
+  }
+  .py-308-lesson .py-308-lead {
+    color: var(--p-muted);
+    font-size: 1.1rem;
+  }
+  .py-308-lesson code,
+  .py-308-lesson pre {
+    font-family: ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  .py-308-lesson p code,
+  .py-308-lesson li code,
+  .py-308-lesson td code,
+  .py-308-lesson th code {
+    background: var(--p-code);
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+    font-size: 0.88em;
+  }
+  .py-308-lesson pre {
+    margin: 0.9rem 0;
+    padding: 0.9rem 1rem;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    max-width: 100%;
+  }
+  .py-308-lesson .py-308-code {
+    background: var(--p-code);
+    border-left: 4px solid var(--p-accent);
+  }
+  .py-308-lesson .py-308-out {
+    background: var(--p-out);
+    color: var(--p-outink);
+    margin-top: -0.4rem;
+    border-radius: 0 0 8px 8px;
+  }
+  .py-308-lesson .py-308-out::before {
+    content: "Output";
+    display: block;
+    color: #8b97c4;
+    font-size: 0.75rem;
+    margin-bottom: 0.3rem;
+  }
+  .py-308-lesson .py-308-s {
+    color: var(--p-str);
+  }
+  .py-308-lesson .py-308-c {
+    color: var(--p-com);
+    font-style: italic;
+  }
+  .py-308-lesson .py-308-b {
+    color: var(--p-accent);
+    font-weight: 600;
+  }
+  .py-308-lesson .py-308-k {
+    color: var(--p-kw);
+    font-weight: 600;
+  }
+  .py-308-lesson .py-308-note,
+  .py-308-lesson .py-308-good,
+  .py-308-lesson .py-308-warn {
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    margin: 1rem 0;
+  }
+  .py-308-lesson .py-308-note {
+    background: var(--p-notebg);
+  }
+  .py-308-lesson .py-308-good {
+    background: var(--p-okbg);
+    color: var(--p-ok);
+  }
+  .py-308-lesson .py-308-warn {
+    background: var(--p-errbg);
+    color: var(--p-err);
+  }
+  .py-308-lesson .py-308-note p,
+  .py-308-lesson .py-308-good p,
+  .py-308-lesson .py-308-warn p {
+    margin: 0.2rem 0;
+  }
+  .py-308-lesson .py-308-wrap {
+    overflow-x: auto;
+    margin: 1rem 0;
+  }
+  .py-308-lesson table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.95rem;
+  }
+  .py-308-lesson th,
+  .py-308-lesson td {
+    border-bottom: 1px solid var(--p-line);
+    padding: 0.5rem 0.6rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  .py-308-lesson .py-308-nav {
+    margin: 1.2rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    font-size: 0.95rem;
+  }
+  .py-308-lesson .py-308-nav a {
+    color: var(--p-accent);
+  }
+  .py-308-lesson ul,
+  .py-308-lesson ol {
+    padding-left: 1.3rem;
+  }
+  .py-308-lesson li {
+    margin: 0.3rem 0;
+  }
+
+  .py-308-lesson {
+    --p-on: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    .py-308-lesson {
+      --p-on: #0b1020;
+    }
+  }
+  .py-308-lesson .py-308-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 1rem 0 1.6rem;
+    padding-bottom: 1.1rem;
+  }
+  .py-308-lesson .py-308-cell {
+    position: relative;
+    min-width: 2.5rem;
+    height: 2.5rem;
+    padding: 0 0.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    border: 2px solid var(--p-line);
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-weight: 600;
+    background: var(--p-code);
+    color: var(--p-muted);
+  }
+  .py-308-lesson .py-308-on {
+    background: var(--p-accent);
+    border-color: var(--p-accent);
+    color: var(--p-on);
+  }
+  .py-308-lesson .py-308-wall {
+    background: transparent;
+    border: 2px dashed var(--p-err);
+    color: var(--p-err);
+  }
+  .py-308-lesson .py-308-cell[data-tag]::after {
+    content: attr(data-tag);
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 3px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    white-space: nowrap;
+    color: var(--p-muted);
+  }
+  .py-308-lesson .py-308-wall[data-tag]::after {
+    color: var(--p-err);
+  }
+  .py-308-lesson .py-308-chip {
+    display: inline-block;
+    border: 1px solid var(--p-line);
+    border-radius: 10px;
+    padding: 0.35rem 0.7rem;
+    background: var(--p-notebg);
+    margin: 0.2rem 0.3rem 0.2rem 0;
+    font-size: 0.95rem;
+  }
+  .py-308-lesson .py-308-hid {
+    opacity: 0.6;
+    border-style: dashed;
+    font-style: italic;
+  }
+  .py-308-lesson .py-308-dim {
+    opacity: 0.55;
+    font-style: italic;
+  }
+  .py-308-lesson .py-308-legend {
+    font-size: 0.9rem;
+    color: var(--p-muted);
+    margin: -0.8rem 0 1rem;
+  }
+  .py-308-lesson .py-308-play {
+    border: 1px solid var(--p-line);
+    border-radius: 12px;
+    padding: 1rem;
+    margin: 1rem 0;
+    background: var(--p-notebg);
+  }
+  .py-308-lesson .py-308-modes label {
+    display: block;
+    margin: 0.2rem 0;
+    cursor: pointer;
+  }
+  .py-308-lesson .py-308-ctl {
+    display: grid;
+    grid-template-columns: minmax(6rem, auto) 1fr 2.2rem;
+    gap: 0.4rem 0.8rem;
+    align-items: center;
+    margin: 0.8rem 0;
+  }
+  .py-308-lesson .py-308-ctl input[type="range"] {
+    width: 100%;
+  }
+  .py-308-lesson .py-308-ctl input:disabled {
+    opacity: 0.4;
+  }
+  .py-308-lesson .py-308-call {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 0.4rem 0;
+  }
+  .py-308-lesson .py-308-result {
+    min-height: 1.6em;
+  }
+  .py-308-lesson details {
+    margin: 0.5rem 0;
+    border: 1px solid var(--p-line);
+    border-radius: 8px;
+    padding: 0.5rem 0.8rem;
+  }
+  .py-308-lesson summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--p-accent);
+  }
+
+  .py-308-lesson .py-308-alt {
+    background: #f59e0b;
+    border-color: #f59e0b;
+    color: #1a1200;
+    font-weight: 700;
+  }
+  .py-308-lesson .py-308-cap {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--p-muted);
+    margin: 0.9rem 0 -0.7rem;
+  }
+
+  .py-308-lesson .py-308-list {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 1.8rem 0 2rem;
+  }
+  .py-308-lesson .py-308-item {
+    position: relative;
+    min-width: 4rem;
+    padding: 0.55rem 0.8rem;
+    border: 2px solid var(--p-accent);
+    margin-left: -2px;
+    text-align: center;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    background: var(--p-code);
+  }
+  .py-308-lesson .py-308-item:first-child {
+    border-radius: 8px 0 0 8px;
+    margin-left: 0;
+  }
+  .py-308-lesson .py-308-item:last-child {
+    border-radius: 0 8px 8px 0;
+  }
+  .py-308-lesson .py-308-item[data-pos]::after {
+    content: attr(data-pos);
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 3px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--p-accent);
+  }
+  .py-308-lesson .py-308-item[data-neg]::before {
+    content: attr(data-neg);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-bottom: 3px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--p-err);
+  }
+  .py-308-lesson .py-308-hl {
+    background: var(--p-accent);
+    color: var(--p-on);
+  }
+  .py-308-lesson .py-308-alias {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    margin: 1rem 0;
+  }
+  .py-308-lesson .py-308-names {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .py-308-lesson .py-308-arrow {
+    font-size: 1.6rem;
+    color: var(--p-accent);
+  }
+  .py-308-lesson .py-308-use {
+    border-left: 4px solid var(--p-accent);
+    background: var(--p-notebg);
+    padding: 0.6rem 0.9rem;
+    border-radius: 0 8px 8px 0;
+    margin: 1rem 0;
+  }
+  .py-308-lesson .py-308-use p {
+    margin: 0.2rem 0;
+  }
+
+  .py-308-lesson .py-308-grid {
+    margin: 1.2rem 0 1.6rem;
+  }
+  .py-308-lesson .py-308-gridrow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+    margin: 0.5rem 0;
+  }
+  .py-308-lesson .py-308-rowlabel {
+    min-width: 5.2rem;
+    font-weight: 700;
+    color: var(--p-accent);
+  }
+  .py-308-lesson .py-308-gcell {
+    position: relative;
+    min-width: 4.2rem;
+    padding: 0.45rem 0.7rem;
+    text-align: center;
+    border-radius: 8px;
+    border: 2px solid var(--p-line);
+    background: var(--p-code);
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 0.9rem;
+  }
+  .py-308-lesson .py-308-gcell[data-n]::after {
+    content: attr(data-n);
+    position: absolute;
+    top: -0.6rem;
+    right: -0.4rem;
+    width: 1.3rem;
+    height: 1.3rem;
+    border-radius: 50%;
+    background: var(--p-accent);
+    color: var(--p-on);
+    font-size: 0.72rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .py-308-lesson .py-308-done {
+    background: var(--p-accent);
+    border-color: var(--p-accent);
+    color: var(--p-on);
+    opacity: 0.6;
+  }
+  .py-308-lesson .py-308-now {
+    background: var(--p-accent);
+    border-color: var(--p-ink);
+    color: var(--p-on);
+    box-shadow:
+      0 0 0 3px var(--p-notebg),
+      0 0 0 5px var(--p-accent);
+    font-weight: 700;
+  }
+  .py-308-lesson .py-308-stepper {
+    border: 1px solid var(--p-line);
+    border-radius: 12px;
+    padding: 1rem;
+    margin: 1rem 0;
+    background: var(--p-notebg);
+  }
+  .py-308-lesson .py-308-stepper button {
+    font: inherit;
+    font-weight: 700;
+    padding: 0.45rem 1rem;
+    margin-right: 0.5rem;
+    border-radius: 8px;
+    border: 2px solid var(--p-accent);
+    background: var(--p-accent);
+    color: var(--p-on);
+    cursor: pointer;
+  }
+  .py-308-lesson .py-308-stepper button.py-308-reset {
+    background: transparent;
+    color: var(--p-accent);
+  }
+  .py-308-lesson .py-308-stepper button:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
+  .py-308-lesson .py-308-info {
+    min-height: 1.6em;
+    font-weight: 700;
+    margin: 0.8rem 0 0.3rem;
+  }
+  .py-308-lesson .py-308-sout {
+    background: var(--p-out);
+    color: var(--p-outink);
+    border-radius: 8px;
+    padding: 0.6rem 1rem;
+    min-height: 3.2em;
+    margin: 0.5rem 0 0;
+    font-size: 0.9rem;
+  }
+  .py-308-lesson details {
+    margin: 0.5rem 0;
+    border: 1px solid var(--p-line);
+    border-radius: 8px;
+    padding: 0.5rem 0.8rem;
+  }
+  .py-308-lesson summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--p-accent);
+  }
+</style>
+<div class="py-308-lesson">
+  <h1>Loops inside loops</h1>
+  <p class="py-308-lead">
+    You already know how to write a <code>for</code> loop. A
+    <b>nested loop</b> is simply <b>a loop placed inside another loop</b>.
+    That’s all it is. There is nothing new to learn except one idea:
+    <em>who finishes first</em>. We’ll go very slowly, with small numbers, and
+    we’ll trace every step.
+  </p>
+  <nav class="py-308-nav">
+    <a href="#py-308-idea">1. The idea</a
+    ><a href="#py-308-first">2. Your first one</a
+    ><a href="#py-308-step">3. Step by step</a
+    ><a href="#py-308-read">4. How to read it</a
+    ><a href="#py-308-count">5. How many times?</a
+    ><a href="#py-308-combos">6. Every combination</a
+    ><a href="#py-308-around">7. Lines around</a
+    ><a href="#py-308-counter">8. Counting</a><a href="#py-308-if">9. With if</a
+    ><a href="#py-308-break">10. break</a
+    ><a href="#py-308-mistakes">11. Mistakes</a
+    ><a href="#py-308-recap">12. Recap</a>
+  </nav>
+
+  <h2 id="py-308-idea">1. The idea: “for each one, do several things”</h2>
+  <p>
+    Think about a day at the park. A group of visitors goes on <b>2 rides</b>,
+    and on each ride, they take <b>3 laps</b>. How would you describe it?
+  </p>
+  <div class="py-308-note">
+    <p>For <b>each ride</b>, do <b>lap 1, lap 2 and lap 3</b>.</p>
+  </div>
+  <p>
+    Notice that this sentence has <b>two levels</b>: the rides (the big loop)
+    and the laps (the small loop inside it). That is exactly what a nested loop
+    is. You have seen this in real life too:
+  </p>
+  <ul>
+    <li>
+      A clock: for each <b>hour</b>, the minute hand goes around for all the
+      <b>minutes</b>.
+    </li>
+    <li>
+      A school: for each <b>class</b>, every <b>student</b> is asked a question.
+    </li>
+    <li>
+      A week: for each <b>day</b>, you eat <b>breakfast, lunch and dinner</b>.
+    </li>
+  </ul>
+  <p>
+    The big loop is called the <b>outer loop</b>. The loop inside it is called
+    the <b>inner loop</b>.
+  </p>
+
+  <h2 id="py-308-first">2. Your first nested loop</h2>
+  <pre class="py-308-code">
+for ride in range(1, 3):
+    for lap in range(1, 4):
+        print("Ride", ride, "lap", lap)</pre
+  >
+  <pre class="py-308-out">
+Ride 1 lap 1
+Ride 1 lap 2
+Ride 1 lap 3
+Ride 2 lap 1
+Ride 2 lap 2
+Ride 2 lap 3</pre
+  >
+  <p>Don’t worry if that feels like a lot. Here is what to notice:</p>
+  <ul>
+    <li><code>range(1, 3)</code> gives 1, 2, so there are <b>2 rides</b>.</li>
+    <li><code>range(1, 4)</code> gives 1, 2, 3, so there are <b>3 laps</b>.</li>
+    <li>
+      The <code>print</code> is indented <b>twice</b>, because it is inside the
+      inner loop, which is inside the outer loop.
+    </li>
+    <li>
+      The two loops use <b>different names</b> (<code>ride</code> and
+      <code>lap</code>), so we can tell them apart.
+    </li>
+  </ul>
+  <p>
+    The output follows the pattern of the picture below. The small blue numbers
+    show the <b>order</b> in which the lines are printed:
+  </p>
+  <div class="py-308-grid">
+    <div class="py-308-gridrow">
+      <span class="py-308-rowlabel">Ride 1</span
+      ><span class="py-308-gcell" data-n="1">lap 1</span
+      ><span class="py-308-gcell" data-n="2">lap 2</span
+      ><span class="py-308-gcell" data-n="3">lap 3</span>
+    </div>
+    <div class="py-308-gridrow">
+      <span class="py-308-rowlabel">Ride 2</span
+      ><span class="py-308-gcell" data-n="4">lap 1</span
+      ><span class="py-308-gcell" data-n="5">lap 2</span
+      ><span class="py-308-gcell" data-n="6">lap 3</span>
+    </div>
+  </div>
+  <p class="py-308-legend">
+    Read it like a book: left to right along a row, then down to the next row.
+  </p>
+
+  <h2 id="py-308-step">3. Watch it happen, one step at a time</h2>
+  <p>
+    This is the most important thing to understand:
+    <b>the inner loop finishes completely before the outer loop moves on</b>.
+    Press the button to run the loop one round at a time:
+  </p>
+  <div class="py-308-stepper">
+    <div class="py-308-code-mini">
+      <code>for ride in range(1, 3):</code><br /><code
+        >&nbsp;&nbsp;&nbsp;&nbsp;for lap in range(1, 4):</code
+      ><br /><code
+        >&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;print("Ride", ride,
+        "lap", lap)</code
+      >
+    </div>
+    <div class="py-308-grid">
+      <div class="py-308-gridrow">
+        <span class="py-308-rowlabel">Ride 1</span
+        ><span class="py-308-gcell">lap 1</span
+        ><span class="py-308-gcell">lap 2</span
+        ><span class="py-308-gcell">lap 3</span>
+      </div>
+      <div class="py-308-gridrow">
+        <span class="py-308-rowlabel">Ride 2</span
+        ><span class="py-308-gcell">lap 1</span
+        ><span class="py-308-gcell">lap 2</span
+        ><span class="py-308-gcell">lap 3</span>
+      </div>
+    </div>
+    <button type="button" class="py-308-next">Next step</button
+    ><button type="button" class="py-308-reset">Start again</button>
+    <div class="py-308-info" aria-live="polite"></div>
+    <pre class="py-308-sout"></pre>
+  </div>
+  <p>
+    Here is the same story as a table. Look at which column changes
+    <b>slowly</b> and which changes <b>quickly</b>:
+  </p>
+  <div class="py-308-wrap">
+    <table>
+      <tr>
+        <th>Step</th>
+        <th><code>ride</code> (outer)</th>
+        <th><code>lap</code> (inner)</th>
+        <th>What happens</th>
+      </tr>
+      <tr>
+        <td>1</td>
+        <td>1</td>
+        <td>1</td>
+        <td>Ride 1 lap 1</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>1</td>
+        <td>2</td>
+        <td>Ride 1 lap 2</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>1</td>
+        <td>3</td>
+        <td>Ride 1 lap 3. The inner loop is finished.</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td>2</td>
+        <td>1</td>
+        <td>
+          The outer loop moves to ride 2, and the inner loop
+          <b>starts again</b> from lap 1
+        </td>
+      </tr>
+      <tr>
+        <td>5</td>
+        <td>2</td>
+        <td>2</td>
+        <td>Ride 2 lap 2</td>
+      </tr>
+      <tr>
+        <td>6</td>
+        <td>2</td>
+        <td>3</td>
+        <td>Ride 2 lap 3. Everything is finished.</td>
+      </tr>
+    </table>
+  </div>
+  <div class="py-308-note">
+    <p>
+      <b>Think of a clock.</b> The hour hand moves slowly (outer loop). The
+      minute hand goes all the way round for every single hour (inner loop). The
+      fast one repeats completely before the slow one moves on.
+    </p>
+  </div>
+
+  <h2 id="py-308-read">4. How to read any nested loop</h2>
+  <p>When you see a nested loop and feel lost, use these three steps:</p>
+  <ol>
+    <li>The <b>outer</b> loop takes its first value.</li>
+    <li>
+      The <b>inner</b> loop runs <b>from start to finish</b>, with that outer
+      value.
+    </li>
+    <li>
+      The outer loop takes its next value, and the inner loop
+      <b>starts again from the beginning</b>.
+    </li>
+  </ol>
+  <p>Also check the indentation. It tells you who belongs to whom:</p>
+  <div class="py-308-wrap">
+    <table>
+      <tr>
+        <th>Line</th>
+        <th>Spaces in front</th>
+        <th>It belongs to…</th>
+      </tr>
+      <tr>
+        <td><code>for ride in range(1, 3):</code></td>
+        <td>0</td>
+        <td>(the top)</td>
+      </tr>
+      <tr>
+        <td><code>for lap in range(1, 4):</code></td>
+        <td>4</td>
+        <td>the outer loop</td>
+      </tr>
+      <tr>
+        <td><code>print(...)</code></td>
+        <td>8</td>
+        <td>the inner loop</td>
+      </tr>
+    </table>
+  </div>
+
+  <h2 id="py-308-count">5. How many times does it run?</h2>
+  <p>You don’t need to count the lines by hand. Just <b>multiply</b>:</p>
+  <div class="py-308-note">
+    <p>
+      <b
+        >times the body runs = (rounds of the outer loop) × (rounds of the inner
+        loop)</b
+      >
+    </p>
+  </div>
+  <p>
+    For the rides: 2 rides × 3 laps = <b>6</b> lines, and that matches the
+    output above. Careful: it is a <b>multiplication</b>, not an addition (2 + 3
+    would be 5, which is wrong).
+  </p>
+  <pre class="py-308-code">
+for a in range(3):
+    for b in range(2):
+        print("Hello")</pre
+  >
+  <pre class="py-308-out">
+Hello
+Hello
+Hello
+Hello
+Hello
+Hello</pre
+  >
+  <p>3 × 2 = 6 hellos. Try to predict these before you look at the answers:</p>
+  <details>
+    <summary>Question 1: how many times does “x” print?</summary>
+    <pre class="py-308-code">
+for a in range(2):
+    for b in range(2):
+        print("x")</pre
+    >
+    <p>2 × 2 = <b>4</b> times.</p>
+  </details>
+  <details>
+    <summary>
+      Question 2: the outer loop is range(3) and the inner loop is range(4). How
+      many rounds?
+    </summary>
+    <p>3 × 4 = <b>12</b> rounds.</p>
+  </details>
+  <details>
+    <summary>Question 3: what does this print?</summary>
+    <pre class="py-308-code">
+for i in range(1, 3):
+    for j in range(1, 3):
+        print(i, j)</pre
+    >
+    <p>
+      The outer value <code>i</code> changes slowly, and the inner value
+      <code>j</code> changes fast:
+      <b>1 1, then 1 2, then 2 1, then 2 2</b> (four lines).
+    </p>
+  </details>
+
+  <h2 id="py-308-combos">6. Matching everything with everything</h2>
+  <p>
+    Nested loops are great when you want
+    <b>every choice combined with every other choice</b>. Imagine choosing an
+    outfit from 2 shirts and 2 pairs of trousers. Let’s list every outfit:
+  </p>
+  <pre class="py-308-code">
+for shirt in range(1, 3):
+    for trousers in range(1, 3):
+        print("Shirt", shirt, "with trousers", trousers)</pre
+  >
+  <pre class="py-308-out">
+Shirt 1 with trousers 1
+Shirt 1 with trousers 2
+Shirt 2 with trousers 1
+Shirt 2 with trousers 2</pre
+  >
+  <p>
+    2 shirts × 2 trousers = 4 outfits. For each shirt (outer), the inner loop
+    tries all the trousers. Now see what happens if we <b>swap</b> the two
+    loops:
+  </p>
+  <pre class="py-308-code">
+for trousers in range(1, 3):
+    for shirt in range(1, 3):
+        print("Shirt", shirt, "with trousers", trousers)</pre
+  >
+  <pre class="py-308-out">
+Shirt 1 with trousers 1
+Shirt 2 with trousers 1
+Shirt 1 with trousers 2
+Shirt 2 with trousers 2</pre
+  >
+  <p>
+    The same four outfits, but in a <b>different order</b>. The outer loop
+    decides the <b>grouping</b>: first all the outfits with shirt 1, or first
+    all the outfits with trousers 1. Which loop you put outside depends on how
+    you want the answer grouped.
+  </p>
+
+  <h2 id="py-308-around">7. Lines before and after the inner loop</h2>
+  <p>
+    You can put lines <b>before</b> and <b>after</b> the inner loop. Their
+    indentation decides how often they run. A line at the outer level runs
+    <b>once per outer round</b>:
+  </p>
+  <pre class="py-308-code">
+for day in range(1, 3):
+    print("Day", day)
+    for meal in range(1, 3):
+        print("  - meal", meal)
+    print("End of day", day)</pre
+  >
+  <pre class="py-308-out">
+Day 1
+  - meal 1
+  - meal 2
+End of day 1
+Day 2
+  - meal 1
+  - meal 2
+End of day 2</pre
+  >
+  <p>
+    The <code>Day</code> and <code>End of day</code> lines are only indented
+    once, so they run once for each day. The meal line is indented twice, so it
+    runs once for each meal, on each day. Many statements are allowed, as long
+    as the indentation is right.
+  </p>
+
+  <h2 id="py-308-counter">8. Counting across both loops</h2>
+  <p>
+    A counter that lives <b>outside both loops</b> remembers everything that
+    happens inside them:
+  </p>
+  <pre class="py-308-code">
+count = 0
+for day in range(1, 4):
+    for meal in range(1, 3):
+        count = count + 1
+print("Total meals:", count)</pre
+  >
+  <pre class="py-308-out">Total meals: 6</pre>
+  <p>
+    The <code>count</code> goes up once for every meal on every day, and the
+    answer is 3 × 2 = 6. The final <code>print</code> is not indented at all, so
+    it runs only once, at the very end.
+  </p>
+
+  <h2 id="py-308-if">9. Using if inside nested loops</h2>
+  <p>
+    An <code>if</code> inside works the same as before. It just gets asked
+    <b>in every round of the inner loop</b>:
+  </p>
+  <pre class="py-308-code">
+for day in range(1, 4):
+    for meal in range(1, 4):
+        if meal == 3:
+            print("Day", day, "dinner")</pre
+  >
+  <pre class="py-308-out">
+Day 1 dinner
+Day 2 dinner
+Day 3 dinner</pre
+  >
+  <p>
+    There were 3 × 3 = 9 rounds, but only the rounds where <code>meal</code> was
+    3 passed the test, so only 3 lines were printed.
+  </p>
+
+  <h2 id="py-308-break">10. break only stops the inner loop</h2>
+  <p>
+    If you use <code>break</code> in the inner loop, it only leaves the
+    <b>inner</b> loop. The outer loop carries on with its next value:
+  </p>
+  <pre class="py-308-code">
+for day in range(1, 3):
+    for lap in range(1, 4):
+        if lap == 2:
+            break
+        print("Day", day, "lap", lap)</pre
+  >
+  <pre class="py-308-out">
+Day 1 lap 1
+Day 2 lap 1</pre
+  >
+  <p>
+    On day 1, the inner loop stopped at lap 2. Then the outer loop moved to day
+    2, and the inner loop started again from lap 1.
+  </p>
+
+  <h2 id="py-308-mistakes">11. Common mistakes</h2>
+  <div class="py-308-wrap">
+    <table>
+      <tr>
+        <th>Mistake</th>
+        <th>What goes wrong</th>
+        <th>Fix</th>
+      </tr>
+      <tr>
+        <td>Using the same name for both loop variables</td>
+        <td>The inner one overwrites the outer one, which is confusing</td>
+        <td>
+          Give them different names (<code>ride</code> and <code>lap</code>)
+        </td>
+      </tr>
+      <tr>
+        <td>Indenting a line one level too little</td>
+        <td>It runs less often than you want</td>
+        <td>Check which loop the line should belong to</td>
+      </tr>
+      <tr>
+        <td>Adding the rounds (2 + 3)</td>
+        <td>Wrong count</td>
+        <td>Multiply them (2 × 3)</td>
+      </tr>
+      <tr>
+        <td>Putting the loops in the wrong order</td>
+        <td>The right lines, but in a different order</td>
+        <td>The outer loop is the one that changes <b>slowly</b></td>
+      </tr>
+      <tr>
+        <td>Setting a counter to 0 inside the loops</td>
+        <td>It resets every time</td>
+        <td>Set it once, before both loops</td>
+      </tr>
+    </table>
+  </div>
+
+  <h2 id="py-308-recap">12. Recap</h2>
+  <div class="py-308-wrap">
+    <table>
+      <tr>
+        <th>Idea</th>
+        <th>Remember</th>
+      </tr>
+      <tr>
+        <td>What it is</td>
+        <td>A loop inside a loop</td>
+      </tr>
+      <tr>
+        <td>Who finishes first</td>
+        <td>
+          The inner loop finishes <b>completely</b> before the outer loop moves
+          on
+        </td>
+      </tr>
+      <tr>
+        <td>How many rounds</td>
+        <td>Outer rounds × inner rounds</td>
+      </tr>
+      <tr>
+        <td>Which loop is “slow”</td>
+        <td>The outer one (like the hour hand)</td>
+      </tr>
+      <tr>
+        <td>Indentation</td>
+        <td>Decides how often a line runs</td>
+      </tr>
+      <tr>
+        <td><code>break</code></td>
+        <td>Only leaves the loop it is in</td>
+      </tr>
+    </table>
+  </div>
+  <div class="py-308-good">
+    <p>
+      <b>Remember:</b> a nested loop is just a loop inside a loop. If it ever
+      feels confusing, write a table like the one in section 3 and fill it in
+      one step at a time. Every programmer does that.
+    </p>
+  </div>
+</div>
+<script>
+  (function () {
+    var re =
+      /(#.*$)|(f?"[^"\n]*"|f?'[^'\n]*')|\b(print|input|int|str|range|len|list|max|min|sum|sorted|type|enumerate)\b|\b(if|elif|else|and|or|not|True|False|None|match|case|as|for|in|break|continue|del)\b/gm;
+    document
+      .querySelectorAll(".py-308-lesson pre.py-308-code")
+      .forEach(function (el) {
+        var t = el.textContent
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+        el.innerHTML = t.replace(re, function (m, c, s, b, k) {
+          return c
+            ? '<span class="py-308-c">' + c + "</span>"
+            : s
+              ? '<span class="py-308-s">' + s + "</span>"
+              : b
+                ? '<span class="py-308-b">' + b + "</span>"
+                : '<span class="py-308-k">' + k + "</span>";
+        });
+      });
+  })();
+</script>
+<script>
+  (function () {
+    var root = document.querySelector(".py-308-stepper");
+    if (!root || root.getAttribute("data-ready")) return;
+    root.setAttribute("data-ready", "1");
+    var cells = root.querySelectorAll(".py-308-gcell"),
+      info = root.querySelector(".py-308-info"),
+      out = root.querySelector(".py-308-sout"),
+      nextB = root.querySelector(".py-308-next"),
+      resetB = root.querySelector(".py-308-reset");
+    var lines = [],
+      r,
+      l,
+      idx = 0;
+    for (r = 1; r <= 2; r++) {
+      for (l = 1; l <= 3; l++) {
+        lines.push("Ride " + r + " lap " + l);
+      }
+    }
+    function render() {
+      for (var i = 0; i < cells.length; i++) {
+        cells[i].className =
+          "py-308-gcell" +
+          (i < idx - 1 ? " py-308-done" : "") +
+          (i === idx - 1 ? " py-308-now" : "");
+      }
+      if (idx === 0) {
+        info.textContent =
+          "Press “Next step” to run the loop one round at a time.";
+        out.textContent = "";
+      } else {
+        var ri = Math.floor((idx - 1) / 3) + 1,
+          la = ((idx - 1) % 3) + 1;
+        info.textContent =
+          "Step " +
+          idx +
+          ": outer loop ride = " +
+          ri +
+          ", inner loop lap = " +
+          la +
+          (idx === 6 ? "  (all finished!)" : "");
+        out.textContent = lines.slice(0, idx).join("\n");
+      }
+      nextB.disabled = idx >= 6;
+    }
+    nextB.addEventListener("click", function () {
+      if (idx < 6) {
+        idx++;
+        render();
+      }
+    });
+    resetB.addEventListener("click", function () {
+      idx = 0;
+      render();
+    });
+    render();
+  })();
+</script>

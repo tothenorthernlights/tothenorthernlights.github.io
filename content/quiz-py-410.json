@@ -1,0 +1,341 @@
+{
+  "title": "Nested Loops Quiz",
+  "questions": [
+    {
+      "id": "e1",
+      "level": "easy",
+      "q": "What is a nested loop?",
+      "options": [
+        "A loop placed inside another loop",
+        "Two loops written one after the other",
+        "A loop that never ends",
+        "A loop with no body"
+      ],
+      "answer": 0,
+      "explain": "Nested means one thing inside another. A nested loop is a loop inside a loop."
+    },
+    {
+      "id": "e2",
+      "level": "easy",
+      "q": "What is the loop on the outside called?",
+      "options": [
+        "The inner loop",
+        "The main variable",
+        "The first loop only",
+        "The outer loop"
+      ],
+      "answer": 3,
+      "explain": "The big loop on the outside is the outer loop."
+    },
+    {
+      "id": "e3",
+      "level": "easy",
+      "q": "What is the loop inside another loop called?",
+      "options": [
+        "The outer loop",
+        "The nested variable",
+        "The inner loop",
+        "The second range"
+      ],
+      "answer": 2,
+      "explain": "The loop placed inside the other one is the inner loop."
+    },
+    {
+      "id": "e4",
+      "level": "easy",
+      "q": "Which loop finishes completely first, before the other one moves on?",
+      "options": [
+        "The outer loop",
+        "The inner loop",
+        "They finish together",
+        "It depends on the numbers"
+      ],
+      "answer": 1,
+      "explain": "For every single round of the outer loop, the inner loop runs from start to finish."
+    },
+    {
+      "id": "e5",
+      "level": "easy",
+      "q": "How many times does Hello print?",
+      "code": "for a in range(2):\n    for b in range(3):\n        print(\"Hello\")",
+      "options": ["5", "2", "3", "6"],
+      "answer": 3,
+      "explain": "The outer loop runs 2 times and the inner loop runs 3 times for each of them, so 2 × 3 = 6."
+    },
+    {
+      "id": "e6",
+      "level": "easy",
+      "q": "The print line sits inside the inner loop. How many spaces should it be indented?",
+      "options": ["0", "4", "8", "12"],
+      "answer": 2,
+      "explain": "The outer for line has 0 spaces, the inner for line has 4, and the line inside the inner loop has 8."
+    },
+    {
+      "id": "e7",
+      "level": "easy",
+      "q": "Should the two loops use the same loop variable name?",
+      "options": [
+        "No, give them different names",
+        "Yes, always",
+        "Only if the ranges are equal",
+        "Only in the inner loop"
+      ],
+      "answer": 0,
+      "explain": "Different names (like ride and lap) let you tell the two loops apart."
+    },
+    {
+      "id": "e8",
+      "level": "easy",
+      "q": "How do you work out how many times the inner body runs?",
+      "options": [
+        "Add the two numbers of rounds",
+        "Multiply the two numbers of rounds",
+        "Subtract them",
+        "Use only the outer number"
+      ],
+      "answer": 1,
+      "explain": "The body runs (outer rounds) × (inner rounds) times. For example, 2 × 3 = 6."
+    },
+    {
+      "id": "e9",
+      "level": "easy",
+      "q": "What does this code print?",
+      "code": "for a in range(2):\n    for b in range(2):\n        print(\"x\", end=\" \")",
+      "options": ["x x", "x x x", "x x x x", "x"],
+      "answer": 2,
+      "explain": "2 outer rounds × 2 inner rounds = 4 times."
+    },
+    {
+      "id": "e10",
+      "level": "easy",
+      "q": "Which loop is like the slow hour hand of a clock?",
+      "options": ["The outer loop", "The inner loop", "Both", "Neither"],
+      "answer": 0,
+      "explain": "The outer loop changes slowly. The inner loop (the minute hand) goes all the way round for each single step of it."
+    },
+    {
+      "id": "m1",
+      "level": "medium",
+      "q": "What does this code print? (A / means a new line.)",
+      "code": "for ride in range(1, 3):\n    for lap in range(1, 3):\n        print(ride, lap)",
+      "options": [
+        "1 2 / 2 1",
+        "1 1 / 2 1 / 1 2 / 2 2",
+        "1 1 / 2 2",
+        "1 1 / 1 2 / 2 1 / 2 2"
+      ],
+      "answer": 3,
+      "explain": "The outer value ride changes slowly and the inner value lap changes fast: ride 1 with laps 1 and 2, then ride 2 with laps 1 and 2."
+    },
+    {
+      "id": "m2",
+      "level": "medium",
+      "q": "The loops are swapped, but the print still shows ride first. What does this code print? (A / means a new line.)",
+      "code": "for lap in range(1, 3):\n    for ride in range(1, 3):\n        print(ride, lap)",
+      "options": [
+        "1 1 / 1 2 / 2 1 / 2 2",
+        "2 2 / 1 1",
+        "1 1 / 2 1 / 1 2 / 2 2",
+        "1 1 / 2 2 / 1 2 / 2 1"
+      ],
+      "answer": 2,
+      "explain": "Now lap is the outer loop, so it changes slowly. Ride changes fast. The same four pairs come out in a different order."
+    },
+    {
+      "id": "m3",
+      "level": "medium",
+      "q": "The outer loop is range(3) and the inner loop is range(4). How many times does the inner body run in total?",
+      "options": ["7", "12", "3", "4"],
+      "answer": 1,
+      "explain": "3 × 4 = 12."
+    },
+    {
+      "id": "m4",
+      "level": "medium",
+      "q": "How many times does x print?",
+      "code": "for a in range(1, 4):\n    for b in range(1, 3):\n        print(\"x\")",
+      "options": ["5", "6", "3", "9"],
+      "answer": 1,
+      "explain": "range(1, 4) gives 3 rounds and range(1, 3) gives 2 rounds, so 3 × 2 = 6."
+    },
+    {
+      "id": "m5",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "for day in range(1, 3):\n    print(\"Day\", day, end=\" \")\n    for meal in range(1, 3):\n        print(\"meal\", meal, end=\" \")",
+      "options": [
+        "meal 1 meal 2 Day 1 Day 2",
+        "Day 1 Day 2 meal 1 meal 2",
+        "Day 1 meal 1 Day 2 meal 2",
+        "Day 1 meal 1 meal 2 Day 2 meal 1 meal 2"
+      ],
+      "answer": 3,
+      "explain": "The Day line is at the outer level, so it runs once per day. The meal line is in the inner loop, so it runs twice for each day."
+    },
+    {
+      "id": "m6",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "count = 0\nfor a in range(3):\n    for b in range(2):\n        count = count + 1\nprint(count)",
+      "options": ["6", "3", "5", "2"],
+      "answer": 0,
+      "explain": "The counter goes up once for every inner round, and there are 3 × 2 = 6 of them."
+    },
+    {
+      "id": "m7",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "for day in range(1, 4):\n    for meal in range(1, 4):\n        if meal == 3:\n            print(\"D\", day, end=\" \")",
+      "options": ["D 1 D 1 D 1", "D 1 D 2 D 3", "D 3", "Nothing"],
+      "answer": 1,
+      "explain": "The if passes only when meal is 3, which happens once in each day, so you get one D for each day."
+    },
+    {
+      "id": "m8",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "for day in range(1, 3):\n    for lap in range(1, 4):\n        if lap == 2:\n            break\n        print(day, lap, end=\" \")",
+      "options": ["1 1", "1 1 1 2 1 3", "1 1 2 1", "1 1 2 1 3 1"],
+      "answer": 2,
+      "explain": "break only leaves the inner loop. For each day it stops at lap 2, then the outer loop moves to the next day."
+    },
+    {
+      "id": "m9",
+      "level": "medium",
+      "q": "Where should a counter that adds up across both loops be set to 0?",
+      "options": [
+        "Before both loops",
+        "Inside the outer loop",
+        "Inside the inner loop",
+        "After both loops"
+      ],
+      "answer": 0,
+      "explain": "If it is set inside a loop, it resets every round and loses what it counted. Set it once, before both loops."
+    },
+    {
+      "id": "m10",
+      "level": "medium",
+      "q": "A line is indented once, so it sits at the outer level, after the inner loop. How often does it run?",
+      "options": [
+        "Once in total",
+        "Never",
+        "Once per inner round",
+        "Once per outer round"
+      ],
+      "answer": 3,
+      "explain": "It belongs to the outer loop, so it runs once for every round of the outer loop, after the inner loop finishes."
+    },
+    {
+      "id": "h1",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "for i in range(1, 3):\n    for j in range(1, 4):\n        print(i, j, end=\" \")",
+      "options": [
+        "1 2 3 1 2 3",
+        "1 1 2 1 1 2 2 2 1 3 2 3",
+        "1 1 1 2 1 3 2 1 2 2 2 3",
+        "1 1 2 2 3 3"
+      ],
+      "answer": 2,
+      "explain": "i is the slow outer value and j is the fast inner value. For i = 1, j goes 1, 2, 3. Then for i = 2, it starts again at 1."
+    },
+    {
+      "id": "h2",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "for i in range(1, 4):\n    for j in range(1, 4):\n        if i == j:\n            print(i, j, end=\" \")",
+      "options": ["1 1 1 2 1 3", "1 1 2 2 3 3", "3 3", "1 2 3"],
+      "answer": 1,
+      "explain": "There are 3 × 3 = 9 rounds, but the pair is printed only when i and j are the same number."
+    },
+    {
+      "id": "h3",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "count = 0\nfor a in range(3):\n    for b in range(5):\n        if b == 2:\n            break\n        count = count + 1\nprint(count)",
+      "options": ["2", "5", "15", "6"],
+      "answer": 3,
+      "explain": "For each of the 3 outer rounds, the inner loop counts for b = 0 and b = 1, and stops at b = 2. So 2 counts × 3 outer rounds = 6."
+    },
+    {
+      "id": "h4",
+      "level": "hard",
+      "q": "Which statement about break inside an inner loop is TRUE?",
+      "options": [
+        "It only leaves the inner loop, and the outer loop carries on",
+        "It stops both loops",
+        "It skips the next outer round",
+        "It restarts the outer loop"
+      ],
+      "answer": 0,
+      "explain": "break only leaves the loop it is inside. The outer loop moves on to its next value."
+    },
+    {
+      "id": "h5",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "for a in range(3):\n    count = 0\n    for b in range(2):\n        count = count + 1\nprint(count)",
+      "options": ["6", "2", "3", "0"],
+      "answer": 1,
+      "explain": "count = 0 is inside the outer loop, so it resets to 0 at the start of every outer round. Only the last round survives: 2."
+    },
+    {
+      "id": "h6",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "for a in range(2):\n    for b in range(2):\n        print(\"x\", end=\" \")\n    print(\"y\", end=\" \")",
+      "options": [
+        "x x x x y y",
+        "x y x y x y x y",
+        "x x y x x y",
+        "y x x y x x"
+      ],
+      "answer": 2,
+      "explain": "The y line is indented once, so it runs once per outer round, after the inner loop has printed its two x."
+    },
+    {
+      "id": "h7",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "for a in range(2):\n    for b in range(2):\n        print(\"x\", end=\" \")\n        print(\"y\", end=\" \")",
+      "options": ["x y x y x y x y", "x x y x x y", "x x x x y y", "y y y y"],
+      "answer": 0,
+      "explain": "This time the y line is indented twice, so it is inside the inner loop and runs 4 times, right after each x."
+    },
+    {
+      "id": "h8",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "for a in range(4):\n    for b in range(0):\n        print(\"Hi\", end=\" \")",
+      "options": ["Hi Hi Hi Hi", "Hi", "An error", "Nothing"],
+      "answer": 3,
+      "explain": "range(0) has no values, so the inner loop never runs. 4 outer rounds × 0 inner rounds = 0."
+    },
+    {
+      "id": "h9",
+      "level": "hard",
+      "q": "You want all the outfits with shirt 1 printed first, then all the outfits with shirt 2. Which loop goes on the outside?",
+      "options": [
+        "It makes no difference",
+        "The trousers loop",
+        "The shirt loop",
+        "Neither, you need a third loop"
+      ],
+      "answer": 2,
+      "explain": "The outer loop decides the grouping. With the shirt loop outside, each shirt is combined with all the trousers before moving to the next shirt."
+    },
+    {
+      "id": "h10",
+      "level": "hard",
+      "q": "Which statement is TRUE?",
+      "options": [
+        "The inner loop runs once in total",
+        "The inner loop starts again from its beginning every time the outer loop moves on",
+        "The outer loop runs once for every inner round",
+        "Both loops always have the same number of rounds"
+      ],
+      "answer": 1,
+      "explain": "For each new value of the outer loop, the inner loop begins again from its first value."
+    }
+  ]
+}

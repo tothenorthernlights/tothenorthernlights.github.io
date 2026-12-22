@@ -1,0 +1,986 @@
+<style>
+  .py-308-practice-container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 1rem 0 4rem;
+    font-family:
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      sans-serif;
+    color: #e2e8f0;
+  }
+  .py-308-practice-header {
+    background: linear-gradient(
+      135deg,
+      rgba(56, 189, 248, 0.12),
+      rgba(16, 185, 129, 0.08)
+    );
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 16px;
+    padding: 1.75rem 2rem;
+    margin-bottom: 2.25rem;
+  }
+  .py-308-practice-header h1 {
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: #f8fafc;
+    margin: 0 0 0.75rem 0;
+    letter-spacing: -0.02em;
+  }
+  .py-308-practice-rule {
+    background: rgba(245, 158, 11, 0.12);
+    border-left: 4px solid #f59e0b;
+    padding: 0.85rem 1.15rem;
+    border-radius: 0 10px 10px 0;
+    font-size: 1.05rem;
+    color: #fef3c7;
+    margin: 0;
+  }
+  .py-308-practice-rule code {
+    background: rgba(0, 0, 0, 0.35);
+    padding: 0.15rem 0.45rem;
+    border-radius: 6px;
+    color: #fcd34d;
+    font-weight: 600;
+  }
+  .py-308-question-card {
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    border-left: 5px solid #38bdf8;
+    border-radius: 14px;
+    padding: 1.75rem 2rem;
+    margin-bottom: 1.75rem;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+    transition:
+      transform 0.18s ease,
+      border-color 0.18s ease,
+      box-shadow 0.18s ease;
+  }
+  .py-308-question-card:hover {
+    border-color: #334155;
+    border-left-color: #7dd3fc;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px -5px rgba(0, 0, 0, 0.55);
+  }
+  .py-308-q-top {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 0.9rem;
+  }
+  .py-308-q-badge {
+    background: rgba(56, 189, 248, 0.16);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    font-size: 0.85rem;
+    font-weight: 800;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .py-308-q-topic {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #94a3b8;
+  }
+  .py-308-q-prompt {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.6;
+    color: #f8fafc;
+    margin: 0 0 1.15rem 0;
+  }
+  .py-308-q-prompt code {
+    background: #1e293b;
+    color: #7dd3fc;
+    padding: 0.2rem 0.5rem;
+    border-radius: 6px;
+    font-size: 1.1rem;
+    border: 1px solid #334155;
+  }
+  .py-308-prompt-code {
+    background: #020617;
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+    padding: 0.9rem 1.1rem;
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: #f8fafc;
+    overflow-x: auto;
+    margin: 0.85rem 0 0 0;
+  }
+  .py-308-expected-box {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    background: #020617;
+    border: 1px dashed #334155;
+    border-radius: 10px;
+    padding: 0.85rem 1.15rem;
+    margin-bottom: 1.35rem;
+  }
+  .py-308-expected-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #64748b;
+  }
+  .py-308-expected-output {
+    font-family:
+      ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #34d399;
+    background: rgba(16, 185, 129, 0.1);
+    padding: 0.25rem 0.65rem;
+    border-radius: 6px;
+  }
+  .py-308-help-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  details.py-308-clue-box,
+  details.py-308-answer-box {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #1e293b;
+    background: rgba(15, 23, 42, 0.6);
+  }
+  details.py-308-clue-box summary,
+  details.py-308-answer-box summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.8rem 1.1rem;
+    font-size: 0.98rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+    transition: background 0.15s ease;
+  }
+  details.py-308-clue-box summary::-webkit-details-marker,
+  details.py-308-answer-box summary::-webkit-details-marker {
+    display: none;
+  }
+  details.py-308-clue-box summary {
+    color: #fbbf24;
+    background: rgba(245, 158, 11, 0.08);
+  }
+  details.py-308-clue-box summary:hover {
+    background: rgba(245, 158, 11, 0.15);
+  }
+  details.py-308-answer-box summary {
+    color: #34d399;
+    background: rgba(16, 185, 129, 0.08);
+  }
+  details.py-308-answer-box summary:hover {
+    background: rgba(16, 185, 129, 0.15);
+  }
+  details.py-308-clue-box summary::after,
+  details.py-308-answer-box summary::after {
+    content: "Click to reveal";
+    font-size: 0.8rem;
+    font-weight: 500;
+    opacity: 0.75;
+  }
+  details.py-308-clue-box[open] summary::after,
+  details.py-308-answer-box[open] summary::after {
+    content: "Hide";
+  }
+  .py-308-drawer-content {
+    padding: 1.1rem 1.25rem;
+    border-top: 1px solid #1e293b;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #cbd5e1;
+    background: #090d16;
+  }
+  .py-308-drawer-content pre {
+    background: #020617;
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+    padding: 0.9rem 1.1rem;
+    font-size: 1.05rem;
+    color: #f8fafc;
+    overflow-x: auto;
+    margin: 0 0 0.85rem 0;
+  }
+  .py-308-drawer-content code {
+    background: #1e293b;
+    color: #e2e8f0;
+    padding: 0.15rem 0.4rem;
+    border-radius: 5px;
+    font-size: 0.95rem;
+  }
+  .py-308-lesson-ref {
+    display: inline-block;
+    margin-top: 0.35rem;
+    font-size: 0.9rem;
+    color: #93c5fd;
+    background: rgba(59, 130, 246, 0.12);
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    padding: 0.3rem 0.7rem;
+    border-radius: 6px;
+  }
+</style>
+<main class="py-308-practice-container">
+  <header class="py-308-practice-header">
+    <h1>Practice: Loops Inside Loops</h1>
+    <p class="py-308-practice-rule">
+      <span
+        ><strong>Rule:</strong> Use only <code>for</code> loops with
+        <code>range()</code>, <code>print(..., end=...)</code>, <code>if</code>,
+        <code>break</code> and a counter. No lists and no <code>input()</code>.
+        You <strong>MUST</strong> print <strong>EXACTLY</strong> what each
+        question asks for (a space at the very end of a line is fine). Take your
+        time, and if you get stuck, fill in a table like the one in the lesson,
+        one step at a time.</span
+      >
+    </p>
+  </header>
+
+  <!-- Q1 -->
+  <article class="py-308-question-card">
+    <div class="py-308-q-top">
+      <span class="py-308-q-badge">Question 01</span
+      ><span class="py-308-q-topic">Rides and laps</span>
+    </div>
+    <p class="py-308-q-prompt">
+      There are <strong>2 rides</strong>, and on each ride there are
+      <strong>2 laps</strong>. Use a nested loop to print every ride and lap,
+      each on its own line, exactly as shown.
+    </p>
+    <div class="py-308-expected-box">
+      <span class="py-308-expected-label">Expected Output</span
+      ><span class="py-308-expected-output"
+        >Ride 1 lap 1<br />Ride 1 lap 2<br />Ride 2 lap 1<br />Ride 2 lap
+        2</span
+      >
+    </div>
+    <div class="py-308-help-actions">
+      <details class="py-308-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-308-drawer-content">
+          The <strong>outer</strong> loop is the rides, and the
+          <strong>inner</strong> loop is the laps. Use
+          <code>range(1, 3)</code> for 1 and 2. The <code>print</code> goes
+          inside the inner loop, indented twice.
+        </div>
+      </details>
+      <details class="py-308-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-308-drawer-content">
+          <pre>
+for ride in range(1, 3):
+    for lap in range(1, 3):
+        print("Ride", ride, "lap", lap)</pre
+          >
+          <p>
+            For ride 1, the inner loop runs through laps 1 and 2. Then the outer
+            loop moves on to ride 2, and the inner loop starts again from lap 1.
+          </p>
+          <span class="py-308-lesson-ref"
+            >📖 Review in lesson: Section 2 (Your first nested loop)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q2 -->
+  <article class="py-308-question-card">
+    <div class="py-308-q-top">
+      <span class="py-308-q-badge">Question 02</span
+      ><span class="py-308-q-topic">Six hellos</span>
+    </div>
+    <p class="py-308-q-prompt">
+      Use a nested loop to print <code>Hi</code> <strong>6 times</strong> on one
+      line, separated by spaces. The outer loop should run
+      <strong>2 times</strong>. How many times must the inner loop run?
+    </p>
+    <div class="py-308-expected-box">
+      <span class="py-308-expected-label">Expected Output</span
+      ><span class="py-308-expected-output">Hi Hi Hi Hi Hi Hi</span>
+    </div>
+    <div class="py-308-help-actions">
+      <details class="py-308-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-308-drawer-content">
+          The body runs (outer rounds) × (inner rounds) times. If the outer loop
+          gives 2 rounds, what number multiplied by 2 gives 6? Use
+          <code>end=" "</code> to stay on one line.
+        </div>
+      </details>
+      <details class="py-308-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-308-drawer-content">
+          <pre>
+for a in range(2):
+    for b in range(3):
+        print("Hi", end=" ")</pre
+          >
+          <p>
+            2 × 3 = 6, so the inner loop must run 3 times. You don’t need to use
+            the loop variables at all, only to get the number of rounds right.
+          </p>
+          <span class="py-308-lesson-ref"
+            >📖 Review in lesson: Section 5 (How many times does it run?)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q3 -->
+  <article class="py-308-question-card">
+    <div class="py-308-q-top">
+      <span class="py-308-q-badge">Question 03</span
+      ><span class="py-308-q-topic">Days and meals</span>
+    </div>
+    <p class="py-308-q-prompt">
+      There are <strong>2 days</strong>, and each day has
+      <strong>2 meals</strong>. Print every day and meal, each on its own line,
+      exactly as shown.
+    </p>
+    <div class="py-308-expected-box">
+      <span class="py-308-expected-label">Expected Output</span
+      ><span class="py-308-expected-output"
+        >Day 1 meal 1<br />Day 1 meal 2<br />Day 2 meal 1<br />Day 2 meal
+        2</span
+      >
+    </div>
+    <div class="py-308-help-actions">
+      <details class="py-308-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-308-drawer-content">
+          Which one changes <em>slowly</em>? That is the outer loop. The days
+          change slowly, and the meals change fast.
+        </div>
+      </details>
+      <details class="py-308-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-308-drawer-content">
+          <pre>
+for day in range(1, 3):
+    for meal in range(1, 3):
+        print("Day", day, "meal", meal)</pre
+          >
+          <p>
+            The days are the outer loop, so each day is shown with all of its
+            meals before the next day starts.
+          </p>
+          <span class="py-308-lesson-ref"
+            >📖 Review in lesson: Section 2 (Your first nested loop) &amp;
+            Section 3 (Step by step)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q4 -->
+  <article class="py-308-question-card">
+    <div class="py-308-q-top">
+      <span class="py-308-q-badge">Question 04</span
+      ><span class="py-308-q-topic">Swap the loops</span>
+    </div>
+    <p class="py-308-q-prompt">
+      Print the same four combinations as before, but now
+      <strong>grouped by meal</strong>: first both days for meal 1, then both
+      days for meal 2. Each on its own line, exactly as shown.
+    </p>
+    <div class="py-308-expected-box">
+      <span class="py-308-expected-label">Expected Output</span
+      ><span class="py-308-expected-output"
+        >Day 1 meal 1<br />Day 2 meal 1<br />Day 1 meal 2<br />Day 2 meal
+        2</span
+      >
+    </div>
+    <div class="py-308-help-actions">
+      <details class="py-308-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-308-drawer-content">
+          The outer loop decides the grouping. Which loop now has to change
+          slowly? Keep the <code>print</code> line the same: it still shows the
+          day first.
+        </div>
+      </details>
+      <details class="py-308-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-308-drawer-content">
+          <pre>
+for meal in range(1, 3):
+    for day in range(1, 3):
+        print("Day", day, "meal", meal)</pre
+          >
+          <p>
+            Now the meal loop is on the outside and changes slowly. The same
+            four combinations come out, in a different order.
+          </p>
+          <span class="py-308-lesson-ref"
+            >📖 Review in lesson: Section 6 (Matching everything with
+            everything)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q5 -->
+  <article class="py-308-question-card">
+    <div class="py-308-q-top">
+      <span class="py-308-q-badge">Question 05</span
+      ><span class="py-308-q-topic">Count the rounds</span>
+    </div>
+    <p class="py-308-q-prompt">
+      Use a nested loop with an outer loop of <strong>3 rounds</strong> and an
+      inner loop of <strong>2 rounds</strong>. Add 1 to a counter in every inner
+      round, and print the total after the loops, exactly as shown.
+    </p>
+    <div class="py-308-expected-box">
+      <span class="py-308-expected-label">Expected Output</span
+      ><span class="py-308-expected-output">Total: 6</span>
+    </div>
+    <div class="py-308-help-actions">
+      <details class="py-308-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-308-drawer-content">
+          The counter must start at 0 <strong>before</strong> both loops. The
+          final <code>print</code> is not indented at all, so it runs only once.
+        </div>
+      </details>
+      <details class="py-308-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-308-drawer-content">
+          <pre>
+count = 0
+for a in range(3):
+    for b in range(2):
+        count = count + 1
+print("Total:", count)</pre
+          >
+          <p>
+            The counter goes up once for every inner round, and there are 3 × 2
+            = 6 of them.
+          </p>
+          <span class="py-308-lesson-ref"
+            >📖 Review in lesson: Section 8 (Counting across both loops)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q6 -->
+  <article class="py-308-question-card">
+    <div class="py-308-q-top">
+      <span class="py-308-q-badge">Question 06</span
+      ><span class="py-308-q-topic">Lines around the loop</span>
+    </div>
+    <p class="py-308-q-prompt">
+      There are <strong>2 teams</strong> with <strong>3 players</strong> each.
+      For each team, print <code>Team</code> and its number, then each player
+      (indented by two spaces), and then <code>Done with team</code> and its
+      number. Match the output exactly.
+    </p>
+    <div class="py-308-expected-box">
+      <span class="py-308-expected-label">Expected Output</span
+      ><span class="py-308-expected-output"
+        >Team 1<br />&nbsp;&nbsp;player 1<br />&nbsp;&nbsp;player 2<br />&nbsp;&nbsp;player
+        3<br />Done with team 1<br />Team 2<br />&nbsp;&nbsp;player 1<br />&nbsp;&nbsp;player
+        2<br />&nbsp;&nbsp;player 3<br />Done with team 2</span
+      >
+    </div>
+    <div class="py-308-help-actions">
+      <details class="py-308-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-308-drawer-content">
+          The <code>Team</code> line and the <code>Done</code> line belong to
+          the <strong>outer</strong> loop (indented once). The player line
+          belongs to the <strong>inner</strong> loop (indented twice).
+        </div>
+      </details>
+      <details class="py-308-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-308-drawer-content">
+          <pre>
+for team in range(1, 3):
+    print("Team", team)
+    for player in range(1, 4):
+        print("  player", player)
+    print("Done with team", team)</pre
+          >
+          <p>
+            Lines at the outer level run once per team. The player line is in
+            the inner loop, so it runs three times for each team.
+          </p>
+          <span class="py-308-lesson-ref"
+            >📖 Review in lesson: Section 7 (Lines before and after the inner
+            loop)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q7 -->
+  <article class="py-308-question-card">
+    <div class="py-308-q-top">
+      <span class="py-308-q-badge">Question 07</span
+      ><span class="py-308-q-topic">Only lap two</span>
+    </div>
+    <p class="py-308-q-prompt">
+      There are <strong>3 rides</strong>, each with <strong>3 laps</strong>.
+      Print only the rounds where the lap is <strong>2</strong>, each on its own
+      line, exactly as shown.
+    </p>
+    <div class="py-308-expected-box">
+      <span class="py-308-expected-label">Expected Output</span
+      ><span class="py-308-expected-output"
+        >Ride 1 lap 2<br />Ride 2 lap 2<br />Ride 3 lap 2</span
+      >
+    </div>
+    <div class="py-308-help-actions">
+      <details class="py-308-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-308-drawer-content">
+          Put an <code>if</code> inside the inner loop. It is asked again in
+          every round, and only passes when <code>lap == 2</code>.
+        </div>
+      </details>
+      <details class="py-308-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-308-drawer-content">
+          <pre>
+for ride in range(1, 4):
+    for lap in range(1, 4):
+        if lap == 2:
+            print("Ride", ride, "lap 2")</pre
+          >
+          <p>
+            There are 9 rounds in total, but only the ones where
+            <code>lap</code> is 2 pass the test, so 3 lines are printed.
+          </p>
+          <span class="py-308-lesson-ref"
+            >📖 Review in lesson: Section 9 (Using if inside nested loops)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q8 -->
+  <article class="py-308-question-card">
+    <div class="py-308-q-top">
+      <span class="py-308-q-badge">Question 08</span
+      ><span class="py-308-q-topic">Ride bigger than lap</span>
+    </div>
+    <p class="py-308-q-prompt">
+      There are <strong>3 rides</strong>, each with <strong>3 laps</strong>.
+      Count how many rounds there are where the
+      <strong>ride number is bigger than the lap number</strong>, and print the
+      count exactly as shown.
+    </p>
+    <div class="py-308-expected-box">
+      <span class="py-308-expected-label">Expected Output</span
+      ><span class="py-308-expected-output">Count: 3</span>
+    </div>
+    <div class="py-308-help-actions">
+      <details class="py-308-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-308-drawer-content">
+          Start a counter at 0 before both loops. Inside the inner loop, use an
+          <code>if</code> that compares <code>ride</code> with <code>lap</code>.
+          Add 1 when it passes.
+        </div>
+      </details>
+      <details class="py-308-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-308-drawer-content">
+          <pre>
+count = 0
+for ride in range(1, 4):
+    for lap in range(1, 4):
+        if ride &gt; lap:
+            count = count + 1
+print("Count:", count)</pre
+          >
+          <p>
+            The pairs where ride is bigger are (2, 1), (3, 1) and (3, 2), so the
+            counter ends at 3.
+          </p>
+          <span class="py-308-lesson-ref"
+            >📖 Review in lesson: Section 8 (Counting) &amp; Section 9 (Using if
+            inside nested loops)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q9 -->
+  <article class="py-308-question-card">
+    <div class="py-308-q-top">
+      <span class="py-308-q-badge">Question 09</span
+      ><span class="py-308-q-topic">Stop the laps early</span>
+    </div>
+    <p class="py-308-q-prompt">
+      There are <strong>3 days</strong>, each with up to
+      <strong>4 laps</strong>. On every day, <strong>stop</strong> the laps as
+      soon as you reach lap 3 (so lap 3 is not printed). Print each lap that
+      does run, exactly as shown.
+    </p>
+    <div class="py-308-expected-box">
+      <span class="py-308-expected-label">Expected Output</span
+      ><span class="py-308-expected-output"
+        >Day 1 lap 1<br />Day 1 lap 2<br />Day 2 lap 1<br />Day 2 lap 2<br />Day
+        3 lap 1<br />Day 3 lap 2</span
+      >
+    </div>
+    <div class="py-308-help-actions">
+      <details class="py-308-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-308-drawer-content">
+          Use an <code>if</code> inside the inner loop, and
+          <code>break</code> when the lap is 3. Put the <code>if / break</code>
+          <em>before</em> the <code>print</code>, so lap 3 never gets printed.
+          Remember what <code>break</code> leaves.
+        </div>
+      </details>
+      <details class="py-308-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-308-drawer-content">
+          <pre>
+for day in range(1, 4):
+    for lap in range(1, 5):
+        if lap == 3:
+            break
+        print("Day", day, "lap", lap)</pre
+          >
+          <p>
+            <code>break</code> only leaves the <strong>inner</strong> loop. The
+            outer loop carries on with the next day, and the laps start again
+            from 1.
+          </p>
+          <span class="py-308-lesson-ref"
+            >📖 Review in lesson: Section 10 (break only stops the inner
+            loop)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q10 -->
+  <article class="py-308-question-card">
+    <div class="py-308-q-top">
+      <span class="py-308-q-badge">Question 10</span
+      ><span class="py-308-q-topic">The counter that resets</span>
+    </div>
+    <div class="py-308-q-prompt">
+      This program should print <code>Total: 6</code> (3 days × 2 meals), but it
+      prints <code>Total: 2</code>. Fix it by <strong>moving one line</strong>.
+      <pre class="py-308-prompt-code">
+for day in range(1, 4):
+    count = 0
+    for meal in range(1, 3):
+        count = count + 1
+print("Total:", count)</pre
+      >
+    </div>
+    <div class="py-308-expected-box">
+      <span class="py-308-expected-label">Expected Output</span
+      ><span class="py-308-expected-output">Total: 6</span>
+    </div>
+    <div class="py-308-help-actions">
+      <details class="py-308-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-308-drawer-content">
+          Look at where <code>count = 0</code> is. What happens to the counter
+          at the start of every day?
+        </div>
+      </details>
+      <details class="py-308-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-308-drawer-content">
+          <pre>
+count = 0
+for day in range(1, 4):
+    for meal in range(1, 3):
+        count = count + 1
+print("Total:", count)</pre
+          >
+          <p>
+            With <code>count = 0</code> inside the outer loop, the counter is
+            wiped at the start of every day, so only the last day counts. Set it
+            once, before both loops.
+          </p>
+          <span class="py-308-lesson-ref"
+            >📖 Review in lesson: Section 8 (Counting across both loops) &amp;
+            Section 11 (Common mistakes)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q11 -->
+  <article class="py-308-question-card">
+    <div class="py-308-q-top">
+      <span class="py-308-q-badge">Question 11</span
+      ><span class="py-308-q-topic">One line in the wrong place</span>
+    </div>
+    <div class="py-308-q-prompt">
+      This program should print <code>End of day</code>
+      <strong>once per day</strong>, after that day’s meals. But it prints it
+      after <strong>every meal</strong>. Fix it by changing the
+      <strong>indentation of one line</strong>, so the output is as shown.
+      <pre class="py-308-prompt-code">
+for day in range(1, 3):
+    for meal in range(1, 3):
+        print("Day", day, "meal", meal)
+        print("End of day", day)</pre
+      >
+    </div>
+    <div class="py-308-expected-box">
+      <span class="py-308-expected-label">Expected Output</span
+      ><span class="py-308-expected-output"
+        >Day 1 meal 1<br />Day 1 meal 2<br />End of day 1<br />Day 2 meal 1<br />Day
+        2 meal 2<br />End of day 2</span
+      >
+    </div>
+    <div class="py-308-help-actions">
+      <details class="py-308-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-308-drawer-content">
+          The indentation tells you which loop a line belongs to. The
+          <code>End of day</code> line is indented twice, so it is inside the
+          inner loop. Which loop should it belong to?
+        </div>
+      </details>
+      <details class="py-308-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-308-drawer-content">
+          <pre>
+for day in range(1, 3):
+    for meal in range(1, 3):
+        print("Day", day, "meal", meal)
+    print("End of day", day)</pre
+          >
+          <p>
+            Moving the line back four spaces puts it in the outer loop, after
+            the inner loop has finished all its meals.
+          </p>
+          <span class="py-308-lesson-ref"
+            >📖 Review in lesson: Section 7 (Lines before and after the inner
+            loop) &amp; Section 11 (Common mistakes)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q12 -->
+  <article class="py-308-question-card">
+    <div class="py-308-q-top">
+      <span class="py-308-q-badge">Question 12</span
+      ><span class="py-308-q-topic">Find the seat</span>
+    </div>
+    <p class="py-308-q-prompt">
+      A cinema has <strong>3 rows</strong> with <strong>3 seats</strong> each.
+      Use a nested loop to find <strong>row 2, seat 3</strong>, and print
+      <code>Found row 2 seat 3</code> when you reach it. Nothing else should be
+      printed.
+    </p>
+    <div class="py-308-expected-box">
+      <span class="py-308-expected-label">Expected Output</span
+      ><span class="py-308-expected-output">Found row 2 seat 3</span>
+    </div>
+    <div class="py-308-help-actions">
+      <details class="py-308-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-308-drawer-content">
+          Inside the inner loop, one <code>if</code> needs to ask
+          <strong>two</strong> questions at once: is the row 2, <em>and</em> is
+          the seat 3? Which word joins them?
+        </div>
+      </details>
+      <details class="py-308-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-308-drawer-content">
+          <pre>
+for row in range(1, 4):
+    for seat in range(1, 4):
+        if row == 2 and seat == 3:
+            print("Found row 2 seat 3")</pre
+          >
+          <p>
+            Out of 9 rounds, only one has both <code>row == 2</code> and
+            <code>seat == 3</code>, so only one line is printed.
+          </p>
+          <span class="py-308-lesson-ref"
+            >📖 Review in lesson: Section 9 (Using if inside nested loops)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q13 -->
+  <article class="py-308-question-card">
+    <div class="py-308-q-top">
+      <span class="py-308-q-badge">Question 13</span
+      ><span class="py-308-q-topic">The timetable</span>
+    </div>
+    <p class="py-308-q-prompt">
+      A school has <strong>2 days</strong> and <strong>3 lessons</strong> each
+      day. Print one line per day: <code>Day</code>, its number and a colon,
+      followed by every lesson on the <strong>same line</strong>. Match the
+      output exactly.
+    </p>
+    <div class="py-308-expected-box">
+      <span class="py-308-expected-label">Expected Output</span
+      ><span class="py-308-expected-output"
+        >Day 1: lesson 1 lesson 2 lesson 3<br />Day 2: lesson 1 lesson 2 lesson
+        3</span
+      >
+    </div>
+    <div class="py-308-help-actions">
+      <details class="py-308-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-308-drawer-content">
+          First print the day with <code>end=": "</code>, so the lessons
+          continue on the same line. In the inner loop, print each lesson with
+          <code>end=" "</code>. After the inner loop, an empty
+          <code>print()</code> (indented once) moves to the next line.
+        </div>
+      </details>
+      <details class="py-308-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-308-drawer-content">
+          <pre>
+for day in range(1, 3):
+    print("Day", day, end=": ")
+    for lesson in range(1, 4):
+        print("lesson", lesson, end=" ")
+    print()</pre
+          >
+          <p>
+            The day part runs once per day (outer loop). The lessons run three
+            times per day (inner loop). The empty <code>print()</code> runs once
+            per day, after the lessons, to finish the line.
+          </p>
+          <span class="py-308-lesson-ref"
+            >📖 Review in lesson: Section 7 (Lines before and after the inner
+            loop)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q14 -->
+  <article class="py-308-question-card">
+    <div class="py-308-q-top">
+      <span class="py-308-q-badge">Question 14</span
+      ><span class="py-308-q-topic">Count the late laps</span>
+    </div>
+    <p class="py-308-q-prompt">
+      There are <strong>3 rides</strong>, each with <strong>4 laps</strong>.
+      Count how many rounds have a lap number of <strong>3 or more</strong>, and
+      print the count exactly as shown.
+    </p>
+    <div class="py-308-expected-box">
+      <span class="py-308-expected-label">Expected Output</span
+      ><span class="py-308-expected-output">Count: 6</span>
+    </div>
+    <div class="py-308-help-actions">
+      <details class="py-308-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-308-drawer-content">
+          The counter starts at 0 before both loops. Inside the inner loop, an
+          <code>if</code> asks whether <code>lap</code> is 3 or more. Think
+          about it: which laps pass, and how many rides are there?
+        </div>
+      </details>
+      <details class="py-308-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-308-drawer-content">
+          <pre>
+count = 0
+for ride in range(1, 4):
+    for lap in range(1, 5):
+        if lap &gt;= 3:
+            count = count + 1
+print("Count:", count)</pre
+          >
+          <p>
+            Laps 3 and 4 pass the test on each of the 3 rides, so the counter
+            ends at 2 × 3 = 6.
+          </p>
+          <span class="py-308-lesson-ref"
+            >📖 Review in lesson: Section 8 (Counting) &amp; Section 9 (Using if
+            inside nested loops)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q15 -->
+  <article class="py-308-question-card">
+    <div class="py-308-q-top">
+      <span class="py-308-q-badge">Question 15</span
+      ><span class="py-308-q-topic">The whole park</span>
+    </div>
+    <p class="py-308-q-prompt">
+      There are <strong>3 days</strong>. For each day, print
+      <code>Day</code> and its number. Then run up to <strong>4 laps</strong>:
+      if the lap is 3, <strong>stop the laps for that day</strong>, otherwise
+      print the lap (indented by two spaces) and add 1 to a counter. After the
+      laps, print <code>End of day</code> and its number. At the very end, print
+      the total number of laps, exactly as shown.
+    </p>
+    <div class="py-308-expected-box">
+      <span class="py-308-expected-label">Expected Output</span
+      ><span class="py-308-expected-output"
+        >Day 1<br />&nbsp;&nbsp;lap 1<br />&nbsp;&nbsp;lap 2<br />End of day
+        1<br />Day 2<br />&nbsp;&nbsp;lap 1<br />&nbsp;&nbsp;lap 2<br />End of
+        day 2<br />Day 3<br />&nbsp;&nbsp;lap 1<br />&nbsp;&nbsp;lap 2<br />End
+        of day 3<br />Laps done: 6</span
+      >
+    </div>
+    <div class="py-308-help-actions">
+      <details class="py-308-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-308-drawer-content">
+          Work out the layers first. <strong>Before both loops:</strong> the
+          counter. <strong>Outer loop:</strong> the Day line, the inner loop,
+          and the End of day line. <strong>Inner loop:</strong> the if / break,
+          then the lap line and the counter.
+        </div>
+      </details>
+      <details class="py-308-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-308-drawer-content">
+          <pre>
+count = 0
+for day in range(1, 4):
+    print("Day", day)
+    for lap in range(1, 5):
+        if lap == 3:
+            break
+        print("  lap", lap)
+        count = count + 1
+    print("End of day", day)
+print("Laps done:", count)</pre
+          >
+          <p>
+            Each day runs laps 1 and 2, and <code>break</code> stops the inner
+            loop at lap 3. The outer loop then prints End of day and moves on.
+            That is 2 laps × 3 days = 6.
+          </p>
+          <span class="py-308-lesson-ref"
+            >📖 Review in lesson: Sections 7, 8, 9 &amp; 10 (lines around,
+            counting, if, break)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+</main>
