@@ -1,0 +1,967 @@
+<style>
+  .py-306-practice-container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 1rem 0 4rem;
+    font-family:
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      sans-serif;
+    color: #e2e8f0;
+  }
+  .py-306-practice-header {
+    background: linear-gradient(
+      135deg,
+      rgba(56, 189, 248, 0.12),
+      rgba(16, 185, 129, 0.08)
+    );
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 16px;
+    padding: 1.75rem 2rem;
+    margin-bottom: 2.25rem;
+  }
+  .py-306-practice-header h1 {
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: #f8fafc;
+    margin: 0 0 0.75rem 0;
+    letter-spacing: -0.02em;
+  }
+  .py-306-practice-rule {
+    background: rgba(245, 158, 11, 0.12);
+    border-left: 4px solid #f59e0b;
+    padding: 0.85rem 1.15rem;
+    border-radius: 0 10px 10px 0;
+    font-size: 1.05rem;
+    color: #fef3c7;
+    margin: 0;
+  }
+  .py-306-practice-rule code {
+    background: rgba(0, 0, 0, 0.35);
+    padding: 0.15rem 0.45rem;
+    border-radius: 6px;
+    color: #fcd34d;
+    font-weight: 600;
+  }
+  .py-306-question-card {
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    border-left: 5px solid #38bdf8;
+    border-radius: 14px;
+    padding: 1.75rem 2rem;
+    margin-bottom: 1.75rem;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+    transition:
+      transform 0.18s ease,
+      border-color 0.18s ease,
+      box-shadow 0.18s ease;
+  }
+  .py-306-question-card:hover {
+    border-color: #334155;
+    border-left-color: #7dd3fc;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px -5px rgba(0, 0, 0, 0.55);
+  }
+  .py-306-q-top {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 0.9rem;
+  }
+  .py-306-q-badge {
+    background: rgba(56, 189, 248, 0.16);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    font-size: 0.85rem;
+    font-weight: 800;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .py-306-q-topic {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #94a3b8;
+  }
+  .py-306-q-prompt {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.6;
+    color: #f8fafc;
+    margin: 0 0 1.15rem 0;
+  }
+  .py-306-q-prompt code {
+    background: #1e293b;
+    color: #7dd3fc;
+    padding: 0.2rem 0.5rem;
+    border-radius: 6px;
+    font-size: 1.1rem;
+    border: 1px solid #334155;
+  }
+  .py-306-prompt-code {
+    background: #020617;
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+    padding: 0.9rem 1.1rem;
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: #f8fafc;
+    overflow-x: auto;
+    margin: 0.85rem 0 0 0;
+  }
+  .py-306-expected-box {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    background: #020617;
+    border: 1px dashed #334155;
+    border-radius: 10px;
+    padding: 0.85rem 1.15rem;
+    margin-bottom: 1.35rem;
+  }
+  .py-306-expected-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #64748b;
+  }
+  .py-306-expected-output {
+    font-family:
+      ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #34d399;
+    background: rgba(16, 185, 129, 0.1);
+    padding: 0.25rem 0.65rem;
+    border-radius: 6px;
+  }
+  .py-306-help-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  details.py-306-clue-box,
+  details.py-306-answer-box {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #1e293b;
+    background: rgba(15, 23, 42, 0.6);
+  }
+  details.py-306-clue-box summary,
+  details.py-306-answer-box summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.8rem 1.1rem;
+    font-size: 0.98rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+    transition: background 0.15s ease;
+  }
+  details.py-306-clue-box summary::-webkit-details-marker,
+  details.py-306-answer-box summary::-webkit-details-marker {
+    display: none;
+  }
+  details.py-306-clue-box summary {
+    color: #fbbf24;
+    background: rgba(245, 158, 11, 0.08);
+  }
+  details.py-306-clue-box summary:hover {
+    background: rgba(245, 158, 11, 0.15);
+  }
+  details.py-306-answer-box summary {
+    color: #34d399;
+    background: rgba(16, 185, 129, 0.08);
+  }
+  details.py-306-answer-box summary:hover {
+    background: rgba(16, 185, 129, 0.15);
+  }
+  details.py-306-clue-box summary::after,
+  details.py-306-answer-box summary::after {
+    content: "Click to reveal";
+    font-size: 0.8rem;
+    font-weight: 500;
+    opacity: 0.75;
+  }
+  details.py-306-clue-box[open] summary::after,
+  details.py-306-answer-box[open] summary::after {
+    content: "Hide";
+  }
+  .py-306-drawer-content {
+    padding: 1.1rem 1.25rem;
+    border-top: 1px solid #1e293b;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #cbd5e1;
+    background: #090d16;
+  }
+  .py-306-drawer-content pre {
+    background: #020617;
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+    padding: 0.9rem 1.1rem;
+    font-size: 1.05rem;
+    color: #f8fafc;
+    overflow-x: auto;
+    margin: 0 0 0.85rem 0;
+  }
+  .py-306-drawer-content code {
+    background: #1e293b;
+    color: #e2e8f0;
+    padding: 0.15rem 0.4rem;
+    border-radius: 5px;
+    font-size: 0.95rem;
+  }
+  .py-306-lesson-ref {
+    display: inline-block;
+    margin-top: 0.35rem;
+    font-size: 0.9rem;
+    color: #93c5fd;
+    background: rgba(59, 130, 246, 0.12);
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    padding: 0.3rem 0.7rem;
+    border-radius: 6px;
+  }
+</style>
+<main class="py-306-practice-container">
+  <header class="py-306-practice-header">
+    <h1>Practice: Lists</h1>
+    <p class="py-306-practice-rule">
+      <span
+        ><strong>Rule:</strong> Use only lists, indexes, slices, the list
+        methods, <code>len()</code>, <code>max()</code>, <code>min()</code>,
+        <code>sum()</code>, <code>sorted()</code>, <code>in</code>, and
+        <code>if / else</code> where the question says so. No loops and no
+        <code>input()</code>. You <strong>MUST</strong> print
+        <strong>EXACTLY</strong> what each question asks for. The questions get
+        trickier as you go, so think before you type!</span
+      >
+    </p>
+  </header>
+
+  <!-- Q1 -->
+  <article class="py-306-question-card">
+    <div class="py-306-q-top">
+      <span class="py-306-q-badge">Question 01</span
+      ><span class="py-306-q-topic">Your first list</span>
+    </div>
+    <p class="py-306-q-prompt">
+      Create a list called <code>rides</code> holding <code>"Rocket"</code>,
+      <code>"Coaster"</code> and <code>"Slide"</code>. Print the list, and then,
+      on the next line, print how many values it holds.
+    </p>
+    <div class="py-306-expected-box">
+      <span class="py-306-expected-label">Expected Output</span
+      ><span class="py-306-expected-output"
+        >['Rocket', 'Coaster', 'Slide']<br />3</span
+      >
+    </div>
+    <div class="py-306-help-actions">
+      <details class="py-306-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-306-drawer-content">
+          Square brackets, with the values separated by commas. The function
+          that counts the values is <code>len()</code>.
+        </div>
+      </details>
+      <details class="py-306-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-306-drawer-content">
+          <pre>
+rides = ["Rocket", "Coaster", "Slide"]
+print(rides)
+print(len(rides))</pre
+          >
+          <p>
+            Printing a list shows it with square brackets and quotes around
+            text. <code>len(rides)</code> counts the values.
+          </p>
+          <span class="py-306-lesson-ref"
+            >📖 Review in lesson: Section 2 (Creating lists)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q2 -->
+  <article class="py-306-question-card">
+    <div class="py-306-q-top">
+      <span class="py-306-q-badge">Question 02</span
+      ><span class="py-306-q-topic">First and last</span>
+    </div>
+    <p class="py-306-q-prompt">
+      Create <code>scores = [80, 95, 70, 88, 60]</code>. Print the
+      <strong>first</strong> score and the <strong>last</strong> score on one
+      line, separated by a space. Use indexes, and do not use
+      <code>len()</code>.
+    </p>
+    <div class="py-306-expected-box">
+      <span class="py-306-expected-label">Expected Output</span
+      ><span class="py-306-expected-output">80 60</span>
+    </div>
+    <div class="py-306-help-actions">
+      <details class="py-306-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-306-drawer-content">
+          Indexes start at 0. Is there a way to reach the last value without
+          knowing how long the list is? Think about
+          <strong>negative</strong> indexes.
+        </div>
+      </details>
+      <details class="py-306-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-306-drawer-content">
+          <pre>
+scores = [80, 95, 70, 88, 60]
+print(scores[0], scores[-1])</pre
+          >
+          <p>
+            <code>scores[0]</code> is the first value, and
+            <code>scores[-1]</code> is the last one, whatever the length is.
+          </p>
+          <span class="py-306-lesson-ref"
+            >📖 Review in lesson: Section 3 (Indexing)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q3 -->
+  <article class="py-306-question-card">
+    <div class="py-306-q-top">
+      <span class="py-306-q-badge">Question 03</span
+      ><span class="py-306-q-topic">Swap a value</span>
+    </div>
+    <p class="py-306-q-prompt">
+      Create <code>rides = ["Rocket", "Coaster", "Slide"]</code>. Replace
+      <code>"Coaster"</code> with <code>"Mega Coaster"</code> by using its
+      index, then print the list.
+    </p>
+    <div class="py-306-expected-box">
+      <span class="py-306-expected-label">Expected Output</span
+      ><span class="py-306-expected-output"
+        >['Rocket', 'Mega Coaster', 'Slide']</span
+      >
+    </div>
+    <div class="py-306-help-actions">
+      <details class="py-306-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-306-drawer-content">
+          Lists are changeable, so you can assign a new value to a position,
+          like <code>rides[?] = ...</code>. Which index is Coaster at?
+        </div>
+      </details>
+      <details class="py-306-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-306-drawer-content">
+          <pre>
+rides = ["Rocket", "Coaster", "Slide"]
+rides[1] = "Mega Coaster"
+print(rides)</pre
+          >
+          <p>
+            Coaster sits at index 1 (Rocket is 0). Assigning to that index
+            replaces the value in place.
+          </p>
+          <span class="py-306-lesson-ref"
+            >📖 Review in lesson: Section 4 (Lists are changeable)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q4 -->
+  <article class="py-306-question-card">
+    <div class="py-306-q-top">
+      <span class="py-306-q-badge">Question 04</span
+      ><span class="py-306-q-topic">Joining the line</span>
+    </div>
+    <p class="py-306-q-prompt">
+      Create <code>queue = ["Ana", "Ben"]</code>. Add <code>"Cara"</code> to the
+      <strong>end</strong> and print the list. On the next line, print whether
+      <code>"Cara"</code> is in the queue.
+    </p>
+    <div class="py-306-expected-box">
+      <span class="py-306-expected-label">Expected Output</span
+      ><span class="py-306-expected-output"
+        >['Ana', 'Ben', 'Cara']<br />True</span
+      >
+    </div>
+    <div class="py-306-help-actions">
+      <details class="py-306-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-306-drawer-content">
+          One method adds a value at the end. The word <code>in</code> asks “is
+          it in the list?” and answers <code>True</code> or <code>False</code>.
+        </div>
+      </details>
+      <details class="py-306-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-306-drawer-content">
+          <pre>
+queue = ["Ana", "Ben"]
+queue.append("Cara")
+print(queue)
+print("Cara" in queue)</pre
+          >
+          <p>
+            <code>append</code> changes the list itself. Notice that you do
+            <em>not</em> write <code>queue = queue.append(...)</code>.
+          </p>
+          <span class="py-306-lesson-ref"
+            >📖 Review in lesson: Section 6 (Checking) &amp; Section 7 (Adding
+            values)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q5 -->
+  <article class="py-306-question-card">
+    <div class="py-306-q-top">
+      <span class="py-306-q-badge">Question 05</span
+      ><span class="py-306-q-topic">Read from a table</span>
+    </div>
+    <p class="py-306-q-prompt">
+      Create <code>grid = [[1, 2, 3], [4, 5, 6]]</code>. Print the number
+      <code>6</code> and then the number <code>1</code> on one line, using
+      <strong>two indexes</strong> for each.
+    </p>
+    <div class="py-306-expected-box">
+      <span class="py-306-expected-label">Expected Output</span
+      ><span class="py-306-expected-output">6 1</span>
+    </div>
+    <div class="py-306-help-actions">
+      <details class="py-306-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-306-drawer-content">
+          The first index picks the row, and the second picks the value inside
+          that row. Which row is the 6 in, and at which position?
+        </div>
+      </details>
+      <details class="py-306-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-306-drawer-content">
+          <pre>
+grid = [[1, 2, 3], [4, 5, 6]]
+print(grid[1][2], grid[0][0])</pre
+          >
+          <p>
+            <code>grid[1]</code> is the row <code>[4, 5, 6]</code>, and
+            <code>[2]</code> picks its third value, 6.
+            <code>grid[0][0]</code> is the first value of the first row.
+          </p>
+          <span class="py-306-lesson-ref"
+            >📖 Review in lesson: Section 12 (Lists inside lists)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q6 -->
+  <article class="py-306-question-card">
+    <div class="py-306-q-top">
+      <span class="py-306-q-badge">Question 06</span
+      ><span class="py-306-q-topic">A slice from the middle</span>
+    </div>
+    <p class="py-306-q-prompt">
+      Create <code>nums = [10, 20, 30, 40, 50, 60]</code>. Print only the
+      <strong>middle four</strong> values, <code>20 30 40 50</code>, as a list,
+      using a slice.
+    </p>
+    <div class="py-306-expected-box">
+      <span class="py-306-expected-label">Expected Output</span
+      ><span class="py-306-expected-output">[20, 30, 40, 50]</span>
+    </div>
+    <div class="py-306-help-actions">
+      <details class="py-306-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-306-drawer-content">
+          A slice is <code>[start:stop]</code>, and the stop is the fence that
+          is never included. Which index is 20 at, and which is the first value
+          you do <em>not</em> want?
+        </div>
+      </details>
+      <details class="py-306-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-306-drawer-content">
+          <pre>
+nums = [10, 20, 30, 40, 50, 60]
+print(nums[1:5])</pre
+          >
+          <p>
+            Start at index 1 (the 20) and stop before index 5 (the 60). A slice
+            always gives a <em>new</em> list.
+          </p>
+          <span class="py-306-lesson-ref"
+            >📖 Review in lesson: Section 5 (Slicing)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q7 -->
+  <article class="py-306-question-card">
+    <div class="py-306-q-top">
+      <span class="py-306-q-badge">Question 07</span
+      ><span class="py-306-q-topic">Reverse, but keep the original</span>
+    </div>
+    <p class="py-306-q-prompt">
+      Create <code>nums = [10, 20, 30, 40, 50, 60]</code>. On the first line,
+      print the list in <strong>reverse order</strong>. On the second line,
+      print the original list, which must be <strong>unchanged</strong>. Do not
+      use the <code>reverse()</code> method.
+    </p>
+    <div class="py-306-expected-box">
+      <span class="py-306-expected-label">Expected Output</span
+      ><span class="py-306-expected-output"
+        >[60, 50, 40, 30, 20, 10]<br />[10, 20, 30, 40, 50, 60]</span
+      >
+    </div>
+    <div class="py-306-help-actions">
+      <details class="py-306-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-306-drawer-content">
+          A slice with a step of <code>-1</code> walks backwards through the
+          list and gives back a <em>new</em> list.
+        </div>
+      </details>
+      <details class="py-306-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-306-drawer-content">
+          <pre>
+nums = [10, 20, 30, 40, 50, 60]
+print(nums[::-1])
+print(nums)</pre
+          >
+          <p>
+            <code>nums[::-1]</code> builds a reversed copy, so
+            <code>nums</code> itself is untouched. The
+            <code>reverse()</code> method would have changed it.
+          </p>
+          <span class="py-306-lesson-ref"
+            >📖 Review in lesson: Section 5 (Slicing) &amp; Section 10
+            (Ordering)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q8 -->
+  <article class="py-306-question-card">
+    <div class="py-306-q-top">
+      <span class="py-306-q-badge">Question 08</span
+      ><span class="py-306-q-topic">The VIP and the queue</span>
+    </div>
+    <p class="py-306-q-prompt">
+      Create <code>queue = ["Ana", "Ben", "Cara"]</code>. A
+      <code>"VIP"</code> joins and takes <strong>position 1</strong> (right
+      after Ana). Then the person at the <strong>front</strong> is served. Print
+      the name of the person served, and on the next line print the queue that
+      remains.
+    </p>
+    <div class="py-306-expected-box">
+      <span class="py-306-expected-label">Expected Output</span
+      ><span class="py-306-expected-output"
+        >Ana<br />['VIP', 'Ben', 'Cara']</span
+      >
+    </div>
+    <div class="py-306-help-actions">
+      <details class="py-306-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-306-drawer-content">
+          One method adds a value at a chosen position. Another removes by
+          position <em>and hands the value back</em>, so you can print who was
+          served.
+        </div>
+      </details>
+      <details class="py-306-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-306-drawer-content">
+          <pre>
+queue = ["Ana", "Ben", "Cara"]
+queue.insert(1, "VIP")
+served = queue.pop(0)
+print(served)
+print(queue)</pre
+          >
+          <p>
+            After <code>insert(1, "VIP")</code> the queue is
+            <code>["Ana", "VIP", "Ben", "Cara"]</code>.
+            <code>pop(0)</code> removes Ana and gives her name back, leaving
+            <code>["VIP", "Ben", "Cara"]</code>.
+          </p>
+          <span class="py-306-lesson-ref"
+            >📖 Review in lesson: Section 7 (Adding values) &amp; Section 8
+            (Removing values)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q9 -->
+  <article class="py-306-question-card">
+    <div class="py-306-q-top">
+      <span class="py-306-q-badge">Question 09</span
+      ><span class="py-306-q-topic">Merging two teams</span>
+    </div>
+    <p class="py-306-q-prompt">
+      Create <code>team1 = ["Ana", "Ben"]</code> and
+      <code>team2 = ["Cara", "Dan"]</code>. Add <strong>all</strong> of team 2
+      into team 1, so that team 1 becomes one flat list of four names, and print
+      <code>team1</code>.
+    </p>
+    <div class="py-306-expected-box">
+      <span class="py-306-expected-label">Expected Output</span
+      ><span class="py-306-expected-output">['Ana', 'Ben', 'Cara', 'Dan']</span>
+    </div>
+    <div class="py-306-help-actions">
+      <details class="py-306-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-306-drawer-content">
+          If you use <code>append</code> with a whole list, it gets added as
+          <em>one</em> item inside the list. Which method adds every value, one
+          by one?
+        </div>
+      </details>
+      <details class="py-306-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-306-drawer-content">
+          <pre>
+team1 = ["Ana", "Ben"]
+team2 = ["Cara", "Dan"]
+team1.extend(team2)
+print(team1)</pre
+          >
+          <p>
+            <code>extend</code> adds each value of
+            <code>team2</code> separately. <code>append(team2)</code> would have
+            produced <code>['Ana', 'Ben', ['Cara', 'Dan']]</code>.
+          </p>
+          <span class="py-306-lesson-ref"
+            >📖 Review in lesson: Section 7 (Adding values) &amp; Section 15
+            (Common mistakes)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q10 -->
+  <article class="py-306-question-card">
+    <div class="py-306-q-top">
+      <span class="py-306-q-badge">Question 10</span
+      ><span class="py-306-q-topic">Score statistics</span>
+    </div>
+    <p class="py-306-q-prompt">
+      Create <code>scores = [80, 95, 65, 100]</code>. On the first line, print
+      the <strong>highest</strong> score, the <strong>lowest</strong> score and
+      the <strong>total</strong>, separated by spaces. On the second line, print
+      the <strong>average</strong>.
+    </p>
+    <div class="py-306-expected-box">
+      <span class="py-306-expected-label">Expected Output</span
+      ><span class="py-306-expected-output">100 65 340<br />85.0</span>
+    </div>
+    <div class="py-306-help-actions">
+      <details class="py-306-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-306-drawer-content">
+          Three ready-made functions give the biggest, the smallest and the
+          total. The average is the total divided by how many values there are.
+        </div>
+      </details>
+      <details class="py-306-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-306-drawer-content">
+          <pre>
+scores = [80, 95, 65, 100]
+print(max(scores), min(scores), sum(scores))
+print(sum(scores) / len(scores))</pre
+          >
+          <p>
+            <code>max</code>, <code>min</code> and <code>sum</code> work on the
+            whole list. The average is <code>340 / 4</code>, and
+            <code>/</code> gives a decimal, so <code>85.0</code>.
+          </p>
+          <span class="py-306-lesson-ref"
+            >📖 Review in lesson: Section 6 (Checking a list)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q11 -->
+  <article class="py-306-question-card">
+    <div class="py-306-q-top">
+      <span class="py-306-q-badge">Question 11</span
+      ><span class="py-306-q-topic">The sort that wipes the list</span>
+    </div>
+    <div class="py-306-q-prompt">
+      This program should print <code>[10, 20, 30]</code>, but it prints
+      <code>None</code>. Fix it by changing <strong>one line</strong>.
+      <pre class="py-306-prompt-code">
+nums = [30, 10, 20]
+nums = nums.sort()
+print(nums)</pre
+      >
+    </div>
+    <div class="py-306-expected-box">
+      <span class="py-306-expected-label">Expected Output</span
+      ><span class="py-306-expected-output">[10, 20, 30]</span>
+    </div>
+    <div class="py-306-help-actions">
+      <details class="py-306-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-306-drawer-content">
+          Methods that change a list in place, like <code>sort()</code>, give
+          back <code>None</code>. What happens when you save that result into
+          the same variable?
+        </div>
+      </details>
+      <details class="py-306-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-306-drawer-content">
+          <pre>
+nums = [30, 10, 20]
+nums.sort()
+print(nums)</pre
+          >
+          <p>
+            <code>sort()</code> already changes the list, so just call it
+            without saving the result. Saving it replaced <code>nums</code> with
+            <code>None</code>.
+          </p>
+          <span class="py-306-lesson-ref"
+            >📖 Review in lesson: Section 10 (Ordering) &amp; Section 15 (Common
+            mistakes)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q12 -->
+  <article class="py-306-question-card">
+    <div class="py-306-q-top">
+      <span class="py-306-q-badge">Question 12</span
+      ><span class="py-306-q-topic">Highest first, original kept</span>
+    </div>
+    <p class="py-306-q-prompt">
+      Create <code>scores = [80, 95, 65]</code>. On the first line, print the
+      scores sorted from <strong>highest to lowest</strong>. On the second line,
+      print <code>scores</code> in its <strong>original order</strong>. Do not
+      use the <code>sort()</code> method.
+    </p>
+    <div class="py-306-expected-box">
+      <span class="py-306-expected-label">Expected Output</span
+      ><span class="py-306-expected-output"
+        >[95, 80, 65]<br />[80, 95, 65]</span
+      >
+    </div>
+    <div class="py-306-help-actions">
+      <details class="py-306-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-306-drawer-content">
+          Which one makes a sorted <em>copy</em> and leaves the original alone?
+          It takes the same <code>reverse=True</code> option as the method.
+        </div>
+      </details>
+      <details class="py-306-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-306-drawer-content">
+          <pre>
+scores = [80, 95, 65]
+print(sorted(scores, reverse=True))
+print(scores)</pre
+          >
+          <p>
+            <code>sorted()</code> returns a new list, so
+            <code>scores</code> keeps its original order.
+            <code>sort()</code> would have rearranged it.
+          </p>
+          <span class="py-306-lesson-ref"
+            >📖 Review in lesson: Section 10 (Ordering)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q13 -->
+  <article class="py-306-question-card">
+    <div class="py-306-q-top">
+      <span class="py-306-q-badge">Question 13</span
+      ><span class="py-306-q-topic">Two names, one list</span>
+    </div>
+    <div class="py-306-q-prompt">
+      Here, <code>a</code> should stay <code>[1, 2, 3]</code> while only
+      <code>b</code> gets the extra 4. But both lines print
+      <code>[1, 2, 3, 4]</code>. Fix it so the output is as shown. Change
+      <strong>one line</strong>.
+      <pre class="py-306-prompt-code">
+a = [1, 2, 3]
+b = a
+b.append(4)
+print(a)
+print(b)</pre
+      >
+    </div>
+    <div class="py-306-expected-box">
+      <span class="py-306-expected-label">Expected Output</span
+      ><span class="py-306-expected-output">[1, 2, 3]<br />[1, 2, 3, 4]</span>
+    </div>
+    <div class="py-306-help-actions">
+      <details class="py-306-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-306-drawer-content">
+          <code>b = a</code> doesn’t make a new list. It gives the
+          <em>same</em> list a second name. What makes an independent copy?
+        </div>
+      </details>
+      <details class="py-306-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-306-drawer-content">
+          <pre>
+a = [1, 2, 3]
+b = a.copy()
+b.append(4)
+print(a)
+print(b)</pre
+          >
+          <p>
+            <code>a.copy()</code> builds a separate list, so appending to
+            <code>b</code> leaves <code>a</code> alone. <code>a[:]</code> or
+            <code>list(a)</code> would work too.
+          </p>
+          <span class="py-306-lesson-ref"
+            >📖 Review in lesson: Section 11 (Copying: one list, two
+            names)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q14 -->
+  <article class="py-306-question-card">
+    <div class="py-306-q-top">
+      <span class="py-306-q-badge">Question 14</span
+      ><span class="py-306-q-topic">Count, find, remove</span>
+    </div>
+    <p class="py-306-q-prompt">
+      Create <code>letters = ["a", "b", "c", "b"]</code>. On the first line,
+      print how many times <code>"b"</code> appears. On the second line, print
+      the <strong>position</strong> of the first <code>"b"</code>. Then remove
+      the first <code>"b"</code> and print the list on the third line.
+    </p>
+    <div class="py-306-expected-box">
+      <span class="py-306-expected-label">Expected Output</span
+      ><span class="py-306-expected-output">2<br />1<br />['a', 'c', 'b']</span>
+    </div>
+    <div class="py-306-help-actions">
+      <details class="py-306-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-306-drawer-content">
+          There is a method for “how many”, a method for “where”, and a method
+          that removes by <em>value</em>. Remember that the last one only
+          removes the first match.
+        </div>
+      </details>
+      <details class="py-306-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-306-drawer-content">
+          <pre>
+letters = ["a", "b", "c", "b"]
+print(letters.count("b"))
+print(letters.index("b"))
+letters.remove("b")
+print(letters)</pre
+          >
+          <p>
+            <code>count</code> gives 2, <code>index</code> gives 1 (the first
+            match), and <code>remove("b")</code> deletes only the first
+            <code>"b"</code>, so the second one stays.
+          </p>
+          <span class="py-306-lesson-ref"
+            >📖 Review in lesson: Section 8 (Removing values) &amp; Section 9
+            (Searching)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q15 -->
+  <article class="py-306-question-card">
+    <div class="py-306-q-top">
+      <span class="py-306-q-badge">Question 15</span
+      ><span class="py-306-q-topic">The park queue</span>
+    </div>
+    <p class="py-306-q-prompt">
+      Start with an <strong>empty</strong> list called <code>queue</code>. Add
+      <code>"Ana"</code>, <code>"Ben"</code> and <code>"Cara"</code> to the end,
+      in that order. Then <code>"Zoe"</code> jumps to the very front. Serve the
+      first person and print <code>Served:</code> followed by their name. Then,
+      using an <code>if / else</code>, print <code>Waiting:</code> followed by
+      the queue if it has anyone in it, otherwise <code>Nobody waiting</code>.
+      Finally, empty the queue and do the same check again.
+    </p>
+    <div class="py-306-expected-box">
+      <span class="py-306-expected-label">Expected Output</span
+      ><span class="py-306-expected-output"
+        >Served: Zoe<br />Waiting: ['Ana', 'Ben', 'Cara']<br />Nobody
+        waiting</span
+      >
+    </div>
+    <div class="py-306-help-actions">
+      <details class="py-306-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-306-drawer-content">
+          This uses <code>append</code>, <code>insert</code>,
+          <code>pop</code> and <code>clear</code>. An empty list counts as
+          <code>False</code> in an <code>if</code>, so <code>if queue:</code> is
+          enough. You will write the <code>if / else</code> twice.
+        </div>
+      </details>
+      <details class="py-306-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-306-drawer-content">
+          <pre>
+queue = []
+queue.append("Ana")
+queue.append("Ben")
+queue.append("Cara")
+queue.insert(0, "Zoe")
+served = queue.pop(0)
+print("Served:", served)
+if queue:
+    print("Waiting:", queue)
+else:
+    print("Nobody waiting")
+queue.clear()
+if queue:
+    print("Waiting:", queue)
+else:
+    print("Nobody waiting")</pre
+          >
+          <p>
+            After the three appends and the insert, the queue is
+            <code>["Zoe", "Ana", "Ben", "Cara"]</code>.
+            <code>pop(0)</code> serves Zoe. The queue still has people, so the
+            first check prints it. After <code>clear()</code> the list is empty,
+            so the second check takes the <code>else</code>.
+          </p>
+          <span class="py-306-lesson-ref"
+            >📖 Review in lesson: Sections 6, 7 &amp; 8 (in, adding,
+            removing)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+</main>

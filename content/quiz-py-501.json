@@ -1,0 +1,330 @@
+{
+  "title": "Lists Quiz",
+  "questions": [
+    {
+      "id": "e1",
+      "level": "easy",
+      "q": "Which brackets create a list?",
+      "options": [
+        "Square brackets [ ]",
+        "Curly brackets { }",
+        "Round brackets ( )",
+        "Angle brackets < >"
+      ],
+      "answer": 0,
+      "explain": "A list is written with square brackets, with the values separated by commas."
+    },
+    {
+      "id": "e2",
+      "level": "easy",
+      "q": "What does this code print?",
+      "code": "print(len([\"a\", \"b\", \"c\"]))",
+      "options": ["2", "3", "4", "abc"],
+      "answer": 1,
+      "explain": "len() counts the values in the list, and there are three."
+    },
+    {
+      "id": "e3",
+      "level": "easy",
+      "q": "What is the index of the first value in a list?",
+      "options": ["It depends on the list", "1", "-1", "0"],
+      "answer": 3,
+      "explain": "Indexes start at 0, just like range does."
+    },
+    {
+      "id": "e4",
+      "level": "easy",
+      "q": "What does this code print?",
+      "code": "rides = [\"Rocket\", \"Coaster\", \"Slide\"]\nprint(rides[1])",
+      "options": ["Rocket", "Slide", "Coaster", "Error"],
+      "answer": 2,
+      "explain": "Index 0 is Rocket, so index 1 is Coaster."
+    },
+    {
+      "id": "e5",
+      "level": "easy",
+      "q": "What does this code print?",
+      "code": "rides = [\"Rocket\", \"Coaster\", \"Slide\"]\nprint(rides[-1])",
+      "options": ["Rocket", "Slide", "Coaster", "Error"],
+      "answer": 1,
+      "explain": "A negative index counts from the end, so -1 is the last value."
+    },
+    {
+      "id": "e6",
+      "level": "easy",
+      "q": "What does the append method do?",
+      "options": [
+        "Sorts the list",
+        "Adds one value at the start of the list",
+        "Removes the last value",
+        "Adds one value at the end of the list"
+      ],
+      "answer": 3,
+      "explain": "append adds a single value to the end, and changes the list itself."
+    },
+    {
+      "id": "e7",
+      "level": "easy",
+      "q": "What does this code print?",
+      "code": "print(max([4, 9, 2]))",
+      "options": ["2", "4", "9", "15"],
+      "answer": 2,
+      "explain": "max() gives the biggest value in the list."
+    },
+    {
+      "id": "e8",
+      "level": "easy",
+      "q": "Can you change a list after you create it?",
+      "options": [
+        "Yes, you can add, remove and replace values",
+        "No, lists are fixed",
+        "Only by creating a new list",
+        "Only the first value"
+      ],
+      "answer": 0,
+      "explain": "Lists are changeable, which is a big difference from text (strings)."
+    },
+    {
+      "id": "e9",
+      "level": "easy",
+      "q": "What does this code print?",
+      "code": "print(list(range(3)))",
+      "options": ["[1, 2, 3]", "[0, 1, 2]", "[0, 1, 2, 3]", "range(3)"],
+      "answer": 1,
+      "explain": "list(range(3)) turns the numbers that range hands out into a list: 0, 1, 2."
+    },
+    {
+      "id": "e10",
+      "level": "easy",
+      "q": "What does this code print?",
+      "code": "print(\"Ben\" in [\"Ana\", \"Ben\"])",
+      "options": ["Ben", "False", "True", "1"],
+      "answer": 2,
+      "explain": "The in operator asks whether the value is in the list, and answers True or False."
+    },
+    {
+      "id": "m1",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "nums = [10, 20, 30, 40, 50]\nprint(nums[1:4])",
+      "options": [
+        "[20, 30, 40]",
+        "[20, 30, 40, 50]",
+        "[10, 20, 30, 40]",
+        "[30, 40, 50]"
+      ],
+      "answer": 0,
+      "explain": "A slice starts at index 1 and stops before index 4, so the values at indexes 1, 2 and 3."
+    },
+    {
+      "id": "m2",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "nums = [10, 20, 30, 40, 50, 60]\nprint(nums[3:])",
+      "options": ["[10, 20, 30]", "[20, 30, 40]", "[10, 20]", "[40, 50, 60]"],
+      "answer": 3,
+      "explain": "nums[3:] starts at index 3 and carries on to the end."
+    },
+    {
+      "id": "m3",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "queue = [\"Ana\", \"Ben\"]\nqueue.insert(0, \"VIP\")\nprint(queue)",
+      "options": [
+        "['Ana', 'Ben', 'VIP']",
+        "['Ana', 'VIP', 'Ben']",
+        "['VIP', 'Ana', 'Ben']",
+        "['VIP']"
+      ],
+      "answer": 2,
+      "explain": "insert(0, ...) puts the value at position 0 and shifts the others along."
+    },
+    {
+      "id": "m4",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "a = [\"x\"]\na.append([\"y\", \"z\"])\nprint(a)",
+      "options": [
+        "['x', 'y', 'z']",
+        "['x', ['y', 'z']]",
+        "[['x'], ['y', 'z']]",
+        "['y', 'z']"
+      ],
+      "answer": 1,
+      "explain": "append adds the whole list as one single item, so you get a list inside a list. extend would add y and z separately."
+    },
+    {
+      "id": "m5",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "letters = [\"a\", \"b\", \"a\", \"c\"]\nletters.remove(\"a\")\nprint(letters)",
+      "options": [
+        "['b', 'c']",
+        "['b', 'a']",
+        "['a', 'b', 'c']",
+        "['b', 'a', 'c']"
+      ],
+      "answer": 3,
+      "explain": "remove deletes only the first matching value, so the second a stays."
+    },
+    {
+      "id": "m6",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "queue = [\"Ana\", \"Ben\", \"Cara\"]\nserved = queue.pop(0)\nprint(served)",
+      "options": ["Ana", "Ben", "['Ben', 'Cara']", "None"],
+      "answer": 0,
+      "explain": "pop(0) removes the value at position 0 and hands it back, so served is Ana."
+    },
+    {
+      "id": "m7",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "letters = [\"a\", \"b\", \"c\", \"b\"]\nprint(letters.index(\"b\"))",
+      "options": ["2", "1", "3", "b"],
+      "answer": 1,
+      "explain": "index gives the position of the first match. The first b is at index 1."
+    },
+    {
+      "id": "m8",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "letters = [\"a\", \"b\", \"c\", \"b\"]\nprint(letters.count(\"b\"))",
+      "options": ["1", "3", "2", "4"],
+      "answer": 2,
+      "explain": "count tells you how many times the value appears, and b appears twice."
+    },
+    {
+      "id": "m9",
+      "level": "medium",
+      "q": "What does print(scores) show on the last line?",
+      "code": "scores = [80, 95, 65]\nsorted(scores)\nprint(scores)",
+      "options": ["[80, 95, 65]", "[95, 80, 65]", "[65, 80, 95]", "None"],
+      "answer": 0,
+      "explain": "sorted() gives back a new sorted list and leaves the original alone."
+    },
+    {
+      "id": "m10",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "nums = [30, 10, 20]\nnums = nums.sort()\nprint(nums)",
+      "options": ["[10, 20, 30]", "[30, 20, 10]", "[]", "None"],
+      "answer": 3,
+      "explain": "sort() changes the list but returns None. Saving that result replaces the list with None."
+    },
+    {
+      "id": "h1",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "a = [1, 2, 3]\nb = a\nb.append(4)\nprint(a)",
+      "options": ["[1, 2, 3]", "[4]", "[1, 2, 3, 4]", "Error"],
+      "answer": 2,
+      "explain": "b = a gives the same list a second name, so appending through b also changes what a sees."
+    },
+    {
+      "id": "h2",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "a = [1, 2, 3]\nb = a.copy()\nb.append(4)\nprint(a)",
+      "options": ["[1, 2, 3, 4]", "[1, 2, 3]", "[4]", "[1, 2, 3, [4]]"],
+      "answer": 1,
+      "explain": "copy() makes an independent list, so appending to b doesn't affect a."
+    },
+    {
+      "id": "h3",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "nums = [1, 2, 3, 4, 5, 6]\nprint(nums[1:5:2])",
+      "options": ["[1, 3, 5]", "[2, 3, 4, 5]", "[2, 4, 6]", "[2, 4]"],
+      "answer": 3,
+      "explain": "Start at index 1, stop before index 5, step 2: the values at indexes 1 and 3."
+    },
+    {
+      "id": "h4",
+      "level": "hard",
+      "q": "What happens when this code runs?",
+      "code": "rides = [\"Rocket\", \"Coaster\", \"Slide\", \"Carousel\"]\nprint(rides[4])",
+      "options": [
+        "An IndexError stops the program",
+        "It prints None",
+        "It prints Carousel",
+        "It prints an empty list"
+      ],
+      "answer": 0,
+      "explain": "A list of 4 values has indexes 0 to 3, so there is no index 4."
+    },
+    {
+      "id": "h5",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "q = [\"a\", \"b\", \"c\"]\nq.insert(100, \"end\")\nq.insert(-1, \"X\")\nprint(q)",
+      "options": [
+        "['a', 'b', 'X', 'c', 'end']",
+        "['a', 'b', 'c', 'X', 'end']",
+        "['X', 'a', 'b', 'c', 'end']",
+        "['a', 'b', 'c', 'end', 'X']"
+      ],
+      "answer": 1,
+      "explain": "insert(100, ...) is too big, so it just goes to the end. insert(-1, ...) then puts X just before the last value, which is end."
+    },
+    {
+      "id": "h6",
+      "level": "hard",
+      "q": "What happens when this code runs?",
+      "code": "queue = [\"Ana\", \"Ben\"]\nqueue.pop(\"Ben\")",
+      "options": [
+        "It removes Ben",
+        "It removes the last value",
+        "A TypeError, because pop wants a position",
+        "It prints None"
+      ],
+      "answer": 2,
+      "explain": "pop takes a position (a number), not a value. To remove by value, use remove."
+    },
+    {
+      "id": "h7",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "nums = [10, 20, 30, 40, 50]\ndel nums[1:3]\nprint(nums)",
+      "options": ["[10, 40, 50]", "[10, 30, 40, 50]", "[10, 50]", "[20, 30]"],
+      "answer": 0,
+      "explain": "del removes the slice from index 1 up to (but not including) index 3, so 20 and 30 go."
+    },
+    {
+      "id": "h8",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "print(sorted([\"ben\", \"Ana\", \"Cara\"]))",
+      "options": [
+        "['Cara', 'Ana', 'ben']",
+        "['Ana', 'ben', 'Cara']",
+        "['ben', 'Ana', 'Cara']",
+        "['Ana', 'Cara', 'ben']"
+      ],
+      "answer": 3,
+      "explain": "Text sorts alphabetically, but capital letters come before lowercase ones, so ben goes last."
+    },
+    {
+      "id": "h9",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "grid = [[1, 2, 3], [4, 5, 6]]\nprint(grid[1][2])",
+      "options": ["[4, 5, 6]", "5", "6", "3"],
+      "answer": 2,
+      "explain": "grid[1] is the second row, [4, 5, 6], and [2] picks its third value."
+    },
+    {
+      "id": "h10",
+      "level": "hard",
+      "q": "Which statement is TRUE?",
+      "options": [
+        "append returns the updated list",
+        "Methods that change a list usually return None, but pop returns the removed value",
+        "b = a makes an independent copy of a",
+        "remove deletes every matching value"
+      ],
+      "answer": 1,
+      "explain": "Methods like append, sort and remove change the list and return None. pop is the exception. b = a only gives the same list a second name, and remove deletes only the first match."
+    }
+  ]
+}

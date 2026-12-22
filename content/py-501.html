@@ -1,0 +1,1352 @@
+<style>
+  .py-306-lesson {
+    --p-ink: #1d2333;
+    --p-muted: #5a6479;
+    --p-accent: #2f4fd8;
+    --p-line: #d9ddea;
+    --p-code: #ebeef7;
+    --p-str: #1b7a4b;
+    --p-com: #7a8499;
+    --p-kw: #b0307a;
+    --p-out: #1b2133;
+    --p-outink: #dbe4ff;
+    --p-errbg: #fdeeee;
+    --p-err: #a11d1d;
+    --p-okbg: #e8f6ee;
+    --p-ok: #17653d;
+    --p-notebg: #eef1ff;
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 1rem;
+    color: var(--p-ink);
+    font:
+      18px/1.65 system-ui,
+      -apple-system,
+      "Segoe UI",
+      Roboto,
+      sans-serif;
+    box-sizing: border-box;
+  }
+  @media (prefers-color-scheme: dark) {
+    .py-306-lesson {
+      --p-ink: #e6e9f4;
+      --p-muted: #9aa3b8;
+      --p-accent: #8ea2ff;
+      --p-line: #2b3144;
+      --p-code: #1b2030;
+      --p-str: #6fd6a1;
+      --p-com: #7f8aa3;
+      --p-kw: #f08ccb;
+      --p-out: #0a0d16;
+      --p-outink: #cfd9ff;
+      --p-errbg: #2a1719;
+      --p-err: #ff9d9d;
+      --p-okbg: #142a1e;
+      --p-ok: #8fe3b4;
+      --p-notebg: #1a2040;
+    }
+  }
+  .py-306-lesson * {
+    box-sizing: border-box;
+  }
+  .py-306-lesson h1 {
+    font-size: 2.2rem;
+    line-height: 1.15;
+    margin: 0 0 0.6rem;
+  }
+  .py-306-lesson h2 {
+    font-size: 1.5rem;
+    line-height: 1.25;
+    margin: 3rem 0 0.6rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--p-line);
+  }
+  .py-306-lesson .py-306-sub {
+    margin-top: 2rem;
+  }
+  .py-306-lesson p {
+    margin: 0.7rem 0;
+    max-width: 40rem;
+  }
+  .py-306-lesson .py-306-lead {
+    color: var(--p-muted);
+    font-size: 1.1rem;
+  }
+  .py-306-lesson code,
+  .py-306-lesson pre {
+    font-family: ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  .py-306-lesson p code,
+  .py-306-lesson li code,
+  .py-306-lesson td code,
+  .py-306-lesson th code {
+    background: var(--p-code);
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+    font-size: 0.88em;
+  }
+  .py-306-lesson pre {
+    margin: 0.9rem 0;
+    padding: 0.9rem 1rem;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    max-width: 100%;
+  }
+  .py-306-lesson .py-306-code {
+    background: var(--p-code);
+    border-left: 4px solid var(--p-accent);
+  }
+  .py-306-lesson .py-306-out {
+    background: var(--p-out);
+    color: var(--p-outink);
+    margin-top: -0.4rem;
+    border-radius: 0 0 8px 8px;
+  }
+  .py-306-lesson .py-306-out::before {
+    content: "Output";
+    display: block;
+    color: #8b97c4;
+    font-size: 0.75rem;
+    margin-bottom: 0.3rem;
+  }
+  .py-306-lesson .py-306-s {
+    color: var(--p-str);
+  }
+  .py-306-lesson .py-306-c {
+    color: var(--p-com);
+    font-style: italic;
+  }
+  .py-306-lesson .py-306-b {
+    color: var(--p-accent);
+    font-weight: 600;
+  }
+  .py-306-lesson .py-306-k {
+    color: var(--p-kw);
+    font-weight: 600;
+  }
+  .py-306-lesson .py-306-note,
+  .py-306-lesson .py-306-good,
+  .py-306-lesson .py-306-warn {
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    margin: 1rem 0;
+  }
+  .py-306-lesson .py-306-note {
+    background: var(--p-notebg);
+  }
+  .py-306-lesson .py-306-good {
+    background: var(--p-okbg);
+    color: var(--p-ok);
+  }
+  .py-306-lesson .py-306-warn {
+    background: var(--p-errbg);
+    color: var(--p-err);
+  }
+  .py-306-lesson .py-306-note p,
+  .py-306-lesson .py-306-good p,
+  .py-306-lesson .py-306-warn p {
+    margin: 0.2rem 0;
+  }
+  .py-306-lesson .py-306-wrap {
+    overflow-x: auto;
+    margin: 1rem 0;
+  }
+  .py-306-lesson table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.95rem;
+  }
+  .py-306-lesson th,
+  .py-306-lesson td {
+    border-bottom: 1px solid var(--p-line);
+    padding: 0.5rem 0.6rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  .py-306-lesson .py-306-nav {
+    margin: 1.2rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    font-size: 0.95rem;
+  }
+  .py-306-lesson .py-306-nav a {
+    color: var(--p-accent);
+  }
+  .py-306-lesson ul,
+  .py-306-lesson ol {
+    padding-left: 1.3rem;
+  }
+  .py-306-lesson li {
+    margin: 0.3rem 0;
+  }
+
+  .py-306-lesson {
+    --p-on: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    .py-306-lesson {
+      --p-on: #0b1020;
+    }
+  }
+  .py-306-lesson .py-306-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 1rem 0 1.6rem;
+    padding-bottom: 1.1rem;
+  }
+  .py-306-lesson .py-306-cell {
+    position: relative;
+    min-width: 2.5rem;
+    height: 2.5rem;
+    padding: 0 0.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    border: 2px solid var(--p-line);
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-weight: 600;
+    background: var(--p-code);
+    color: var(--p-muted);
+  }
+  .py-306-lesson .py-306-on {
+    background: var(--p-accent);
+    border-color: var(--p-accent);
+    color: var(--p-on);
+  }
+  .py-306-lesson .py-306-wall {
+    background: transparent;
+    border: 2px dashed var(--p-err);
+    color: var(--p-err);
+  }
+  .py-306-lesson .py-306-cell[data-tag]::after {
+    content: attr(data-tag);
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 3px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    white-space: nowrap;
+    color: var(--p-muted);
+  }
+  .py-306-lesson .py-306-wall[data-tag]::after {
+    color: var(--p-err);
+  }
+  .py-306-lesson .py-306-chip {
+    display: inline-block;
+    border: 1px solid var(--p-line);
+    border-radius: 10px;
+    padding: 0.35rem 0.7rem;
+    background: var(--p-notebg);
+    margin: 0.2rem 0.3rem 0.2rem 0;
+    font-size: 0.95rem;
+  }
+  .py-306-lesson .py-306-hid {
+    opacity: 0.6;
+    border-style: dashed;
+    font-style: italic;
+  }
+  .py-306-lesson .py-306-dim {
+    opacity: 0.55;
+    font-style: italic;
+  }
+  .py-306-lesson .py-306-legend {
+    font-size: 0.9rem;
+    color: var(--p-muted);
+    margin: -0.8rem 0 1rem;
+  }
+  .py-306-lesson .py-306-play {
+    border: 1px solid var(--p-line);
+    border-radius: 12px;
+    padding: 1rem;
+    margin: 1rem 0;
+    background: var(--p-notebg);
+  }
+  .py-306-lesson .py-306-modes label {
+    display: block;
+    margin: 0.2rem 0;
+    cursor: pointer;
+  }
+  .py-306-lesson .py-306-ctl {
+    display: grid;
+    grid-template-columns: minmax(6rem, auto) 1fr 2.2rem;
+    gap: 0.4rem 0.8rem;
+    align-items: center;
+    margin: 0.8rem 0;
+  }
+  .py-306-lesson .py-306-ctl input[type="range"] {
+    width: 100%;
+  }
+  .py-306-lesson .py-306-ctl input:disabled {
+    opacity: 0.4;
+  }
+  .py-306-lesson .py-306-call {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 0.4rem 0;
+  }
+  .py-306-lesson .py-306-result {
+    min-height: 1.6em;
+  }
+  .py-306-lesson details {
+    margin: 0.5rem 0;
+    border: 1px solid var(--p-line);
+    border-radius: 8px;
+    padding: 0.5rem 0.8rem;
+  }
+  .py-306-lesson summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--p-accent);
+  }
+
+  .py-306-lesson .py-306-alt {
+    background: #f59e0b;
+    border-color: #f59e0b;
+    color: #1a1200;
+    font-weight: 700;
+  }
+  .py-306-lesson .py-306-cap {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--p-muted);
+    margin: 0.9rem 0 -0.7rem;
+  }
+
+  .py-306-lesson .py-306-list {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 1.8rem 0 2rem;
+  }
+  .py-306-lesson .py-306-item {
+    position: relative;
+    min-width: 4rem;
+    padding: 0.55rem 0.8rem;
+    border: 2px solid var(--p-accent);
+    margin-left: -2px;
+    text-align: center;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    background: var(--p-code);
+  }
+  .py-306-lesson .py-306-item:first-child {
+    border-radius: 8px 0 0 8px;
+    margin-left: 0;
+  }
+  .py-306-lesson .py-306-item:last-child {
+    border-radius: 0 8px 8px 0;
+  }
+  .py-306-lesson .py-306-item[data-pos]::after {
+    content: attr(data-pos);
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 3px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--p-accent);
+  }
+  .py-306-lesson .py-306-item[data-neg]::before {
+    content: attr(data-neg);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-bottom: 3px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--p-err);
+  }
+  .py-306-lesson .py-306-hl {
+    background: var(--p-accent);
+    color: var(--p-on);
+  }
+  .py-306-lesson .py-306-alias {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    margin: 1rem 0;
+  }
+  .py-306-lesson .py-306-names {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .py-306-lesson .py-306-arrow {
+    font-size: 1.6rem;
+    color: var(--p-accent);
+  }
+  .py-306-lesson .py-306-use {
+    border-left: 4px solid var(--p-accent);
+    background: var(--p-notebg);
+    padding: 0.6rem 0.9rem;
+    border-radius: 0 8px 8px 0;
+    margin: 1rem 0;
+  }
+  .py-306-lesson .py-306-use p {
+    margin: 0.2rem 0;
+  }
+</style>
+<div class="py-306-lesson">
+  <h1>Lists: keeping many values together</h1>
+  <p class="py-306-lead">
+    So far, each variable has held one value. But real programs deal with
+    <em>groups</em> of things: all the visitors waiting in line, all the rides
+    in the park, all of today’s scores. A <b>list</b> lets one variable hold
+    many values, in order. In this lesson you will learn what lists are, why
+    they exist, and every list method, including when you would reach for each
+    one. (We won’t use loops here. Those come in the next lesson.)
+  </p>
+  <nav class="py-306-nav">
+    <a href="#py-306-why">1. Why?</a><a href="#py-306-create">2. Creating</a
+    ><a href="#py-306-index">3. Indexing</a
+    ><a href="#py-306-change">4. Changing</a
+    ><a href="#py-306-slice">5. Slicing</a
+    ><a href="#py-306-check">6. Checking</a><a href="#py-306-add">7. Adding</a
+    ><a href="#py-306-remove">8. Removing</a
+    ><a href="#py-306-search">9. Searching</a
+    ><a href="#py-306-order">10. Ordering</a
+    ><a href="#py-306-copy">11. Copying</a
+    ><a href="#py-306-nested">12. Nested</a><a href="#py-306-ops">13. + and *</a
+    ><a href="#py-306-cheat">14. Cheat sheet</a
+    ><a href="#py-306-mistakes">15. Mistakes</a
+    ><a href="#py-306-recap">16. Recap</a>
+  </nav>
+
+  <h2 id="py-306-why">1. Why do we need lists?</h2>
+  <p>
+    Imagine you are keeping five test scores. With what you know so far, you
+    would need five variables:
+  </p>
+  <pre class="py-306-code">
+score1 = 80
+score2 = 95
+score3 = 70
+score4 = 88
+score5 = 60</pre
+  >
+  <p>
+    Now try to find the highest score, add a sixth score, or sort them. Every
+    change means editing your code by hand, and what about 500 scores? A
+    <b>list</b> solves this by putting everything in one variable, in square
+    brackets:
+  </p>
+  <pre class="py-306-code">
+scores = [80, 95, 70, 88, 60]
+print(scores)</pre
+  >
+  <pre class="py-306-out">[80, 95, 70, 88, 60]</pre>
+  <div class="py-306-list">
+    <span class="py-306-item" data-pos="0">80</span
+    ><span class="py-306-item" data-pos="1">95</span
+    ><span class="py-306-item" data-pos="2">70</span
+    ><span class="py-306-item" data-pos="3">88</span
+    ><span class="py-306-item" data-pos="4">60</span>
+  </div>
+  <p class="py-306-legend">
+    One name, five boxes. The blue number under each box is its position, called
+    the <b>index</b>.
+  </p>
+  <p>A list is an <b>ordered, changeable</b> collection:</p>
+  <ul>
+    <li><b>Ordered:</b> every value has a fixed position, and keeps it.</li>
+    <li>
+      <b>Changeable:</b> you can add, remove and replace values after creating
+      it.
+    </li>
+    <li>
+      <b>Built-in tools:</b> Python gives you ready-made methods to search,
+      sort, count and more, so you don’t have to write them yourself.
+    </li>
+  </ul>
+
+  <h2 id="py-306-create">2. Creating lists</h2>
+  <p>
+    Write values separated by commas inside <b>square brackets</b>
+    <code>[ ]</code>. The values can be any type, even mixed:
+  </p>
+  <pre class="py-306-code">
+rides = ["Rocket", "Coaster", "Slide"]
+print(rides)
+mixed = ["Ana", 12, True, 3.5]
+print(mixed)
+empty = []
+print(empty)
+print(type(rides))</pre
+  >
+  <pre class="py-306-out">
+['Rocket', 'Coaster', 'Slide']
+['Ana', 12, True, 3.5]
+[]
+&lt;class 'list'&gt;</pre
+  >
+  <p>
+    An <b>empty list</b> <code>[]</code> is useful when you want to start with
+    nothing and add values later. <code>len()</code> tells you how many values a
+    list holds:
+  </p>
+  <pre class="py-306-code">
+rides = ["Rocket", "Coaster", "Slide"]
+print(len(rides))
+print(len([]))</pre
+  >
+  <pre class="py-306-out">
+3
+0</pre
+  >
+  <p>
+    You can also build lists from other things with <code>list()</code>. This
+    works with text, and with <code>range()</code> from the loop lesson, so you
+    can finally <em>see</em> what range hands out:
+  </p>
+  <pre class="py-306-code">
+print(list("Hi!"))
+print(list(range(5)))
+print(list(range(2, 10, 3)))</pre
+  >
+  <pre class="py-306-out">
+['H', 'i', '!']
+[0, 1, 2, 3, 4]
+[2, 5, 8]</pre
+  >
+
+  <h2 id="py-306-index">3. Indexing: getting one value</h2>
+  <p>
+    To get one value, write the list name and its <b>index</b> in square
+    brackets. Indexes start at <b>0</b>, just like <code>range</code> does:
+  </p>
+  <pre class="py-306-code">
+rides = ["Rocket", "Coaster", "Slide", "Carousel"]
+print(rides[0])
+print(rides[2])</pre
+  >
+  <pre class="py-306-out">
+Rocket
+Slide</pre
+  >
+  <div class="py-306-list">
+    <span class="py-306-item" data-pos="0" data-neg="-4"
+      >&quot;Rocket&quot;</span
+    ><span class="py-306-item" data-pos="1" data-neg="-3"
+      >&quot;Coaster&quot;</span
+    ><span class="py-306-item" data-pos="2" data-neg="-2"
+      >&quot;Slide&quot;</span
+    ><span class="py-306-item" data-pos="3" data-neg="-1"
+      >&quot;Carousel&quot;</span
+    >
+  </div>
+  <p class="py-306-legend">
+    Blue below = positive index (from the front). Red above = negative index
+    (from the back).
+  </p>
+  <p>
+    <b>Negative indexes</b> count from the end: <code>-1</code> is the last
+    value, <code>-2</code> the one before it. They save you from having to know
+    the length:
+  </p>
+  <pre class="py-306-code">
+print(rides[-1])
+print(rides[-2])</pre
+  >
+  <pre class="py-306-out">
+Carousel
+Slide</pre
+  >
+  <p>
+    If you ask for an index that doesn’t exist, Python stops with an
+    <code>IndexError</code>. A list of 4 values has indexes 0 to 3, so there is
+    no index 4:
+  </p>
+  <pre class="py-306-code">
+rides = ["Rocket", "Coaster", "Slide", "Carousel"]
+print(rides[4])</pre
+  >
+  <pre class="py-306-out">IndexError: list index out of range</pre>
+  <div class="py-306-use">
+    <p>
+      <b>Where you’ll use it:</b> grabbing the first or last item
+      (<code>queue[0]</code>, <code>queue[-1]</code>), or reading one value from
+      a result.
+    </p>
+  </div>
+
+  <h2 id="py-306-change">4. Lists are changeable</h2>
+  <p>You can replace a value by assigning to its index:</p>
+  <pre class="py-306-code">
+rides = ["Rocket", "Coaster", "Slide"]
+rides[1] = "Mega Coaster"
+print(rides)</pre
+  >
+  <pre class="py-306-out">['Rocket', 'Mega Coaster', 'Slide']</pre>
+  <p>
+    This is a big difference from text. Strings are <b>not</b> changeable, so
+    the same trick fails on them:
+  </p>
+  <pre class="py-306-code">
+name = "Ana"
+name[0] = "E"</pre
+  >
+  <pre class="py-306-out">
+TypeError: 'str' object does not support item assignment</pre
+  >
+
+  <h2 id="py-306-slice">5. Slicing: getting a piece of a list</h2>
+  <p>
+    A <b>slice</b> gives you part of a list as a <b>new list</b>. It uses the
+    same three ideas as <code>range</code>: <code>[start:stop:step]</code>. The
+    start is included, and the <b>stop is never included</b> (the fence again!):
+  </p>
+  <pre class="py-306-code">
+nums = [10, 20, 30, 40, 50, 60]
+print(nums[1:4])</pre
+  >
+  <pre class="py-306-out">[20, 30, 40]</pre>
+  <div class="py-306-list">
+    <span class="py-306-item" data-pos="0">10</span
+    ><span class="py-306-item py-306-hl" data-pos="1">20</span
+    ><span class="py-306-item py-306-hl" data-pos="2">30</span
+    ><span class="py-306-item py-306-hl" data-pos="3">40</span
+    ><span class="py-306-item" data-pos="4">50</span
+    ><span class="py-306-item" data-pos="5">60</span>
+  </div>
+  <p class="py-306-legend">Start at index 1, stop before index 4.</p>
+  <p>
+    And just like <code>range</code>, the missing values have hidden defaults:
+    start is the beginning, stop is the end, and step is 1:
+  </p>
+  <pre class="py-306-code">
+nums = [10, 20, 30, 40, 50, 60]
+print(nums[:3])
+print(nums[3:])
+print(nums[-3:])
+print(nums[::2])
+print(nums[::-1])
+print(nums[2:100])</pre
+  >
+  <pre class="py-306-out">
+[10, 20, 30]
+[40, 50, 60]
+[40, 50, 60]
+[10, 30, 50]
+[60, 50, 40, 30, 20, 10]
+[30, 40, 50, 60]</pre
+  >
+  <p>
+    Notice two things. A step of <code>-1</code> reverses the list, and unlike
+    indexing, slices are <b>forgiving</b>: <code>nums[2:100]</code> doesn’t
+    crash, it just stops at the end.
+  </p>
+  <div class="py-306-use">
+    <p>
+      <b>Where you’ll use it:</b> “the first 3 scores”
+      (<code>scores[:3]</code>), “the last 2 visitors”
+      (<code>queue[-2:]</code>), or a reversed copy without changing the
+      original.
+    </p>
+  </div>
+
+  <h2 id="py-306-check">6. Checking a list: in, len, max, min, sum</h2>
+  <p>
+    <code>in</code> asks “is this value in the list?” and answers
+    <code>True</code> or <code>False</code>. It is case-sensitive:
+  </p>
+  <pre class="py-306-code">
+queue = ["Ana", "Ben", "Cara"]
+print("Ben" in queue)
+print("ben" in queue)
+print("Zed" not in queue)</pre
+  >
+  <pre class="py-306-out">
+True
+False
+True</pre
+  >
+  <p>For lists of numbers, three ready-made functions do the maths for you:</p>
+  <pre class="py-306-code">
+scores = [80, 95, 65]
+print(max(scores), min(scores), sum(scores))
+print(sum(scores) / len(scores))</pre
+  >
+  <pre class="py-306-out">
+95 65 240
+80.0</pre
+  >
+  <p>
+    The last line is the <b>average</b>: the total divided by how many there
+    are. An <b>empty list counts as False</b> in an <code>if</code>, so you can
+    check that someone is waiting:
+  </p>
+  <pre class="py-306-code">
+queue = []
+if queue:
+    print("Someone is waiting")
+else:
+    print("Nobody in line")</pre
+  >
+  <pre class="py-306-out">Nobody in line</pre>
+  <div class="py-306-use">
+    <p>
+      <b>Where you’ll use it:</b> “is this visitor already registered?”
+      (<code>in</code>), the highest, lowest and average score, and checking
+      that a list isn’t empty before taking something out of it.
+    </p>
+  </div>
+
+  <h2 id="py-306-add">7. Adding values: append, insert, extend</h2>
+  <p>
+    <b><code>append(value)</code></b> adds one value at the <b>end</b>. It
+    <b>changes the list itself</b> and gives back nothing (<code>None</code>):
+  </p>
+  <pre class="py-306-code">
+queue = ["Ana", "Ben"]
+queue.append("Cara")
+print(queue)
+print(queue.append("Dan"))</pre
+  >
+  <pre class="py-306-out">
+['Ana', 'Ben', 'Cara']
+None</pre
+  >
+  <p>
+    <b><code>insert(index, value)</code></b> adds a value at a chosen position
+    and shifts the others along. It is how a VIP jumps the queue:
+  </p>
+  <pre class="py-306-code">
+queue = ["Ana", "Ben", "Cara"]
+queue.insert(0, "VIP")
+print(queue)
+queue.insert(2, "Zoe")
+print(queue)</pre
+  >
+  <pre class="py-306-out">
+['VIP', 'Ana', 'Zoe', 'Ben', 'Cara']
+['VIP', 'Ana', 'Zoe', 'Ben', 'Cara']</pre
+  >
+  <p>
+    <b><code>extend(other_list)</code></b> adds <b>every value</b> of another
+    list, one by one. Compare it with <code>append</code>, which would add the
+    whole list as a single item:
+  </p>
+  <pre class="py-306-code">
+a = ["Ana", "Ben"]
+a.extend(["Cara", "Dan"])
+print(a)
+b = ["Ana", "Ben"]
+b.append(["Cara", "Dan"])
+print(b)</pre
+  >
+  <pre class="py-306-out">
+['Ana', 'Ben', 'Cara', 'Dan']
+['Ana', 'Ben', ['Cara', 'Dan']]</pre
+  >
+  <p>
+    That second result is a list <b>inside</b> a list (we meet those in section
+    12). Details worth knowing:
+  </p>
+  <ul>
+    <li>
+      <code>insert</code> with an index that is too big just adds to the end:
+      <code>insert(100, "X")</code> doesn’t crash.
+    </li>
+    <li>
+      <code>insert</code> with a negative index puts the value
+      <em>before</em> that position: <code>insert(-1, "X")</code> goes just
+      before the last value.
+    </li>
+    <li>
+      <code>extend</code> with a string adds its <em>letters</em> one by one.
+    </li>
+    <li><code>a += b</code> does the same as <code>a.extend(b)</code>.</li>
+  </ul>
+  <pre class="py-306-code">
+q = ["a", "b", "c"]
+q.insert(100, "end")
+q.insert(-1, "X")
+print(q)
+q.extend("Hi")
+print(q)</pre
+  >
+  <pre class="py-306-out">
+['a', 'b', 'c', 'X', 'end']
+['a', 'b', 'c', 'X', 'end', 'H', 'i']</pre
+  >
+  <div class="py-306-use">
+    <p>
+      <b>Where you’ll use it:</b> <code>append</code> when a new visitor arrives
+      or a new score is recorded, <code>insert</code> for priority tickets, and
+      <code>extend</code> to merge two groups into one list.
+    </p>
+  </div>
+
+  <h2 id="py-306-remove">8. Removing values: remove, pop, del, clear</h2>
+  <p>
+    <b><code>remove(value)</code></b> deletes the <b>first</b> value that
+    matches. Not by position, by <em>what it is</em>:
+  </p>
+  <pre class="py-306-code">
+letters = ["a", "b", "a", "c"]
+letters.remove("a")
+print(letters)</pre
+  >
+  <pre class="py-306-out">['b', 'a', 'c']</pre>
+  <p>
+    Only the first <code>"a"</code> went. If the value isn’t there at all,
+    Python stops with an error, so check with <code>in</code> first:
+  </p>
+  <pre class="py-306-code">
+queue = ["Ana", "Ben"]
+queue.remove("Zed")</pre
+  >
+  <pre class="py-306-out">ValueError: list.remove(x): x not in list</pre>
+  <p>
+    <b><code>pop()</code></b> removes a value by <b>position</b> and
+    <b>hands it back to you</b>. With no number it takes the last one. This is
+    the one to use when you need the removed value:
+  </p>
+  <pre class="py-306-code">
+queue = ["Ana", "Ben", "Cara"]
+served = queue.pop(0)
+print(served)
+print(queue)
+last = queue.pop()
+print(last, queue)</pre
+  >
+  <pre class="py-306-out">
+Ana
+['Ben', 'Cara']
+Cara ['Ben']</pre
+  >
+  <p>
+    <code>pop</code> fails on an empty list or a bad index, and it wants a
+    <b>number</b>, not a value:
+  </p>
+  <pre class="py-306-code">[].pop()</pre>
+  <pre class="py-306-out">IndexError: pop from empty list</pre>
+  <pre class="py-306-code">
+queue = ["Ana", "Ben"]
+queue.pop("Ben")</pre
+  >
+  <pre class="py-306-out">
+TypeError: 'str' object cannot be interpreted as an integer</pre
+  >
+  <p>
+    <b><code>del</code></b> removes by position (or a whole slice) and gives
+    nothing back. <b><code>clear()</code></b> empties the whole list:
+  </p>
+  <pre class="py-306-code">
+nums = [10, 20, 30, 40, 50]
+del nums[1:3]
+print(nums)
+nums.clear()
+print(nums)</pre
+  >
+  <pre class="py-306-out">
+[10, 40, 50]
+[]</pre
+  >
+  <div class="py-306-wrap">
+    <table>
+      <tr>
+        <th>I know…</th>
+        <th>Use</th>
+        <th>Gives back the value?</th>
+      </tr>
+      <tr>
+        <td>the <b>value</b> to remove</td>
+        <td><code>remove(value)</code></td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>the <b>position</b>, and I need the value</td>
+        <td><code>pop(index)</code></td>
+        <td>Yes</td>
+      </tr>
+      <tr>
+        <td>the position, and I don’t need it (or want a slice)</td>
+        <td><code>del list[index]</code></td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>I want to <b>empty</b> the list</td>
+        <td><code>clear()</code></td>
+        <td>No</td>
+      </tr>
+    </table>
+  </div>
+  <div class="py-306-use">
+    <p>
+      <b>Where you’ll use it:</b> <code>pop(0)</code> serves the person at the
+      front of the queue, <code>remove("Ben")</code> when Ben leaves, and
+      <code>clear()</code> at closing time.
+    </p>
+  </div>
+
+  <h2 id="py-306-search">9. Searching: index and count</h2>
+  <p>
+    <b><code>index(value)</code></b> tells you <b>where</b> a value is. It
+    returns the position of the <b>first</b> match. You can start the search
+    later by giving a second number:
+  </p>
+  <pre class="py-306-code">
+letters = ["a", "b", "c", "b"]
+print(letters.index("b"))
+print(letters.index("b", 2))</pre
+  >
+  <pre class="py-306-out">
+1
+3</pre
+  >
+  <p>
+    <b><code>count(value)</code></b> tells you <b>how many times</b> a value
+    appears. A value that isn’t there gives <code>0</code>:
+  </p>
+  <pre class="py-306-code">
+letters = ["a", "b", "c", "b"]
+print(letters.count("b"))
+print(letters.count("z"))</pre
+  >
+  <pre class="py-306-out">
+2
+0</pre
+  >
+  <p>
+    But <code>index</code> on a missing value is an error, unlike
+    <code>count</code>:
+  </p>
+  <pre class="py-306-code">
+letters = ["a", "b", "c", "b"]
+print(letters.index("z"))</pre
+  >
+  <pre class="py-306-out">ValueError: 'z' is not in list</pre>
+  <div class="py-306-use">
+    <p>
+      <b>Where you’ll use it:</b> “what position is Ben in line?”
+      (<code>index</code>), “how many people bought a Rocket ticket?”
+      (<code>count</code>). Use <code>in</code> first if the value might be
+      missing.
+    </p>
+  </div>
+
+  <h2 id="py-306-order">10. Ordering: sort, reverse and sorted</h2>
+  <p>
+    <b><code>sort()</code></b> puts the list in order <b>in place</b>, which
+    means it changes the original. Add <code>reverse=True</code> for biggest
+    first:
+  </p>
+  <pre class="py-306-code">
+nums = [30, 10, 20]
+nums.sort()
+print(nums)
+nums.sort(reverse=True)
+print(nums)</pre
+  >
+  <pre class="py-306-out">
+[10, 20, 30]
+[30, 20, 10]</pre
+  >
+  <p>
+    <b>A classic trap:</b> <code>sort()</code> returns <code>None</code>, so
+    saving its result wipes your list out:
+  </p>
+  <pre class="py-306-code">
+nums = [30, 10, 20]
+nums = nums.sort()
+print(nums)</pre
+  >
+  <pre class="py-306-out">None</pre>
+  <p>
+    If you want a sorted <b>copy</b> and to keep the original untouched, use the
+    function <b><code>sorted()</code></b
+    >:
+  </p>
+  <pre class="py-306-code">
+scores = [80, 95, 65]
+print(sorted(scores))
+print(scores)</pre
+  >
+  <pre class="py-306-out">
+[65, 80, 95]
+[80, 95, 65]</pre
+  >
+  <p>
+    <b><code>reverse()</code></b> flips the order in place. It does
+    <em>not</em> sort. The slice <code>[::-1]</code> gives a reversed
+    <b>copy</b> instead:
+  </p>
+  <pre class="py-306-code">
+nums = [1, 2, 3]
+nums.reverse()
+print(nums)
+print(nums[::-1])
+print(nums)</pre
+  >
+  <pre class="py-306-out">
+[3, 2, 1]
+[1, 2, 3]
+[3, 2, 1]</pre
+  >
+  <p>Some sorting details:</p>
+  <ul>
+    <li>
+      <b>Text sorts alphabetically, but capitals come first.</b>
+      <code>"Zed"</code> sorts before <code>"apple"</code>. Add
+      <code>key=str.lower</code> to ignore capitals.
+    </li>
+    <li>
+      <b>You can’t sort mixed types.</b> Numbers and text can’t be compared.
+    </li>
+    <li><code>key=len</code> sorts by length instead of alphabetically.</li>
+  </ul>
+  <pre class="py-306-code">
+names = ["ben", "Ana", "Cara"]
+print(sorted(names))
+print(sorted(names, key=str.lower))
+print(sorted(["pear", "fig", "banana"], key=len))</pre
+  >
+  <pre class="py-306-out">
+['Ana', 'Cara', 'ben']
+['Ana', 'ben', 'Cara']
+['fig', 'pear', 'banana']</pre
+  >
+  <pre class="py-306-code">[3, "a"].sort()</pre>
+  <pre class="py-306-out">
+TypeError: '&lt;' not supported between instances of 'str' and 'int'</pre
+  >
+  <div class="py-306-use">
+    <p>
+      <b>Where you’ll use it:</b> a high-score table
+      (<code>sort(reverse=True)</code>), alphabetical name lists, “top 3” (<code
+        >sorted(scores, reverse=True)[:3]</code
+      >), and <code>sorted()</code> when you need the original order too.
+    </p>
+  </div>
+
+  <h2 id="py-306-copy">11. Copying: one list, two names</h2>
+  <p>
+    This is the most surprising thing about lists. Writing
+    <code>b = a</code> does <b>not</b> make a new list. It gives the
+    <b>same list a second name</b>:
+  </p>
+  <pre class="py-306-code">
+a = [1, 2, 3]
+b = a
+b.append(4)
+print(a)</pre
+  >
+  <pre class="py-306-out">[1, 2, 3, 4]</pre>
+  <div class="py-306-alias">
+    <div class="py-306-names">
+      <span class="py-306-chip">a</span><span class="py-306-chip">b</span>
+    </div>
+    <span class="py-306-arrow">→</span>
+    <div class="py-306-list" style="margin: 0.5rem 0">
+      <span class="py-306-item">1</span><span class="py-306-item">2</span
+      ><span class="py-306-item">3</span>
+    </div>
+  </div>
+  <p class="py-306-legend">
+    Two names, one list. Changing it through <code>b</code> changes what
+    <code>a</code> sees.
+  </p>
+  <p>To get an independent <b>copy</b>, use <code>copy()</code>:</p>
+  <pre class="py-306-code">
+a = [1, 2, 3]
+b = a.copy()
+b.append(4)
+print(a)
+print(b)</pre
+  >
+  <pre class="py-306-out">
+[1, 2, 3]
+[1, 2, 3, 4]</pre
+  >
+  <p>
+    <code>a[:]</code> and <code>list(a)</code> make copies too. One more detail:
+    <code>copy()</code> copies only the <b>outer</b> list. Lists nested inside
+    are still shared:
+  </p>
+  <pre class="py-306-code">
+nested = [[1, 2], [3]]
+c = nested.copy()
+c[0].append(99)
+print(nested)</pre
+  >
+  <pre class="py-306-out">[[1, 2, 99], [3]]</pre>
+  <div class="py-306-use">
+    <p>
+      <b>Where you’ll use it:</b> any time you want to experiment with a list
+      (sorting, removing) but keep the original safe.
+    </p>
+  </div>
+
+  <h2 id="py-306-nested">12. Lists inside lists</h2>
+  <p>
+    A list can hold other lists, which is handy for tables. Use one index to
+    pick a row, and a second to pick a value inside it:
+  </p>
+  <pre class="py-306-code">
+grid = [[1, 2, 3], [4, 5, 6]]
+print(grid[1])
+print(grid[1][2])
+print(grid[0][-1])
+print(len(grid))</pre
+  >
+  <pre class="py-306-out">
+[4, 5, 6]
+6
+3
+2</pre
+  >
+
+  <h2 id="py-306-ops">13. Joining and comparing: + , * and ==</h2>
+  <p>
+    <code>+</code> joins two lists into a <b>new</b> list, and
+    <code>*</code> repeats one. <code>==</code> compares them, and order
+    matters:
+  </p>
+  <pre class="py-306-code">
+print([1, 2] + [3])
+print([0] * 3)
+print([1, 2] == [1, 2])
+print([1, 2] == [2, 1])</pre
+  >
+  <pre class="py-306-out">
+[1, 2, 3]
+[0, 0, 0]
+True
+False</pre
+  >
+
+  <h2 id="py-306-cheat">14. The method cheat sheet</h2>
+  <div class="py-306-wrap">
+    <table>
+      <tr>
+        <th>Method</th>
+        <th>What it does</th>
+        <th>Returns</th>
+        <th>Changes the list?</th>
+      </tr>
+      <tr>
+        <td><code>append(x)</code></td>
+        <td>Add one value at the end</td>
+        <td><code>None</code></td>
+        <td>Yes</td>
+      </tr>
+      <tr>
+        <td><code>insert(i, x)</code></td>
+        <td>Add a value at position i</td>
+        <td><code>None</code></td>
+        <td>Yes</td>
+      </tr>
+      <tr>
+        <td><code>extend(list)</code></td>
+        <td>Add every value of another list</td>
+        <td><code>None</code></td>
+        <td>Yes</td>
+      </tr>
+      <tr>
+        <td><code>remove(x)</code></td>
+        <td>Delete the first matching value</td>
+        <td><code>None</code></td>
+        <td>Yes</td>
+      </tr>
+      <tr>
+        <td><code>pop(i)</code></td>
+        <td>Delete by position (default: last)</td>
+        <td>The removed value</td>
+        <td>Yes</td>
+      </tr>
+      <tr>
+        <td><code>clear()</code></td>
+        <td>Remove everything</td>
+        <td><code>None</code></td>
+        <td>Yes</td>
+      </tr>
+      <tr>
+        <td><code>index(x)</code></td>
+        <td>Position of the first match</td>
+        <td>A number</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td><code>count(x)</code></td>
+        <td>How many times x appears</td>
+        <td>A number</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td><code>sort()</code></td>
+        <td>Put in order</td>
+        <td><code>None</code></td>
+        <td>Yes</td>
+      </tr>
+      <tr>
+        <td><code>reverse()</code></td>
+        <td>Flip the order</td>
+        <td><code>None</code></td>
+        <td>Yes</td>
+      </tr>
+      <tr>
+        <td><code>copy()</code></td>
+        <td>Make an independent copy</td>
+        <td>A new list</td>
+        <td>No</td>
+      </tr>
+    </table>
+  </div>
+  <p>
+    The pattern to remember: methods that <b>change</b> the list return
+    <code>None</code> (except <code>pop</code>). So never write
+    <code>my_list = my_list.sort()</code>. Functions like <code>len()</code>,
+    <code>max()</code>, <code>min()</code>, <code>sum()</code> and
+    <code>sorted()</code> never change the list.
+  </p>
+
+  <h2 id="py-306-mistakes">15. Common mistakes</h2>
+  <div class="py-306-wrap">
+    <table>
+      <tr>
+        <th>Mistake</th>
+        <th>What happens</th>
+        <th>Fix</th>
+      </tr>
+      <tr>
+        <td><code>x = x.append(1)</code> or <code>x = x.sort()</code></td>
+        <td><code>x</code> becomes <code>None</code></td>
+        <td>Call the method without saving</td>
+      </tr>
+      <tr>
+        <td>Using index equal to the length</td>
+        <td><code>IndexError</code>. The last index is <code>len - 1</code></td>
+        <td>Use <code>[-1]</code></td>
+      </tr>
+      <tr>
+        <td><code>b = a</code> to copy</td>
+        <td>Both names share one list</td>
+        <td><code>b = a.copy()</code></td>
+      </tr>
+      <tr>
+        <td><code>append(["x", "y"])</code> to add two values</td>
+        <td>A list nested inside the list</td>
+        <td><code>extend(["x", "y"])</code></td>
+      </tr>
+      <tr>
+        <td><code>remove</code> a value that isn’t there</td>
+        <td><code>ValueError</code></td>
+        <td>Check with <code>in</code> first</td>
+      </tr>
+      <tr>
+        <td>Expecting <code>remove</code> to delete every match</td>
+        <td>Only the first one goes</td>
+        <td>Call it again</td>
+      </tr>
+      <tr>
+        <td><code>pop("Ben")</code></td>
+        <td><code>TypeError</code>. <code>pop</code> wants a position</td>
+        <td><code>remove("Ben")</code> or <code>pop(index)</code></td>
+      </tr>
+      <tr>
+        <td><code>nums[1:3]</code> expecting 3 values</td>
+        <td>The stop is excluded, so 2 values</td>
+        <td>Think of the fence</td>
+      </tr>
+      <tr>
+        <td>Sorting numbers and text together</td>
+        <td><code>TypeError</code></td>
+        <td>Keep one type per list</td>
+      </tr>
+      <tr>
+        <td>Using <code>( )</code> or <code>{ }</code> for a list</td>
+        <td>You get a different type</td>
+        <td>Use <code>[ ]</code></td>
+      </tr>
+    </table>
+  </div>
+
+  <h2 id="py-306-recap">16. Recap</h2>
+  <div class="py-306-wrap">
+    <table>
+      <tr>
+        <th>I want to…</th>
+        <th>Use</th>
+      </tr>
+      <tr>
+        <td>Store many values under one name</td>
+        <td><code>[a, b, c]</code></td>
+      </tr>
+      <tr>
+        <td>Get one value / a piece</td>
+        <td><code>list[i]</code> / <code>list[start:stop:step]</code></td>
+      </tr>
+      <tr>
+        <td>Add to the end / at a position / many at once</td>
+        <td><code>append</code> / <code>insert</code> / <code>extend</code></td>
+      </tr>
+      <tr>
+        <td>Remove by value / by position / everything</td>
+        <td>
+          <code>remove</code> / <code>pop</code>, <code>del</code> /
+          <code>clear</code>
+        </td>
+      </tr>
+      <tr>
+        <td>Find where / how many</td>
+        <td><code>index</code> / <code>count</code></td>
+      </tr>
+      <tr>
+        <td>Check membership, size, biggest, smallest, total</td>
+        <td>
+          <code>in</code>, <code>len</code>, <code>max</code>, <code>min</code>,
+          <code>sum</code>
+        </td>
+      </tr>
+      <tr>
+        <td>Order it, in place / keeping the original</td>
+        <td><code>sort()</code> / <code>sorted()</code></td>
+      </tr>
+      <tr>
+        <td>Keep the original safe</td>
+        <td><code>copy()</code></td>
+      </tr>
+    </table>
+  </div>
+  <div class="py-306-good">
+    <p>
+      <b>Remember:</b> indexes start at 0, a slice stops before its stop value,
+      <code>b = a</code> is not a copy, and methods that change a list give back
+      <code>None</code>. Next lesson: loops will let you visit every value in a
+      list.
+    </p>
+  </div>
+</div>
+<script>
+  (function () {
+    var re =
+      /(#.*$)|(f?"[^"\n]*"|f?'[^'\n]*')|\b(print|input|int|str|range|len|list|max|min|sum|sorted|type)\b|\b(if|elif|else|and|or|not|True|False|None|match|case|as|for|in|break|continue|del)\b/gm;
+    document
+      .querySelectorAll(".py-306-lesson pre.py-306-code")
+      .forEach(function (el) {
+        var t = el.textContent
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+        el.innerHTML = t.replace(re, function (m, c, s, b, k) {
+          return c
+            ? '<span class="py-306-c">' + c + "</span>"
+            : s
+              ? '<span class="py-306-s">' + s + "</span>"
+              : b
+                ? '<span class="py-306-b">' + b + "</span>"
+                : '<span class="py-306-k">' + k + "</span>";
+        });
+      });
+  })();
+</script>
