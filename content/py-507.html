@@ -1,0 +1,1112 @@
+<style>
+  .py-309-lesson {
+    --p-ink: #1d2333;
+    --p-muted: #5a6479;
+    --p-accent: #2f4fd8;
+    --p-line: #d9ddea;
+    --p-code: #ebeef7;
+    --p-str: #1b7a4b;
+    --p-com: #7a8499;
+    --p-kw: #b0307a;
+    --p-out: #1b2133;
+    --p-outink: #dbe4ff;
+    --p-errbg: #fdeeee;
+    --p-err: #a11d1d;
+    --p-okbg: #e8f6ee;
+    --p-ok: #17653d;
+    --p-notebg: #eef1ff;
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 1rem;
+    color: var(--p-ink);
+    font:
+      18px/1.65 system-ui,
+      -apple-system,
+      "Segoe UI",
+      Roboto,
+      sans-serif;
+    box-sizing: border-box;
+  }
+  @media (prefers-color-scheme: dark) {
+    .py-309-lesson {
+      --p-ink: #e6e9f4;
+      --p-muted: #9aa3b8;
+      --p-accent: #8ea2ff;
+      --p-line: #2b3144;
+      --p-code: #1b2030;
+      --p-str: #6fd6a1;
+      --p-com: #7f8aa3;
+      --p-kw: #f08ccb;
+      --p-out: #0a0d16;
+      --p-outink: #cfd9ff;
+      --p-errbg: #2a1719;
+      --p-err: #ff9d9d;
+      --p-okbg: #142a1e;
+      --p-ok: #8fe3b4;
+      --p-notebg: #1a2040;
+    }
+  }
+  .py-309-lesson * {
+    box-sizing: border-box;
+  }
+  .py-309-lesson h1 {
+    font-size: 2.2rem;
+    line-height: 1.15;
+    margin: 0 0 0.6rem;
+  }
+  .py-309-lesson h2 {
+    font-size: 1.5rem;
+    line-height: 1.25;
+    margin: 3rem 0 0.6rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--p-line);
+  }
+  .py-309-lesson .py-309-sub {
+    margin-top: 2rem;
+  }
+  .py-309-lesson p {
+    margin: 0.7rem 0;
+    max-width: 40rem;
+  }
+  .py-309-lesson .py-309-lead {
+    color: var(--p-muted);
+    font-size: 1.1rem;
+  }
+  .py-309-lesson code,
+  .py-309-lesson pre {
+    font-family: ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  .py-309-lesson p code,
+  .py-309-lesson li code,
+  .py-309-lesson td code,
+  .py-309-lesson th code {
+    background: var(--p-code);
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+    font-size: 0.88em;
+  }
+  .py-309-lesson pre {
+    margin: 0.9rem 0;
+    padding: 0.9rem 1rem;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    max-width: 100%;
+  }
+  .py-309-lesson .py-309-code {
+    background: var(--p-code);
+    border-left: 4px solid var(--p-accent);
+  }
+  .py-309-lesson .py-309-out {
+    background: var(--p-out);
+    color: var(--p-outink);
+    margin-top: -0.4rem;
+    border-radius: 0 0 8px 8px;
+  }
+  .py-309-lesson .py-309-out::before {
+    content: "Output";
+    display: block;
+    color: #8b97c4;
+    font-size: 0.75rem;
+    margin-bottom: 0.3rem;
+  }
+  .py-309-lesson .py-309-s {
+    color: var(--p-str);
+  }
+  .py-309-lesson .py-309-c {
+    color: var(--p-com);
+    font-style: italic;
+  }
+  .py-309-lesson .py-309-b {
+    color: var(--p-accent);
+    font-weight: 600;
+  }
+  .py-309-lesson .py-309-k {
+    color: var(--p-kw);
+    font-weight: 600;
+  }
+  .py-309-lesson .py-309-note,
+  .py-309-lesson .py-309-good,
+  .py-309-lesson .py-309-warn {
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    margin: 1rem 0;
+  }
+  .py-309-lesson .py-309-note {
+    background: var(--p-notebg);
+  }
+  .py-309-lesson .py-309-good {
+    background: var(--p-okbg);
+    color: var(--p-ok);
+  }
+  .py-309-lesson .py-309-warn {
+    background: var(--p-errbg);
+    color: var(--p-err);
+  }
+  .py-309-lesson .py-309-note p,
+  .py-309-lesson .py-309-good p,
+  .py-309-lesson .py-309-warn p {
+    margin: 0.2rem 0;
+  }
+  .py-309-lesson .py-309-wrap {
+    overflow-x: auto;
+    margin: 1rem 0;
+  }
+  .py-309-lesson table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.95rem;
+  }
+  .py-309-lesson th,
+  .py-309-lesson td {
+    border-bottom: 1px solid var(--p-line);
+    padding: 0.5rem 0.6rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  .py-309-lesson .py-309-nav {
+    margin: 1.2rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    font-size: 0.95rem;
+  }
+  .py-309-lesson .py-309-nav a {
+    color: var(--p-accent);
+  }
+  .py-309-lesson ul,
+  .py-309-lesson ol {
+    padding-left: 1.3rem;
+  }
+  .py-309-lesson li {
+    margin: 0.3rem 0;
+  }
+
+  .py-309-lesson {
+    --p-on: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    .py-309-lesson {
+      --p-on: #0b1020;
+    }
+  }
+  .py-309-lesson .py-309-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 1rem 0 1.6rem;
+    padding-bottom: 1.1rem;
+  }
+  .py-309-lesson .py-309-cell {
+    position: relative;
+    min-width: 2.5rem;
+    height: 2.5rem;
+    padding: 0 0.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    border: 2px solid var(--p-line);
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-weight: 600;
+    background: var(--p-code);
+    color: var(--p-muted);
+  }
+  .py-309-lesson .py-309-on {
+    background: var(--p-accent);
+    border-color: var(--p-accent);
+    color: var(--p-on);
+  }
+  .py-309-lesson .py-309-wall {
+    background: transparent;
+    border: 2px dashed var(--p-err);
+    color: var(--p-err);
+  }
+  .py-309-lesson .py-309-cell[data-tag]::after {
+    content: attr(data-tag);
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 3px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    white-space: nowrap;
+    color: var(--p-muted);
+  }
+  .py-309-lesson .py-309-wall[data-tag]::after {
+    color: var(--p-err);
+  }
+  .py-309-lesson .py-309-chip {
+    display: inline-block;
+    border: 1px solid var(--p-line);
+    border-radius: 10px;
+    padding: 0.35rem 0.7rem;
+    background: var(--p-notebg);
+    margin: 0.2rem 0.3rem 0.2rem 0;
+    font-size: 0.95rem;
+  }
+  .py-309-lesson .py-309-hid {
+    opacity: 0.6;
+    border-style: dashed;
+    font-style: italic;
+  }
+  .py-309-lesson .py-309-dim {
+    opacity: 0.55;
+    font-style: italic;
+  }
+  .py-309-lesson .py-309-legend {
+    font-size: 0.9rem;
+    color: var(--p-muted);
+    margin: -0.8rem 0 1rem;
+  }
+  .py-309-lesson .py-309-play {
+    border: 1px solid var(--p-line);
+    border-radius: 12px;
+    padding: 1rem;
+    margin: 1rem 0;
+    background: var(--p-notebg);
+  }
+  .py-309-lesson .py-309-modes label {
+    display: block;
+    margin: 0.2rem 0;
+    cursor: pointer;
+  }
+  .py-309-lesson .py-309-ctl {
+    display: grid;
+    grid-template-columns: minmax(6rem, auto) 1fr 2.2rem;
+    gap: 0.4rem 0.8rem;
+    align-items: center;
+    margin: 0.8rem 0;
+  }
+  .py-309-lesson .py-309-ctl input[type="range"] {
+    width: 100%;
+  }
+  .py-309-lesson .py-309-ctl input:disabled {
+    opacity: 0.4;
+  }
+  .py-309-lesson .py-309-call {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 0.4rem 0;
+  }
+  .py-309-lesson .py-309-result {
+    min-height: 1.6em;
+  }
+  .py-309-lesson details {
+    margin: 0.5rem 0;
+    border: 1px solid var(--p-line);
+    border-radius: 8px;
+    padding: 0.5rem 0.8rem;
+  }
+  .py-309-lesson summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--p-accent);
+  }
+
+  .py-309-lesson .py-309-alt {
+    background: #f59e0b;
+    border-color: #f59e0b;
+    color: #1a1200;
+    font-weight: 700;
+  }
+  .py-309-lesson .py-309-cap {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--p-muted);
+    margin: 0.9rem 0 -0.7rem;
+  }
+
+  .py-309-lesson .py-309-list {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 1.8rem 0 2rem;
+  }
+  .py-309-lesson .py-309-item {
+    position: relative;
+    min-width: 4rem;
+    padding: 0.55rem 0.8rem;
+    border: 2px solid var(--p-accent);
+    margin-left: -2px;
+    text-align: center;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    background: var(--p-code);
+  }
+  .py-309-lesson .py-309-item:first-child {
+    border-radius: 8px 0 0 8px;
+    margin-left: 0;
+  }
+  .py-309-lesson .py-309-item:last-child {
+    border-radius: 0 8px 8px 0;
+  }
+  .py-309-lesson .py-309-item[data-pos]::after {
+    content: attr(data-pos);
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 3px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--p-accent);
+  }
+  .py-309-lesson .py-309-item[data-neg]::before {
+    content: attr(data-neg);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-bottom: 3px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--p-err);
+  }
+  .py-309-lesson .py-309-hl {
+    background: var(--p-accent);
+    color: var(--p-on);
+  }
+  .py-309-lesson .py-309-alias {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    margin: 1rem 0;
+  }
+  .py-309-lesson .py-309-names {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .py-309-lesson .py-309-arrow {
+    font-size: 1.6rem;
+    color: var(--p-accent);
+  }
+  .py-309-lesson .py-309-use {
+    border-left: 4px solid var(--p-accent);
+    background: var(--p-notebg);
+    padding: 0.6rem 0.9rem;
+    border-radius: 0 8px 8px 0;
+    margin: 1rem 0;
+  }
+  .py-309-lesson .py-309-use p {
+    margin: 0.2rem 0;
+  }
+
+  .py-309-lesson .py-309-flow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.8rem 1.2rem;
+    margin: 1.2rem 0 1.4rem;
+  }
+  .py-309-lesson .py-309-flow .py-309-list {
+    margin: 0.4rem 0;
+  }
+  .py-309-lesson .py-309-cap {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--p-muted);
+    margin-bottom: 0.2rem;
+  }
+  .py-309-lesson .py-309-arrowbox {
+    text-align: center;
+  }
+  .py-309-lesson .py-309-skip {
+    opacity: 0.4;
+    text-decoration: line-through;
+  }
+  .py-309-lesson .py-309-empty {
+    border-style: dashed;
+    color: var(--p-muted);
+    font-style: italic;
+  }
+  .py-309-lesson .py-309-word {
+    border-left: 4px solid var(--p-accent);
+    padding: 0.1rem 0 0.1rem 0.8rem;
+    margin: 0.7rem 0;
+  }
+</style>
+<div class="py-309-lesson">
+  <h1>Lists + loops: building and moving</h1>
+  <p class="py-309-lead">
+    You now know three things: <b>lists</b>, <b>list methods</b> and
+    <b>loops</b>. This lesson puts them to work <b>together</b>. A loop will
+    read one list, and use methods to fill, change or empty
+    <em>another</em> list. Nothing here is brand new. It’s all things you
+    already know, just teamed up. We’ll go slowly and meet a few friendly new
+    words along the way.
+  </p>
+  <nav class="py-309-nav">
+    <a href="#py-309-words">1. New words</a
+    ><a href="#py-309-idea">2. The big idea</a
+    ><a href="#py-309-refresh">3. Quick refresher</a
+    ><a href="#py-309-build">4. Build a list</a
+    ><a href="#py-309-filter">5. Filter and search</a
+    ><a href="#py-309-move">6. Move items</a
+    ><a href="#py-309-office">7. Ticket office</a
+    ><a href="#py-309-which">8. Which job?</a
+    ><a href="#py-309-mistakes">9. Mistakes</a
+    ><a href="#py-309-recap">10. Recap</a>
+  </nav>
+
+  <h2 id="py-309-words">1. A few new words (they’re easier than they sound)</h2>
+  <p>
+    Programmers use a few words again and again. Here they are in plain English,
+    so nothing surprises you later:
+  </p>
+  <div class="py-309-word">
+    <p>
+      <b>source list</b>: the list we <em>read from</em>. We don’t change it
+      (usually).
+    </p>
+  </div>
+  <div class="py-309-word">
+    <p>
+      <b>result list</b>: the <em>new</em> list we fill up while the loop runs.
+    </p>
+  </div>
+  <div class="py-309-word">
+    <p>
+      <b>build</b>: start with an empty list <code>[]</code> and add values to
+      it, one at a time.
+    </p>
+  </div>
+  <div class="py-309-word">
+    <p>
+      <b>filter</b>: keep only the values that pass a test, and leave the rest
+      out.
+    </p>
+  </div>
+  <div class="py-309-word">
+    <p>
+      <b>search</b>: look through values to find the ones that match what we
+      want.
+    </p>
+  </div>
+  <div class="py-309-word">
+    <p>
+      <b>transfer</b> (or <b>move</b>): take a value <em>out of</em> one list
+      and put it <em>into</em> another.
+    </p>
+  </div>
+  <div class="py-309-word">
+    <p>
+      <b>in place</b>: changing the list itself, instead of making a new one.
+    </p>
+  </div>
+
+  <h2 id="py-309-idea">2. The big idea</h2>
+  <p>
+    Most list-and-loop jobs look like this: a loop reads the <b>source list</b>,
+    makes a decision about each value, and puts what it wants into a
+    <b>result list</b>:
+  </p>
+  <div class="py-309-flow">
+    <div>
+      <div class="py-309-cap">source list: scores</div>
+      <div class="py-309-list">
+        <span class="py-309-item">80</span><span class="py-309-item">95</span
+        ><span class="py-309-item py-309-skip">65</span
+        ><span class="py-309-item">100</span><span class="py-309-item">70</span>
+      </div>
+    </div>
+    <div class="py-309-arrowbox">
+      <span class="py-309-arrow">→</span>
+      <div class="py-309-cap">loop + if score &gt;= 70</div>
+    </div>
+    <div>
+      <div class="py-309-cap">result list: passed</div>
+      <div class="py-309-list">
+        <span class="py-309-item">80</span><span class="py-309-item">95</span
+        ><span class="py-309-item">100</span><span class="py-309-item">70</span>
+      </div>
+    </div>
+  </div>
+  <p class="py-309-legend">
+    The 65 fails the test, so it doesn’t make it into the result list.
+  </p>
+  <p>There are three kinds of jobs, and the lesson has one section for each:</p>
+  <ol>
+    <li><b>Build</b> a new list from scratch.</li>
+    <li><b>Filter or search</b>, picking out only some values.</li>
+    <li><b>Move</b> values from one list into another.</li>
+  </ol>
+
+  <h2 id="py-309-refresh">3. A quick refresher</h2>
+  <p>
+    You will use these tools all the time. If one looks unfamiliar, no problem,
+    a quick re-read of the lists lessons will fix that:
+  </p>
+  <div class="py-309-wrap">
+    <table>
+      <tr>
+        <th>Tool</th>
+        <th>What it does</th>
+      </tr>
+      <tr>
+        <td><code>append(x)</code></td>
+        <td>Adds <code>x</code> to the end of the list</td>
+      </tr>
+      <tr>
+        <td><code>insert(i, x)</code></td>
+        <td>Adds <code>x</code> at position <code>i</code></td>
+      </tr>
+      <tr>
+        <td><code>pop(i)</code></td>
+        <td>
+          Removes the value at position <code>i</code> (default: last) and gives
+          it back
+        </td>
+      </tr>
+      <tr>
+        <td><code>remove(x)</code></td>
+        <td>Removes the first <code>x</code> it finds</td>
+      </tr>
+      <tr>
+        <td><code>copy()</code></td>
+        <td>Makes an independent copy</td>
+      </tr>
+      <tr>
+        <td><code>index(x)</code> / <code>count(x)</code></td>
+        <td>
+          Where is the first <code>x</code>? / How many <code>x</code> are
+          there?
+        </td>
+      </tr>
+      <tr>
+        <td><code>len()</code>, <code>in</code>, <code>sort()</code></td>
+        <td>How many? Is it there? Put it in order</td>
+      </tr>
+    </table>
+  </div>
+  <p>
+    And your three loop shapes: <code>for value in my_list:</code> (just the
+    values), <code>for i in range(len(my_list)):</code> (positions), and
+    <code>for i, value in enumerate(my_list):</code> (both).
+  </p>
+
+  <h2 id="py-309-build">4. Job one: build a new list</h2>
+  <p>Here is the recipe. It has four steps, and it works every time:</p>
+  <div class="py-309-note">
+    <p>
+      <b>1.</b> Make an empty list. <b>2.</b> Start a loop. <b>3.</b> Inside the
+      loop, <code>append</code> something. <b>4.</b> Use the finished list
+      <em>after</em> the loop.
+    </p>
+  </div>
+  <p>
+    Let’s build a list of squares. The values come from <code>range</code> this
+    time, and the result is a brand new list:
+  </p>
+  <pre class="py-309-code">
+result = []
+for n in range(1, 6):
+    result.append(n * n)
+print(result)</pre
+  >
+  <pre class="py-309-out">[1, 4, 9, 16, 25]</pre>
+  <p>If you want to <b>watch</b> the list grow, print inside the loop:</p>
+  <pre class="py-309-code">
+result = []
+for n in range(1, 4):
+    result.append(n * n)
+    print(result)</pre
+  >
+  <pre class="py-309-out">
+[1]
+[1, 4]
+[1, 4, 9]</pre
+  >
+  <p>
+    The same recipe works with a <b>source list</b>. Here the loop reads the
+    prices and builds a list of doubled prices. The original list is untouched:
+  </p>
+  <pre class="py-309-code">
+prices = [5, 10, 15]
+doubled = []
+for price in prices:
+    doubled.append(price * 2)
+print(doubled)
+print(prices)</pre
+  >
+  <pre class="py-309-out">
+[10, 20, 30]
+[5, 10, 15]</pre
+  >
+  <p>
+    You can also read <b>two</b> source lists at once, using the position to
+    match them. Remember <code>str()</code>, which turns a number into text so
+    <code>+</code> can join it:
+  </p>
+  <pre class="py-309-code">
+names = ["Ana", "Ben"]
+scores = [80, 95]
+labels = []
+for i in range(len(names)):
+    labels.append(names[i] + " scored " + str(scores[i]))
+print(labels)</pre
+  >
+  <pre class="py-309-out">['Ana scored 80', 'Ben scored 95']</pre>
+
+  <h2 id="py-309-filter">5. Job two: filter and search</h2>
+  <p>
+    To <b>filter</b>, add an <code>if</code> before the <code>append</code>.
+    Only values that pass the test get added:
+  </p>
+  <pre class="py-309-code">
+scores = [80, 95, 65, 100, 70]
+passed = []
+for score in scores:
+    if score >= 70:
+        passed.append(score)
+print(passed)</pre
+  >
+  <pre class="py-309-out">[80, 95, 100, 70]</pre>
+  <p>
+    You can also <b>search</b> a range of numbers, and keep the ones you find.
+    Here we collect the multiples of 3 up to 12:
+  </p>
+  <pre class="py-309-code">
+found = []
+for n in range(1, 13):
+    if n % 3 == 0:
+        found.append(n)
+print(found)</pre
+  >
+  <pre class="py-309-out">[3, 6, 9, 12]</pre>
+  <p>
+    <b>Finding every position.</b> The method <code>index()</code> only tells
+    you where the <em>first</em> match is. A loop can find <b>all</b> of them,
+    and store the positions in a new list:
+  </p>
+  <pre class="py-309-code">
+letters = ["a", "b", "a", "c", "a"]
+places = []
+for i in range(len(letters)):
+    if letters[i] == "a":
+        places.append(i)
+print(letters.index("a"))
+print(places)</pre
+  >
+  <pre class="py-309-out">
+0
+[0, 2, 4]</pre
+  >
+  <p>
+    <b>Leaving out duplicates.</b> Use <code>not in</code> to only add a value
+    if the result list doesn’t have it yet:
+  </p>
+  <pre class="py-309-code">
+nums = [3, 1, 3, 2, 1]
+unique = []
+for n in nums:
+    if n not in unique:
+        unique.append(n)
+print(unique)</pre
+  >
+  <pre class="py-309-out">[3, 1, 2]</pre>
+  <p>
+    And one job that needs <b>no loop at all</b>, because sorting and slicing do
+    it for you: the top 3 scores.
+  </p>
+  <pre class="py-309-code">
+scores = [80, 95, 65, 100, 70]
+top = sorted(scores, reverse=True)[:3]
+print(top)</pre
+  >
+  <pre class="py-309-out">[100, 95, 80]</pre>
+
+  <h2 id="py-309-move">6. Job three: move items from one list to another</h2>
+  <p>
+    Sometimes we don’t want to <em>copy</em> values, we want to <b>move</b> them
+    out of one list and into another. Think of people leaving the waiting line
+    and joining the “served” group:
+  </p>
+  <div class="py-309-flow">
+    <div>
+      <div class="py-309-cap">BEFORE · source list: waiting</div>
+      <div class="py-309-list">
+        <span class="py-309-item">Ana</span><span class="py-309-item">Ben</span
+        ><span class="py-309-item">Cara</span>
+      </div>
+    </div>
+    <div>
+      <div class="py-309-cap">BEFORE · result list: served</div>
+      <div class="py-309-list">
+        <span class="py-309-item py-309-empty">empty</span>
+      </div>
+    </div>
+  </div>
+  <div class="py-309-flow">
+    <div>
+      <div class="py-309-cap">AFTER · source list: waiting</div>
+      <div class="py-309-list">
+        <span class="py-309-item py-309-empty">empty</span>
+      </div>
+    </div>
+    <div class="py-309-arrowbox">
+      <span class="py-309-arrow">→</span>
+      <div class="py-309-cap">loop with pop and append</div>
+    </div>
+    <div>
+      <div class="py-309-cap">AFTER · result list: served</div>
+      <div class="py-309-list">
+        <span class="py-309-item">Ana</span><span class="py-309-item">Ben</span
+        ><span class="py-309-item">Cara</span>
+      </div>
+    </div>
+  </div>
+  <p>
+    To move one value, we use <code>pop</code> to take it out (it hands the
+    value back!) and <code>append</code> to put it in the other list:
+  </p>
+  <pre class="py-309-code">
+waiting = ["Ana", "Ben", "Cara"]
+served = []
+for _ in range(len(waiting)):
+    person = waiting.pop(0)
+    print("Serving", person)
+    served.append(person)
+print(waiting)
+print(served)</pre
+  >
+  <pre class="py-309-out">
+Serving Ana
+Serving Ben
+Serving Cara
+[]
+['Ana', 'Ben', 'Cara']</pre
+  >
+  <p>Here is what each round looks like:</p>
+  <div class="py-309-wrap">
+    <table>
+      <tr>
+        <th>Round</th>
+        <th><code>person</code></th>
+        <th><code>waiting</code> after</th>
+        <th><code>served</code> after</th>
+      </tr>
+      <tr>
+        <td>1</td>
+        <td>"Ana"</td>
+        <td>['Ben', 'Cara']</td>
+        <td>['Ana']</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>"Ben"</td>
+        <td>['Cara']</td>
+        <td>['Ana', 'Ben']</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>"Cara"</td>
+        <td>[]</td>
+        <td>['Ana', 'Ben', 'Cara']</td>
+      </tr>
+    </table>
+  </div>
+  <p>
+    <b>Why <code>range(len(waiting))</code>?</b> The list is
+    <em>shrinking</em> while we work. <code>len(waiting)</code> is worked out
+    <b>once</b>, at the start (3), so the loop runs exactly 3 times, no matter
+    how small the list becomes. We aren’t looping over the list we are changing,
+    and that’s what keeps it safe. The underscore <code>_</code> just means “I
+    don’t need the loop number”.
+  </p>
+  <p>
+    A cute trick: <code>pop()</code> with no number takes from the <b>end</b>,
+    so moving everything this way gives you the values in <b>reverse</b>:
+  </p>
+  <pre class="py-309-code">
+a = [1, 2, 3]
+b = []
+for _ in range(len(a)):
+    b.append(a.pop())
+print(a, b)</pre
+  >
+  <pre class="py-309-out">[] [3, 2, 1]</pre>
+  <p>
+    <b>Moving only some values.</b> Say we want to move the even numbers out of
+    <code>nums</code> into <code>evens</code>. If we loop directly over
+    <code>nums</code> while removing from it, values get skipped:
+  </p>
+  <pre class="py-309-code">
+nums = [2, 4, 6, 1, 3]
+evens = []
+for n in nums:
+    if n % 2 == 0:
+        nums.remove(n)
+        evens.append(n)
+print(nums, evens)</pre
+  >
+  <pre class="py-309-out">[4, 1, 3] [2, 6]</pre>
+  <p>
+    The 4 was missed, because the list shifted under the loop’s feet. The safe
+    fix is to loop over a <b>copy</b>, and change the original:
+  </p>
+  <pre class="py-309-code">
+nums = [2, 4, 6, 1, 3]
+evens = []
+for n in nums.copy():
+    if n % 2 == 0:
+        nums.remove(n)
+        evens.append(n)
+print(nums, evens)</pre
+  >
+  <pre class="py-309-out">[1, 3] [2, 4, 6]</pre>
+  <div class="py-309-note">
+    <p>
+      <b>Rule of thumb:</b> never add or remove values from the very list your
+      loop is walking through. Loop over a <code>copy()</code>, or loop with
+      <code>range(len(...))</code> worked out at the start.
+    </p>
+  </div>
+
+  <h2 id="py-309-office">7. Putting it together: the ticket office</h2>
+  <p>
+    Here is a job that uses everything. Visitors have names and ages, and we
+    want to sort them into a <b>kids</b> list (under 12) and an
+    <b>adults</b> list. We use the position to match the two source lists, an
+    <code>if / else</code> to decide, and <code>append</code> to fill the result
+    lists:
+  </p>
+  <pre class="py-309-code">
+names = ["Ana", "Ben", "Cara", "Dan"]
+ages = [8, 25, 11, 40]
+kids = []
+adults = []
+for i in range(len(names)):
+    if ages[i] < 12:
+        kids.append(names[i])
+    else:
+        adults.append(names[i])
+print("Kids:", kids)
+print("Adults:", adults)</pre
+  >
+  <pre class="py-309-out">
+Kids: ['Ana', 'Cara']
+Adults: ['Ben', 'Dan']</pre
+  >
+  <p>
+    Once the result lists exist, all your list methods work on them, with no
+    loop needed:
+  </p>
+  <pre class="py-309-code">
+names = ["Ana", "Ben", "Cara", "Dan"]
+ages = [8, 25, 11, 40]
+kids = []
+adults = []
+for i in range(len(names)):
+    if ages[i] < 12:
+        kids.append(names[i])
+    else:
+        adults.append(names[i])
+print("Kids count:", len(kids))
+adults.insert(0, "Guide")
+print(adults)
+kids.sort(reverse=True)
+print(kids)</pre
+  >
+  <pre class="py-309-out">
+Kids count: 2
+['Guide', 'Ben', 'Dan']
+['Cara', 'Ana']</pre
+  >
+
+  <h2 id="py-309-which">8. Which job do I need?</h2>
+  <div class="py-309-wrap">
+    <table>
+      <tr>
+        <th>I want to…</th>
+        <th>Pattern</th>
+      </tr>
+      <tr>
+        <td>Make a new list from the old values</td>
+        <td>
+          <code>result = []</code> then <code>result.append(...)</code> in the
+          loop
+        </td>
+      </tr>
+      <tr>
+        <td>Keep only some values</td>
+        <td>Add an <code>if</code> before the <code>append</code></td>
+      </tr>
+      <tr>
+        <td>Find <b>all</b> positions of a value</td>
+        <td>
+          Loop over <code>range(len(...))</code>, <code>append(i)</code> when it
+          matches
+        </td>
+      </tr>
+      <tr>
+        <td>Avoid duplicates</td>
+        <td><code>if n not in result:</code></td>
+      </tr>
+      <tr>
+        <td>Move values to another list</td>
+        <td><code>pop</code> from one, <code>append</code> to the other</td>
+      </tr>
+      <tr>
+        <td>Remove unwanted values</td>
+        <td>Often easiest: build a new list of the values to <b>keep</b></td>
+      </tr>
+    </table>
+  </div>
+  <p>
+    That last row deserves an example. Instead of removing the 2s from a list,
+    just build a list of everything that <b>isn’t</b> a 2:
+  </p>
+  <pre class="py-309-code">
+nums = [3, 2, 5, 2, 7]
+clean = []
+for n in nums:
+    if n != 2:
+        clean.append(n)
+print(clean)
+print(nums)</pre
+  >
+  <pre class="py-309-out">
+[3, 5, 7]
+[3, 2, 5, 2, 7]</pre
+  >
+  <p>No skipped values, and you keep the original too.</p>
+
+  <h2 id="py-309-mistakes">9. Common mistakes</h2>
+  <p>
+    Making the result list <b>inside</b> the loop wipes it every round, just
+    like a counter would:
+  </p>
+  <pre class="py-309-code">
+for n in range(1, 4):
+    result = []
+    result.append(n)
+print(result)</pre
+  >
+  <pre class="py-309-out">[3]</pre>
+  <p>
+    And <code>result = scores</code> does <b>not</b> make a new list. It gives
+    the same list a second name, so changing one changes both:
+  </p>
+  <pre class="py-309-code">
+scores = [80, 95]
+result = scores
+result.append(100)
+print(scores)</pre
+  >
+  <pre class="py-309-out">[80, 95, 100]</pre>
+  <div class="py-309-wrap">
+    <table>
+      <tr>
+        <th>Mistake</th>
+        <th>What happens</th>
+        <th>Fix</th>
+      </tr>
+      <tr>
+        <td><code>result = []</code> inside the loop</td>
+        <td>The list restarts every round</td>
+        <td>Create it once, before the loop</td>
+      </tr>
+      <tr>
+        <td>Forgetting <code>append</code></td>
+        <td>The loop works things out, but nothing is saved</td>
+        <td>Add the value to the result list</td>
+      </tr>
+      <tr>
+        <td><code>result = result.append(x)</code></td>
+        <td><code>result</code> becomes <code>None</code></td>
+        <td>Just call <code>result.append(x)</code></td>
+      </tr>
+      <tr>
+        <td><code>result = scores</code></td>
+        <td>Both names share one list</td>
+        <td>Use <code>[]</code>, or <code>scores.copy()</code></td>
+      </tr>
+      <tr>
+        <td>Removing from the list you are looping over</td>
+        <td>Values get skipped</td>
+        <td>Loop over a <code>copy()</code>, or build a keeper list</td>
+      </tr>
+      <tr>
+        <td><code>append(["a", "b"])</code> to add two values</td>
+        <td>A list nested inside the list</td>
+        <td>Use <code>extend</code></td>
+      </tr>
+      <tr>
+        <td>Printing the result inside the loop</td>
+        <td>You see it grow, not the finished list</td>
+        <td>Print after the loop</td>
+      </tr>
+    </table>
+  </div>
+
+  <h2 id="py-309-recap">10. Recap</h2>
+  <div class="py-309-wrap">
+    <table>
+      <tr>
+        <th>Word</th>
+        <th>In one line</th>
+      </tr>
+      <tr>
+        <td>source list</td>
+        <td>The list you read from</td>
+      </tr>
+      <tr>
+        <td>result list</td>
+        <td>The new list you fill up</td>
+      </tr>
+      <tr>
+        <td>build</td>
+        <td><code>[]</code>, loop, <code>append</code></td>
+      </tr>
+      <tr>
+        <td>filter</td>
+        <td>Add an <code>if</code> before <code>append</code></td>
+      </tr>
+      <tr>
+        <td>search</td>
+        <td>Look for matches, and store them (or their positions)</td>
+      </tr>
+      <tr>
+        <td>move</td>
+        <td>
+          <code>pop</code> out of one list, <code>append</code> into another
+        </td>
+      </tr>
+    </table>
+  </div>
+  <div class="py-309-good">
+    <p>
+      <b>Remember the recipe:</b> make the empty list <em>before</em> the loop,
+      put the <code>if</code> and the <code>append</code> <em>inside</em> it,
+      and use the finished list <em>after</em> it. And never change the list
+      your loop is walking through.
+    </p>
+  </div>
+</div>
+<script>
+  (function () {
+    var re =
+      /(#.*$)|(f?"[^"\n]*"|f?'[^'\n]*')|\b(print|input|int|str|range|len|list|max|min|sum|sorted|type|enumerate)\b|\b(if|elif|else|and|or|not|True|False|None|match|case|as|for|in|break|continue|del)\b/gm;
+    document
+      .querySelectorAll(".py-309-lesson pre.py-309-code")
+      .forEach(function (el) {
+        var t = el.textContent
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+        el.innerHTML = t.replace(re, function (m, c, s, b, k) {
+          return c
+            ? '<span class="py-309-c">' + c + "</span>"
+            : s
+              ? '<span class="py-309-s">' + s + "</span>"
+              : b
+                ? '<span class="py-309-b">' + b + "</span>"
+                : '<span class="py-309-k">' + k + "</span>";
+        });
+      });
+  })();
+</script>
