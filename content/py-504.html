@@ -1,0 +1,1189 @@
+<style>
+  .py-307-lesson {
+    --p-ink: #1d2333;
+    --p-muted: #5a6479;
+    --p-accent: #2f4fd8;
+    --p-line: #d9ddea;
+    --p-code: #ebeef7;
+    --p-str: #1b7a4b;
+    --p-com: #7a8499;
+    --p-kw: #b0307a;
+    --p-out: #1b2133;
+    --p-outink: #dbe4ff;
+    --p-errbg: #fdeeee;
+    --p-err: #a11d1d;
+    --p-okbg: #e8f6ee;
+    --p-ok: #17653d;
+    --p-notebg: #eef1ff;
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 1rem;
+    color: var(--p-ink);
+    font:
+      18px/1.65 system-ui,
+      -apple-system,
+      "Segoe UI",
+      Roboto,
+      sans-serif;
+    box-sizing: border-box;
+  }
+  @media (prefers-color-scheme: dark) {
+    .py-307-lesson {
+      --p-ink: #e6e9f4;
+      --p-muted: #9aa3b8;
+      --p-accent: #8ea2ff;
+      --p-line: #2b3144;
+      --p-code: #1b2030;
+      --p-str: #6fd6a1;
+      --p-com: #7f8aa3;
+      --p-kw: #f08ccb;
+      --p-out: #0a0d16;
+      --p-outink: #cfd9ff;
+      --p-errbg: #2a1719;
+      --p-err: #ff9d9d;
+      --p-okbg: #142a1e;
+      --p-ok: #8fe3b4;
+      --p-notebg: #1a2040;
+    }
+  }
+  .py-307-lesson * {
+    box-sizing: border-box;
+  }
+  .py-307-lesson h1 {
+    font-size: 2.2rem;
+    line-height: 1.15;
+    margin: 0 0 0.6rem;
+  }
+  .py-307-lesson h2 {
+    font-size: 1.5rem;
+    line-height: 1.25;
+    margin: 3rem 0 0.6rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--p-line);
+  }
+  .py-307-lesson .py-307-sub {
+    margin-top: 2rem;
+  }
+  .py-307-lesson p {
+    margin: 0.7rem 0;
+    max-width: 40rem;
+  }
+  .py-307-lesson .py-307-lead {
+    color: var(--p-muted);
+    font-size: 1.1rem;
+  }
+  .py-307-lesson code,
+  .py-307-lesson pre {
+    font-family: ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  .py-307-lesson p code,
+  .py-307-lesson li code,
+  .py-307-lesson td code,
+  .py-307-lesson th code {
+    background: var(--p-code);
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+    font-size: 0.88em;
+  }
+  .py-307-lesson pre {
+    margin: 0.9rem 0;
+    padding: 0.9rem 1rem;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    max-width: 100%;
+  }
+  .py-307-lesson .py-307-code {
+    background: var(--p-code);
+    border-left: 4px solid var(--p-accent);
+  }
+  .py-307-lesson .py-307-out {
+    background: var(--p-out);
+    color: var(--p-outink);
+    margin-top: -0.4rem;
+    border-radius: 0 0 8px 8px;
+  }
+  .py-307-lesson .py-307-out::before {
+    content: "Output";
+    display: block;
+    color: #8b97c4;
+    font-size: 0.75rem;
+    margin-bottom: 0.3rem;
+  }
+  .py-307-lesson .py-307-s {
+    color: var(--p-str);
+  }
+  .py-307-lesson .py-307-c {
+    color: var(--p-com);
+    font-style: italic;
+  }
+  .py-307-lesson .py-307-b {
+    color: var(--p-accent);
+    font-weight: 600;
+  }
+  .py-307-lesson .py-307-k {
+    color: var(--p-kw);
+    font-weight: 600;
+  }
+  .py-307-lesson .py-307-note,
+  .py-307-lesson .py-307-good,
+  .py-307-lesson .py-307-warn {
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    margin: 1rem 0;
+  }
+  .py-307-lesson .py-307-note {
+    background: var(--p-notebg);
+  }
+  .py-307-lesson .py-307-good {
+    background: var(--p-okbg);
+    color: var(--p-ok);
+  }
+  .py-307-lesson .py-307-warn {
+    background: var(--p-errbg);
+    color: var(--p-err);
+  }
+  .py-307-lesson .py-307-note p,
+  .py-307-lesson .py-307-good p,
+  .py-307-lesson .py-307-warn p {
+    margin: 0.2rem 0;
+  }
+  .py-307-lesson .py-307-wrap {
+    overflow-x: auto;
+    margin: 1rem 0;
+  }
+  .py-307-lesson table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.95rem;
+  }
+  .py-307-lesson th,
+  .py-307-lesson td {
+    border-bottom: 1px solid var(--p-line);
+    padding: 0.5rem 0.6rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  .py-307-lesson .py-307-nav {
+    margin: 1.2rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    font-size: 0.95rem;
+  }
+  .py-307-lesson .py-307-nav a {
+    color: var(--p-accent);
+  }
+  .py-307-lesson ul,
+  .py-307-lesson ol {
+    padding-left: 1.3rem;
+  }
+  .py-307-lesson li {
+    margin: 0.3rem 0;
+  }
+
+  .py-307-lesson {
+    --p-on: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    .py-307-lesson {
+      --p-on: #0b1020;
+    }
+  }
+  .py-307-lesson .py-307-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 1rem 0 1.6rem;
+    padding-bottom: 1.1rem;
+  }
+  .py-307-lesson .py-307-cell {
+    position: relative;
+    min-width: 2.5rem;
+    height: 2.5rem;
+    padding: 0 0.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    border: 2px solid var(--p-line);
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-weight: 600;
+    background: var(--p-code);
+    color: var(--p-muted);
+  }
+  .py-307-lesson .py-307-on {
+    background: var(--p-accent);
+    border-color: var(--p-accent);
+    color: var(--p-on);
+  }
+  .py-307-lesson .py-307-wall {
+    background: transparent;
+    border: 2px dashed var(--p-err);
+    color: var(--p-err);
+  }
+  .py-307-lesson .py-307-cell[data-tag]::after {
+    content: attr(data-tag);
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 3px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    white-space: nowrap;
+    color: var(--p-muted);
+  }
+  .py-307-lesson .py-307-wall[data-tag]::after {
+    color: var(--p-err);
+  }
+  .py-307-lesson .py-307-chip {
+    display: inline-block;
+    border: 1px solid var(--p-line);
+    border-radius: 10px;
+    padding: 0.35rem 0.7rem;
+    background: var(--p-notebg);
+    margin: 0.2rem 0.3rem 0.2rem 0;
+    font-size: 0.95rem;
+  }
+  .py-307-lesson .py-307-hid {
+    opacity: 0.6;
+    border-style: dashed;
+    font-style: italic;
+  }
+  .py-307-lesson .py-307-dim {
+    opacity: 0.55;
+    font-style: italic;
+  }
+  .py-307-lesson .py-307-legend {
+    font-size: 0.9rem;
+    color: var(--p-muted);
+    margin: -0.8rem 0 1rem;
+  }
+  .py-307-lesson .py-307-play {
+    border: 1px solid var(--p-line);
+    border-radius: 12px;
+    padding: 1rem;
+    margin: 1rem 0;
+    background: var(--p-notebg);
+  }
+  .py-307-lesson .py-307-modes label {
+    display: block;
+    margin: 0.2rem 0;
+    cursor: pointer;
+  }
+  .py-307-lesson .py-307-ctl {
+    display: grid;
+    grid-template-columns: minmax(6rem, auto) 1fr 2.2rem;
+    gap: 0.4rem 0.8rem;
+    align-items: center;
+    margin: 0.8rem 0;
+  }
+  .py-307-lesson .py-307-ctl input[type="range"] {
+    width: 100%;
+  }
+  .py-307-lesson .py-307-ctl input:disabled {
+    opacity: 0.4;
+  }
+  .py-307-lesson .py-307-call {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 0.4rem 0;
+  }
+  .py-307-lesson .py-307-result {
+    min-height: 1.6em;
+  }
+  .py-307-lesson details {
+    margin: 0.5rem 0;
+    border: 1px solid var(--p-line);
+    border-radius: 8px;
+    padding: 0.5rem 0.8rem;
+  }
+  .py-307-lesson summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--p-accent);
+  }
+
+  .py-307-lesson .py-307-alt {
+    background: #f59e0b;
+    border-color: #f59e0b;
+    color: #1a1200;
+    font-weight: 700;
+  }
+  .py-307-lesson .py-307-cap {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--p-muted);
+    margin: 0.9rem 0 -0.7rem;
+  }
+
+  .py-307-lesson .py-307-list {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 1.8rem 0 2rem;
+  }
+  .py-307-lesson .py-307-item {
+    position: relative;
+    min-width: 4rem;
+    padding: 0.55rem 0.8rem;
+    border: 2px solid var(--p-accent);
+    margin-left: -2px;
+    text-align: center;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    background: var(--p-code);
+  }
+  .py-307-lesson .py-307-item:first-child {
+    border-radius: 8px 0 0 8px;
+    margin-left: 0;
+  }
+  .py-307-lesson .py-307-item:last-child {
+    border-radius: 0 8px 8px 0;
+  }
+  .py-307-lesson .py-307-item[data-pos]::after {
+    content: attr(data-pos);
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 3px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--p-accent);
+  }
+  .py-307-lesson .py-307-item[data-neg]::before {
+    content: attr(data-neg);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-bottom: 3px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--p-err);
+  }
+  .py-307-lesson .py-307-hl {
+    background: var(--p-accent);
+    color: var(--p-on);
+  }
+  .py-307-lesson .py-307-alias {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    margin: 1rem 0;
+  }
+  .py-307-lesson .py-307-names {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .py-307-lesson .py-307-arrow {
+    font-size: 1.6rem;
+    color: var(--p-accent);
+  }
+  .py-307-lesson .py-307-use {
+    border-left: 4px solid var(--p-accent);
+    background: var(--p-notebg);
+    padding: 0.6rem 0.9rem;
+    border-radius: 0 8px 8px 0;
+    margin: 1rem 0;
+  }
+  .py-307-lesson .py-307-use p {
+    margin: 0.2rem 0;
+  }
+</style>
+<div class="py-307-lesson">
+  <h1>Looping through lists</h1>
+  <p class="py-307-lead">
+    In the last lesson, you could store many values in a list, but you could
+    only look at them one at a time by typing an index. Now we combine lists
+    with <code>for</code> loops, so Python can visit <b>every</b> value on its
+    own. You will learn three ways to loop, how to use the value, the index, or
+    both, how to walk forwards, backwards and in steps, and how to make
+    decisions on the way.
+  </p>
+  <nav class="py-307-nav">
+    <a href="#py-307-why">1. Why?</a
+    ><a href="#py-307-values">2. Looping over values</a
+    ><a href="#py-307-indexes">3. Looping over indexes</a
+    ><a href="#py-307-both">4. Value, index or both?</a
+    ><a href="#py-307-neg">5. Backwards and negative</a
+    ><a href="#py-307-steps">6. Steps</a
+    ><a href="#py-307-ifindex">7. if on the index</a
+    ><a href="#py-307-ifvalue">8. if on the value</a
+    ><a href="#py-307-many">9. Many statements</a
+    ><a href="#py-307-change">10. Changing lists</a
+    ><a href="#py-307-mistakes">11. Mistakes</a
+    ><a href="#py-307-recap">12. Recap</a>
+  </nav>
+
+  <h2 id="py-307-why">1. Why loop over a list?</h2>
+  <p>
+    Here are four scores. To show them all, we would have to write one line per
+    score:
+  </p>
+  <pre class="py-307-code">
+scores = [80, 95, 65, 100]
+print(scores[0])
+print(scores[1])
+print(scores[2])
+print(scores[3])</pre
+  >
+  <pre class="py-307-out">
+80
+95
+65
+100</pre
+  >
+  <p>
+    With 4 scores that is annoying, and with 4,000 it is impossible. A loop does
+    the same job in two lines, however long the list is:
+  </p>
+  <pre class="py-307-code">
+scores = [80, 95, 65, 100]
+for score in scores:
+    print(score)</pre
+  >
+  <pre class="py-307-out">
+80
+95
+65
+100</pre
+  >
+
+  <h2 id="py-307-values">2. Way one: loop over the values</h2>
+  <p>
+    In the <code>range</code> lecture, <code>range(3)</code> was a ticket
+    machine that handed out numbers. A list works the same way, except it hands
+    out <b>its own values</b>, in order, from first to last. The loop variable
+    holds the current value:
+  </p>
+  <pre class="py-307-code">
+names = ["Ana", "Ben", "Cara"]
+for name in names:
+    print("Hello,", name)</pre
+  >
+  <pre class="py-307-out">
+Hello, Ana
+Hello, Ben
+Hello, Cara</pre
+  >
+  <div class="py-307-wrap">
+    <table>
+      <tr>
+        <th>Round</th>
+        <th><code>name</code> is…</th>
+        <th>Output</th>
+      </tr>
+      <tr>
+        <td>1</td>
+        <td>"Ana"</td>
+        <td>Hello, Ana</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>"Ben"</td>
+        <td>Hello, Ben</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>"Cara"</td>
+        <td>Hello, Cara</td>
+      </tr>
+      <tr>
+        <td>4</td>
+        <td colspan="2">no values left, so the loop ends</td>
+      </tr>
+    </table>
+  </div>
+  <p>
+    The loop runs <b>once per value</b>, so a list of 3 values means 3 rounds.
+    An <b>empty list</b> means 0 rounds. It is a good habit to name the list in
+    the plural (<code>names</code>) and the loop variable in the singular
+    (<code>name</code>), so the loop reads like English: “for each name in
+    names”.
+  </p>
+  <div class="py-307-use">
+    <p>
+      <b>Use this when:</b> you only care about <em>what</em> each value is, and
+      not about its position.
+    </p>
+  </div>
+
+  <h2 id="py-307-indexes">3. Way two: loop over the indexes</h2>
+  <p>
+    Sometimes you need to know the <b>position</b> of a value. Then, instead of
+    looping over the values, you loop over the <b>index numbers</b> and use them
+    to fetch the values. The index numbers of a list are exactly what
+    <code>range</code> can produce:
+  </p>
+  <pre class="py-307-code">
+scores = [80, 95, 65, 100]
+for i in range(len(scores)):
+    print("Position", i, "has", scores[i])</pre
+  >
+  <pre class="py-307-out">
+Position 0 has 80
+Position 1 has 95
+Position 2 has 65
+Position 3 has 100</pre
+  >
+  <div class="py-307-list">
+    <span class="py-307-item" data-pos="0">80</span
+    ><span class="py-307-item" data-pos="1">95</span
+    ><span class="py-307-item" data-pos="2">65</span
+    ><span class="py-307-item" data-pos="3">100</span>
+  </div>
+  <p class="py-307-legend">Four values, with indexes 0 to 3.</p>
+  <p>Break down <code>range(len(scores))</code>:</p>
+  <ol>
+    <li><code>len(scores)</code> is <b>4</b>, the number of values.</li>
+    <li>
+      <code>range(4)</code> hands out 0, 1, 2, 3, which are exactly the valid
+      indexes (remember, the fence at 4 is never reached).
+    </li>
+    <li>
+      Inside the loop, <code>i</code> is a plain number and
+      <code>scores[i]</code> fetches the value at that position.
+    </li>
+  </ol>
+  <p>
+    That is why <code>range(len(...))</code> is so common:
+    <b>the last index is always one less than the length</b>, and the range
+    stops just before the length. If you go one too far, Python stops with an
+    error:
+  </p>
+  <pre class="py-307-code">
+scores = [80, 95, 65, 100]
+for i in range(len(scores) + 1):
+    print(scores[i])</pre
+  >
+  <pre class="py-307-out">
+80
+95
+65
+100
+IndexError: list index out of range</pre
+  >
+  <div class="py-307-use">
+    <p>
+      <b>Use this when:</b> you need the position, you want to change the list’s
+      values, or you need to look at two lists at once (next section).
+    </p>
+  </div>
+
+  <h2 id="py-307-both">4. The value, the index, or both?</h2>
+  <p>
+    Two lists often <b>line up by position</b>: the name at index 0 belongs to
+    the score at index 0, and so on. The index is the link between them:
+  </p>
+  <div class="py-307-list">
+    <span class="py-307-item" data-pos="0">Ana<br />80</span
+    ><span class="py-307-item" data-pos="1">Ben<br />95</span
+    ><span class="py-307-item" data-pos="2">Cara<br />65</span
+    ><span class="py-307-item" data-pos="3">Dan<br />100</span>
+  </div>
+  <p class="py-307-legend">
+    Same position, same visitor: the names list and the scores list are matched
+    by index.
+  </p>
+  <pre class="py-307-code">
+names = ["Ana", "Ben", "Cara", "Dan"]
+scores = [80, 95, 65, 100]
+for i in range(len(names)):
+    print(i, names[i], scores[i])</pre
+  >
+  <pre class="py-307-out">
+0 Ana 80
+1 Ben 95
+2 Cara 65
+3 Dan 100</pre
+  >
+  <p>
+    Here <code>i</code> is used three times: printed as the position, and used
+    to fetch from both lists. Because looping with both an index and a value is
+    so common, Python has a helper called <b><code>enumerate</code></b
+    >. It hands out <b>pairs</b>: the position first, then the value:
+  </p>
+  <pre class="py-307-code">
+names = ["Ana", "Ben", "Cara", "Dan"]
+for i, name in enumerate(names):
+    print(i, name)</pre
+  >
+  <pre class="py-307-out">
+0 Ana
+1 Ben
+2 Cara
+3 Dan</pre
+  >
+  <p>
+    Notice the two names, <code>i, name</code>: the first catches the position
+    and the second catches the value. You can start counting at another number,
+    which is great for numbering things from 1:
+  </p>
+  <pre class="py-307-code">
+names = ["Ana", "Ben", "Cara", "Dan"]
+for number, name in enumerate(names, 1):
+    print(number, name)</pre
+  >
+  <pre class="py-307-out">
+1 Ana
+2 Ben
+3 Cara
+4 Dan</pre
+  >
+  <p>Here is how to pick the right style:</p>
+  <div class="py-307-wrap">
+    <table>
+      <tr>
+        <th>I need…</th>
+        <th>Loop style</th>
+      </tr>
+      <tr>
+        <td>Only the <b>values</b></td>
+        <td><code>for value in my_list:</code></td>
+      </tr>
+      <tr>
+        <td>Only the <b>positions</b></td>
+        <td><code>for i in range(len(my_list)):</code></td>
+      </tr>
+      <tr>
+        <td>The position <b>and</b> the value</td>
+        <td><code>for i, value in enumerate(my_list):</code></td>
+      </tr>
+      <tr>
+        <td>
+          Positions, to use <b>several lists</b> or to <b>change</b> the list
+        </td>
+        <td>
+          <code>for i in range(len(my_list)):</code> then
+          <code>my_list[i]</code>
+        </td>
+      </tr>
+      <tr>
+        <td>To <b>skip, reverse or step</b></td>
+        <td><code>range</code> with a start, stop and step (next sections)</td>
+      </tr>
+    </table>
+  </div>
+
+  <h2 id="py-307-neg">5. Walking backwards, and negative indexes</h2>
+  <p>
+    You already know that <code>range</code> can count down. Combine that with
+    the last index (<code>len - 1</code>) to walk through a list
+    <b>from the end</b>. Start at the last index, stop before
+    <code>-1</code> (so that 0 is included), and step by <code>-1</code>:
+  </p>
+  <pre class="py-307-code">
+names = ["Ana", "Ben", "Cara", "Dan"]
+for i in range(len(names) - 1, -1, -1):
+    print(i, names[i])</pre
+  >
+  <pre class="py-307-out">
+3 Dan
+2 Cara
+1 Ben
+0 Ana</pre
+  >
+  <div class="py-307-list">
+    <span class="py-307-item" data-pos="0" data-neg="-4">&quot;Ana&quot;</span
+    ><span class="py-307-item" data-pos="1" data-neg="-3">&quot;Ben&quot;</span
+    ><span class="py-307-item" data-pos="2" data-neg="-2">&quot;Cara&quot;</span
+    ><span class="py-307-item" data-pos="3" data-neg="-1">&quot;Dan&quot;</span>
+  </div>
+  <p class="py-307-legend">
+    Blue below = positive index. Red above = negative index.
+  </p>
+  <p>
+    Every value also has a <b>negative index</b>, and negative indexes work in
+    loops too. To go from the last value to the first using negative indexes,
+    start at <code>-1</code>, step by <code>-1</code>, and put the fence one
+    past <code>-4</code>:
+  </p>
+  <pre class="py-307-code">
+names = ["Ana", "Ben", "Cara", "Dan"]
+for i in range(-1, -len(names) - 1, -1):
+    print(i, names[i])</pre
+  >
+  <pre class="py-307-out">
+-1 Dan
+-2 Cara
+-3 Ben
+-4 Ana</pre
+  >
+  <p>
+    And to go from the <b>first to the last</b> using negative indexes, start at
+    <code>-len</code> and count up to the fence at <code>0</code>:
+  </p>
+  <pre class="py-307-code">
+names = ["Ana", "Ben", "Cara", "Dan"]
+for i in range(-len(names), 0):
+    print(i, names[i])</pre
+  >
+  <pre class="py-307-out">
+-4 Ana
+-3 Ben
+-2 Cara
+-1 Dan</pre
+  >
+  <p>
+    Notice that <code>i</code> itself is negative here, so printing it shows a
+    negative number. The rule for the fence still applies:
+    <code>range(-1, -len(names), -1)</code> would stop before
+    <code>-4</code> and <b>miss Ana</b>.
+  </p>
+  <div class="py-307-use">
+    <p>
+      <b>Use this when:</b> you want the last items first (a “most recent first”
+      list), or you want to count positions from the end.
+    </p>
+  </div>
+
+  <h2 id="py-307-steps">6. Visiting every second or third value</h2>
+  <p>
+    The third value of <code>range</code>, the step, lets you
+    <b>skip</b> positions. Here is a list of six letters:
+  </p>
+  <pre class="py-307-code">
+letters = ["a", "b", "c", "d", "e", "f"]
+for i in range(0, len(letters), 2):
+    print(i, letters[i])</pre
+  >
+  <pre class="py-307-out">
+0 a
+2 c
+4 e</pre
+  >
+  <p>Starting at 1 instead gives the other half:</p>
+  <pre class="py-307-code">
+letters = ["a", "b", "c", "d", "e", "f"]
+for i in range(1, len(letters), 2):
+    print(i, letters[i])</pre
+  >
+  <pre class="py-307-out">
+1 b
+3 d
+5 f</pre
+  >
+  <p>
+    A negative step walks backwards in jumps. Start at the last index again:
+  </p>
+  <pre class="py-307-code">
+letters = ["a", "b", "c", "d", "e", "f"]
+for i in range(len(letters) - 1, -1, -2):
+    print(i, letters[i])</pre
+  >
+  <pre class="py-307-out">
+5 f
+3 d
+1 b</pre
+  >
+  <p>
+    If you only need the <b>values</b>, there is a shortcut: loop over a
+    <b>slice</b> instead, using the same <code>[start:stop:step]</code> idea
+    from the lists lesson:
+  </p>
+  <pre class="py-307-code">
+letters = ["a", "b", "c", "d", "e", "f"]
+for letter in letters[::2]:
+    print(letter, end=" ")
+print()
+for letter in letters[::-1]:
+    print(letter, end=" ")</pre
+  >
+  <pre class="py-307-out">
+a c e
+f e d c b a</pre
+  >
+  <div class="py-307-wrap">
+    <table>
+      <tr>
+        <th>Loop over a slice when…</th>
+        <th>Loop over <code>range</code> with a step when…</th>
+      </tr>
+      <tr>
+        <td>You only need the <b>values</b></td>
+        <td>
+          You need the <b>index</b> too (to print it, or use another list)
+        </td>
+      </tr>
+      <tr>
+        <td>It reads shorter: <code>for x in items[::2]</code></td>
+        <td>You want to change values by position</td>
+      </tr>
+    </table>
+  </div>
+
+  <h2 id="py-307-ifindex">7. Using if / else on the index</h2>
+  <p>
+    When you loop over indexes, you can ask questions about the <b>position</b>.
+    Is it the first? The last? An even or odd position?
+  </p>
+  <pre class="py-307-code">
+names = ["Ana", "Ben", "Cara", "Dan"]
+for i in range(len(names)):
+    if i == 0:
+        print(names[i], "is first")
+    elif i == len(names) - 1:
+        print(names[i], "is last")
+    else:
+        print(names[i], "is in the middle")</pre
+  >
+  <pre class="py-307-out">
+Ana is first
+Ben is in the middle
+Cara is in the middle
+Dan is last</pre
+  >
+  <p>
+    The last index is <code>len(names) - 1</code>, so that is the number to
+    compare with. Remember <code>%</code> from the earlier lesson? It lets us
+    split by even and odd positions, for example to make two teams:
+  </p>
+  <pre class="py-307-code">
+names = ["Ana", "Ben", "Cara", "Dan"]
+for i in range(len(names)):
+    if i % 2 == 0:
+        print(names[i], "-> left team")
+    else:
+        print(names[i], "-> right team")</pre
+  >
+  <pre class="py-307-out">
+Ana -> left team
+Ben -> right team
+Cara -> left team
+Dan -> right team</pre
+  >
+
+  <h2 id="py-307-ifvalue">8. Using if / else on the values</h2>
+  <p>
+    More often we ask questions about the <b>values</b> themselves. This works
+    with either loop style:
+  </p>
+  <pre class="py-307-code">
+scores = [80, 95, 65, 100]
+for score in scores:
+    if score >= 90:
+        print(score, "excellent")
+    elif score >= 70:
+        print(score, "good")
+    else:
+        print(score, "needs practice")</pre
+  >
+  <pre class="py-307-out">
+80 good
+95 excellent
+65 needs practice
+100 excellent</pre
+  >
+  <p>
+    With no <code>else</code>, the <code>if</code> becomes a <b>filter</b>.
+    Combine it with a variable outside the loop and you can <b>count</b> and
+    <b>add up</b>:
+  </p>
+  <pre class="py-307-code">
+scores = [80, 95, 65, 100]
+total = 0
+count = 0
+for score in scores:
+    total = total + score
+    if score >= 90:
+        count = count + 1
+print("Total:", total)
+print("90 or more:", count)</pre
+  >
+  <pre class="py-307-out">
+Total: 340
+90 or more: 2</pre
+  >
+  <p>
+    You can even find the <b>highest</b> score yourself, by remembering the best
+    one seen so far:
+  </p>
+  <pre class="py-307-code">
+scores = [80, 95, 65, 100]
+best = scores[0]
+for score in scores:
+    if score > best:
+        best = score
+print("Highest:", best)</pre
+  >
+  <pre class="py-307-out">Highest: 100</pre>
+  <p>
+    (Python’s <code>max()</code> does this for you. Doing it by hand shows how
+    it works.) To <b>search</b> and report <em>where</em> something was found,
+    you need both the value and the index. Use the index loop, test the value,
+    and <code>break</code> when found:
+  </p>
+  <pre class="py-307-code">
+scores = [80, 95, 65, 100]
+for i in range(len(scores)):
+    if scores[i] < 70:
+        print("Low score", scores[i], "at position", i)
+        break</pre
+  >
+  <pre class="py-307-out">Low score 65 at position 2</pre>
+  <p>
+    You can also test the index <b>and</b> the value in the same
+    <code>if</code>:
+  </p>
+  <pre class="py-307-code">
+names = ["Ana", "Ben", "Cara", "Dan"]
+scores = [80, 95, 65, 100]
+for i in range(len(names)):
+    if i % 2 == 0 and scores[i] >= 80:
+        print(names[i], scores[i])</pre
+  >
+  <pre class="py-307-out">Ana 80</pre>
+
+  <h2 id="py-307-many">9. As many statements as you like in each round</h2>
+  <p>
+    Everything you indent under <code>for</code> runs
+    <b>in order, in every round</b>. There is no limit to how many statements,
+    branches or calculations you can put in there. In the next lesson we will
+    practise this a lot, but here is a first look:
+  </p>
+  <pre class="py-307-code">
+names = ["Ana", "Ben"]
+scores = [80, 95]
+total = 0
+for i in range(len(names)):
+    print("Visitor", i + 1)
+    print("  Name:", names[i])
+    print("  Score:", scores[i])
+    if scores[i] >= 90:
+        print("  Result: excellent")
+    else:
+        print("  Result: keep going")
+    total = total + scores[i]
+print("Total:", total)</pre
+  >
+  <pre class="py-307-out">
+Visitor 1
+  Name: Ana
+  Score: 80
+  Result: keep going
+Visitor 2
+  Name: Ben
+  Score: 95
+  Result: excellent
+Total: 175</pre
+  >
+  <p>
+    Check the indentation: the five lines at 4 spaces run every round, the lines
+    inside the <code>if</code> and <code>else</code> are at 8, and the final
+    <code>print</code> is at 0, so it runs <b>once</b>, after the loop.
+  </p>
+
+  <h2 id="py-307-change">10. Changing a list while looping</h2>
+  <p>
+    This is where the index loop really earns its place. Look carefully, because
+    the first attempt below does <b>not</b> work:
+  </p>
+  <pre class="py-307-code">
+scores = [80, 95, 65, 100]
+for score in scores:
+    score = score + 5
+print(scores)</pre
+  >
+  <pre class="py-307-out">[80, 95, 65, 100]</pre>
+  <p>
+    The loop variable <code>score</code> is just a <b>copy of the value</b>.
+    Changing it doesn’t touch the list. To change the list itself, assign to
+    <code>scores[i]</code> using the index:
+  </p>
+  <pre class="py-307-code">
+scores = [80, 95, 65, 100]
+for i in range(len(scores)):
+    scores[i] = scores[i] + 5
+print(scores)</pre
+  >
+  <pre class="py-307-out">[85, 100, 70, 105]</pre>
+  <p>
+    Or leave the original alone, and build a <b>new list</b> by starting empty
+    and using <code>append</code>:
+  </p>
+  <pre class="py-307-code">
+scores = [80, 95, 65, 100]
+bonus = []
+for score in scores:
+    bonus.append(score + 5)
+print(bonus)
+print(scores)</pre
+  >
+  <pre class="py-307-out">
+[85, 100, 70, 105]
+[80, 95, 65, 100]</pre
+  >
+  <div class="py-307-warn">
+    <p>
+      <b
+        >Danger: don’t add or remove values from the list you are looping
+        over.</b
+      >
+      The loop keeps counting positions, and the list shifts under its feet, so
+      values get skipped:
+    </p>
+  </div>
+  <pre class="py-307-code">
+nums = [1, 2, 2, 3]
+for n in nums:
+    if n == 2:
+        nums.remove(2)
+print(nums)</pre
+  >
+  <pre class="py-307-out">[1, 2, 3]</pre>
+  <p>
+    One <code>2</code> survived. The safe way is to loop over a <b>copy</b>, and
+    change the original:
+  </p>
+  <pre class="py-307-code">
+nums = [1, 2, 2, 3]
+for n in nums.copy():
+    if n == 2:
+        nums.remove(2)
+print(nums)</pre
+  >
+  <pre class="py-307-out">[1, 3]</pre>
+
+  <h2 id="py-307-mistakes">11. Common mistakes</h2>
+  <div class="py-307-wrap">
+    <table>
+      <tr>
+        <th>Mistake</th>
+        <th>What happens</th>
+        <th>Fix</th>
+      </tr>
+      <tr>
+        <td><code>range(len(items) + 1)</code></td>
+        <td><code>IndexError</code> on the last round</td>
+        <td><code>range(len(items))</code></td>
+      </tr>
+      <tr>
+        <td>
+          Writing <code>items[n]</code> when <code>n</code> is a <b>value</b>,
+          not an index
+        </td>
+        <td>Wrong item, or <code>IndexError</code></td>
+        <td>Use the value directly, or loop over indexes</td>
+      </tr>
+      <tr>
+        <td>Changing the loop variable (<code>score = score + 5</code>)</td>
+        <td>The list doesn’t change</td>
+        <td>Assign to <code>scores[i]</code></td>
+      </tr>
+      <tr>
+        <td>Two “matching” lists of different lengths</td>
+        <td><code>IndexError</code></td>
+        <td>Keep the lists the same length</td>
+      </tr>
+      <tr>
+        <td>Removing or inserting while looping over the same list</td>
+        <td>Values get skipped</td>
+        <td>Loop over <code>list.copy()</code>, or build a new list</td>
+      </tr>
+      <tr>
+        <td><code>range(-1, -len(items), -1)</code></td>
+        <td>The first value is missed</td>
+        <td>Stop at <code>-len(items) - 1</code></td>
+      </tr>
+      <tr>
+        <td>Using <code>range(len(items))</code> when you only need values</td>
+        <td>Works, but is longer than needed</td>
+        <td><code>for item in items:</code></td>
+      </tr>
+      <tr>
+        <td>Expecting <code>for i in items:</code> to give positions</td>
+        <td><code>i</code> is the <b>value</b></td>
+        <td>Use <code>range(len(items))</code> or <code>enumerate</code></td>
+      </tr>
+    </table>
+  </div>
+
+  <h2 id="py-307-recap">12. Recap</h2>
+  <div class="py-307-wrap">
+    <table>
+      <tr>
+        <th>I want to…</th>
+        <th>Use</th>
+      </tr>
+      <tr>
+        <td>Visit every value</td>
+        <td><code>for value in my_list:</code></td>
+      </tr>
+      <tr>
+        <td>Visit every position</td>
+        <td><code>for i in range(len(my_list)):</code></td>
+      </tr>
+      <tr>
+        <td>Get position and value together</td>
+        <td><code>for i, value in enumerate(my_list):</code></td>
+      </tr>
+      <tr>
+        <td>Walk backwards</td>
+        <td><code>range(len(x) - 1, -1, -1)</code> or <code>x[::-1]</code></td>
+      </tr>
+      <tr>
+        <td>Use negative indexes</td>
+        <td>
+          <code>range(-1, -len(x) - 1, -1)</code> or
+          <code>range(-len(x), 0)</code>
+        </td>
+      </tr>
+      <tr>
+        <td>Take every 2nd value</td>
+        <td><code>range(0, len(x), 2)</code> or <code>x[::2]</code></td>
+      </tr>
+      <tr>
+        <td>Ask about the position</td>
+        <td><code>if i == 0:</code>, <code>if i % 2 == 0:</code></td>
+      </tr>
+      <tr>
+        <td>Ask about the value</td>
+        <td><code>if value &gt;= 90:</code></td>
+      </tr>
+      <tr>
+        <td>Change values in the list</td>
+        <td><code>my_list[i] = ...</code></td>
+      </tr>
+      <tr>
+        <td>Make a new list from the old one</td>
+        <td>Start with <code>[]</code>, then <code>append</code></td>
+      </tr>
+    </table>
+  </div>
+  <div class="py-307-good">
+    <p>
+      <b>Remember:</b> looping over values gives you <em>what</em>, looping over
+      indexes gives you <em>where</em>, and <code>enumerate</code> gives you
+      both. The loop body can hold as many statements as you like, but never add
+      or remove values from the list you are looping over.
+    </p>
+  </div>
+</div>
+<script>
+  (function () {
+    var re =
+      /(#.*$)|(f?"[^"\n]*"|f?'[^'\n]*')|\b(print|input|int|str|range|len|list|max|min|sum|sorted|type|enumerate)\b|\b(if|elif|else|and|or|not|True|False|None|match|case|as|for|in|break|continue|del)\b/gm;
+    document
+      .querySelectorAll(".py-307-lesson pre.py-307-code")
+      .forEach(function (el) {
+        var t = el.textContent
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+        el.innerHTML = t.replace(re, function (m, c, s, b, k) {
+          return c
+            ? '<span class="py-307-c">' + c + "</span>"
+            : s
+              ? '<span class="py-307-s">' + s + "</span>"
+              : b
+                ? '<span class="py-307-b">' + b + "</span>"
+                : '<span class="py-307-k">' + k + "</span>";
+        });
+      });
+  })();
+</script>

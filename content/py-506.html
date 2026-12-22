@@ -1,0 +1,982 @@
+<style>
+  .py-307-practice-container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 1rem 0 4rem;
+    font-family:
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      sans-serif;
+    color: #e2e8f0;
+  }
+  .py-307-practice-header {
+    background: linear-gradient(
+      135deg,
+      rgba(56, 189, 248, 0.12),
+      rgba(16, 185, 129, 0.08)
+    );
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 16px;
+    padding: 1.75rem 2rem;
+    margin-bottom: 2.25rem;
+  }
+  .py-307-practice-header h1 {
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: #f8fafc;
+    margin: 0 0 0.75rem 0;
+    letter-spacing: -0.02em;
+  }
+  .py-307-practice-rule {
+    background: rgba(245, 158, 11, 0.12);
+    border-left: 4px solid #f59e0b;
+    padding: 0.85rem 1.15rem;
+    border-radius: 0 10px 10px 0;
+    font-size: 1.05rem;
+    color: #fef3c7;
+    margin: 0;
+  }
+  .py-307-practice-rule code {
+    background: rgba(0, 0, 0, 0.35);
+    padding: 0.15rem 0.45rem;
+    border-radius: 6px;
+    color: #fcd34d;
+    font-weight: 600;
+  }
+  .py-307-question-card {
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    border-left: 5px solid #38bdf8;
+    border-radius: 14px;
+    padding: 1.75rem 2rem;
+    margin-bottom: 1.75rem;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+    transition:
+      transform 0.18s ease,
+      border-color 0.18s ease,
+      box-shadow 0.18s ease;
+  }
+  .py-307-question-card:hover {
+    border-color: #334155;
+    border-left-color: #7dd3fc;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px -5px rgba(0, 0, 0, 0.55);
+  }
+  .py-307-q-top {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 0.9rem;
+  }
+  .py-307-q-badge {
+    background: rgba(56, 189, 248, 0.16);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    font-size: 0.85rem;
+    font-weight: 800;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .py-307-q-topic {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #94a3b8;
+  }
+  .py-307-q-prompt {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.6;
+    color: #f8fafc;
+    margin: 0 0 1.15rem 0;
+  }
+  .py-307-q-prompt code {
+    background: #1e293b;
+    color: #7dd3fc;
+    padding: 0.2rem 0.5rem;
+    border-radius: 6px;
+    font-size: 1.1rem;
+    border: 1px solid #334155;
+  }
+  .py-307-prompt-code {
+    background: #020617;
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+    padding: 0.9rem 1.1rem;
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: #f8fafc;
+    overflow-x: auto;
+    margin: 0.85rem 0 0 0;
+  }
+  .py-307-expected-box {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    background: #020617;
+    border: 1px dashed #334155;
+    border-radius: 10px;
+    padding: 0.85rem 1.15rem;
+    margin-bottom: 1.35rem;
+  }
+  .py-307-expected-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #64748b;
+  }
+  .py-307-expected-output {
+    font-family:
+      ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #34d399;
+    background: rgba(16, 185, 129, 0.1);
+    padding: 0.25rem 0.65rem;
+    border-radius: 6px;
+  }
+  .py-307-help-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  details.py-307-clue-box,
+  details.py-307-answer-box {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #1e293b;
+    background: rgba(15, 23, 42, 0.6);
+  }
+  details.py-307-clue-box summary,
+  details.py-307-answer-box summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.8rem 1.1rem;
+    font-size: 0.98rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+    transition: background 0.15s ease;
+  }
+  details.py-307-clue-box summary::-webkit-details-marker,
+  details.py-307-answer-box summary::-webkit-details-marker {
+    display: none;
+  }
+  details.py-307-clue-box summary {
+    color: #fbbf24;
+    background: rgba(245, 158, 11, 0.08);
+  }
+  details.py-307-clue-box summary:hover {
+    background: rgba(245, 158, 11, 0.15);
+  }
+  details.py-307-answer-box summary {
+    color: #34d399;
+    background: rgba(16, 185, 129, 0.08);
+  }
+  details.py-307-answer-box summary:hover {
+    background: rgba(16, 185, 129, 0.15);
+  }
+  details.py-307-clue-box summary::after,
+  details.py-307-answer-box summary::after {
+    content: "Click to reveal";
+    font-size: 0.8rem;
+    font-weight: 500;
+    opacity: 0.75;
+  }
+  details.py-307-clue-box[open] summary::after,
+  details.py-307-answer-box[open] summary::after {
+    content: "Hide";
+  }
+  .py-307-drawer-content {
+    padding: 1.1rem 1.25rem;
+    border-top: 1px solid #1e293b;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #cbd5e1;
+    background: #090d16;
+  }
+  .py-307-drawer-content pre {
+    background: #020617;
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+    padding: 0.9rem 1.1rem;
+    font-size: 1.05rem;
+    color: #f8fafc;
+    overflow-x: auto;
+    margin: 0 0 0.85rem 0;
+  }
+  .py-307-drawer-content code {
+    background: #1e293b;
+    color: #e2e8f0;
+    padding: 0.15rem 0.4rem;
+    border-radius: 5px;
+    font-size: 0.95rem;
+  }
+  .py-307-lesson-ref {
+    display: inline-block;
+    margin-top: 0.35rem;
+    font-size: 0.9rem;
+    color: #93c5fd;
+    background: rgba(59, 130, 246, 0.12);
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    padding: 0.3rem 0.7rem;
+    border-radius: 6px;
+  }
+</style>
+<main class="py-307-practice-container">
+  <header class="py-307-practice-header">
+    <h1>Practice: Looping Through Lists</h1>
+    <p class="py-307-practice-rule">
+      <span
+        ><strong>Rule:</strong> Use only <code>for</code> loops over lists and
+        <code>range()</code>, <code>len()</code>, <code>enumerate()</code>,
+        indexes, slices, <code>if / elif / else</code>, <code>%</code>,
+        <code>and</code>, <code>or</code>, <code>break</code>,
+        <code>append</code> and <code>print(..., end=...)</code>. No
+        <code>input()</code>. You <strong>MUST</strong> print
+        <strong>EXACTLY</strong> what each question asks for (a space at the
+        very end of a line is fine). The questions get trickier as you go, so
+        think before you type!</span
+      >
+    </p>
+  </header>
+
+  <!-- Q1 -->
+  <article class="py-307-question-card">
+    <div class="py-307-q-top">
+      <span class="py-307-q-badge">Question 01</span
+      ><span class="py-307-q-topic">Say hello</span>
+    </div>
+    <p class="py-307-q-prompt">
+      Create <code>names = ["Ana", "Ben", "Cara"]</code>. Use a
+      <code>for</code> loop over the <strong>values</strong> to print
+      <code>Hello,</code> followed by each name, each on its own line.
+    </p>
+    <div class="py-307-expected-box">
+      <span class="py-307-expected-label">Expected Output</span
+      ><span class="py-307-expected-output"
+        >Hello, Ana<br />Hello, Ben<br />Hello, Cara</span
+      >
+    </div>
+    <div class="py-307-help-actions">
+      <details class="py-307-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-307-drawer-content">
+          You only need <em>what</em> each value is, not where it sits. Loop
+          directly over the list, and use a comma in <code>print()</code> to add
+          the space.
+        </div>
+      </details>
+      <details class="py-307-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-307-drawer-content">
+          <pre>
+names = ["Ana", "Ben", "Cara"]
+for name in names:
+    print("Hello,", name)</pre
+          >
+          <p>
+            The loop variable <code>name</code> takes each value in turn, so the
+            body runs once per name.
+          </p>
+          <span class="py-307-lesson-ref"
+            >📖 Review in lesson: Section 2 (Loop over the values)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q2 -->
+  <article class="py-307-question-card">
+    <div class="py-307-q-top">
+      <span class="py-307-q-badge">Question 02</span
+      ><span class="py-307-q-topic">Doubling the scores</span>
+    </div>
+    <p class="py-307-q-prompt">
+      Create <code>scores = [80, 95, 65, 100]</code>. Print each score
+      <strong>doubled</strong>, all on one line separated by spaces.
+    </p>
+    <div class="py-307-expected-box">
+      <span class="py-307-expected-label">Expected Output</span
+      ><span class="py-307-expected-output">160 190 130 200</span>
+    </div>
+    <div class="py-307-help-actions">
+      <details class="py-307-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-307-drawer-content">
+          Loop over the values, do the maths inside <code>print()</code>, and
+          use <code>end=" "</code> to stay on one line.
+        </div>
+      </details>
+      <details class="py-307-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-307-drawer-content">
+          <pre>
+scores = [80, 95, 65, 100]
+for score in scores:
+    print(score * 2, end=" ")</pre
+          >
+          <p>
+            The loop variable is a normal number, so
+            <code>score * 2</code> works out a new value each round without
+            changing the list.
+          </p>
+          <span class="py-307-lesson-ref"
+            >📖 Review in lesson: Section 2 (Loop over the values)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q3 -->
+  <article class="py-307-question-card">
+    <div class="py-307-q-top">
+      <span class="py-307-q-badge">Question 03</span
+      ><span class="py-307-q-topic">Position and value</span>
+    </div>
+    <p class="py-307-q-prompt">
+      Create <code>letters = ["a", "b", "c", "d"]</code>. Print the
+      <strong>position</strong> and the <strong>value</strong> of every item,
+      each pair on its own line. Loop over the <strong>indexes</strong> using
+      <code>range(len(...))</code>, and do not use <code>enumerate</code>.
+    </p>
+    <div class="py-307-expected-box">
+      <span class="py-307-expected-label">Expected Output</span
+      ><span class="py-307-expected-output"
+        >0 a<br />1 b<br />2 c<br />3 d</span
+      >
+    </div>
+    <div class="py-307-help-actions">
+      <details class="py-307-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-307-drawer-content">
+          <code>len(letters)</code> is 4, so
+          <code>range(len(letters))</code> hands out 0, 1, 2, 3. Use
+          <code>letters[i]</code> to fetch the value.
+        </div>
+      </details>
+      <details class="py-307-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-307-drawer-content">
+          <pre>
+letters = ["a", "b", "c", "d"]
+for i in range(len(letters)):
+    print(i, letters[i])</pre
+          >
+          <p>
+            <code>range(len(letters))</code> gives exactly the valid indexes,
+            and <code>letters[i]</code> fetches the value at each one.
+          </p>
+          <span class="py-307-lesson-ref"
+            >📖 Review in lesson: Section 3 (Loop over the indexes)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q4 -->
+  <article class="py-307-question-card">
+    <div class="py-307-q-top">
+      <span class="py-307-q-badge">Question 04</span
+      ><span class="py-307-q-topic">Numbering from one</span>
+    </div>
+    <p class="py-307-q-prompt">
+      Create <code>names = ["Ana", "Ben", "Cara"]</code>. Print a numbered list
+      where the numbering <strong>starts at 1</strong>, each pair on its own
+      line. Use <code>enumerate</code>.
+    </p>
+    <div class="py-307-expected-box">
+      <span class="py-307-expected-label">Expected Output</span
+      ><span class="py-307-expected-output">1 Ana<br />2 Ben<br />3 Cara</span>
+    </div>
+    <div class="py-307-help-actions">
+      <details class="py-307-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-307-drawer-content">
+          <code>enumerate</code> hands out pairs, position first and value
+          second, so you need two names after <code>for</code>. A second number
+          in <code>enumerate(...)</code> sets where counting starts.
+        </div>
+      </details>
+      <details class="py-307-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-307-drawer-content">
+          <pre>
+names = ["Ana", "Ben", "Cara"]
+for number, name in enumerate(names, 1):
+    print(number, name)</pre
+          >
+          <p>
+            <code>enumerate(names, 1)</code> starts counting at 1 instead of 0,
+            which is perfect for numbered lists.
+          </p>
+          <span class="py-307-lesson-ref"
+            >📖 Review in lesson: Section 4 (The value, the index, or
+            both?)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q5 -->
+  <article class="py-307-question-card">
+    <div class="py-307-q-top">
+      <span class="py-307-q-badge">Question 05</span
+      ><span class="py-307-q-topic">Adding them up</span>
+    </div>
+    <p class="py-307-q-prompt">
+      Create <code>scores = [80, 95, 65, 100]</code>. Add up all the scores
+      using a loop, and print the total exactly as shown.
+    </p>
+    <div class="py-307-expected-box">
+      <span class="py-307-expected-label">Expected Output</span
+      ><span class="py-307-expected-output">Total: 340</span>
+    </div>
+    <div class="py-307-help-actions">
+      <details class="py-307-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-307-drawer-content">
+          You need a variable that lives <strong>outside</strong> the loop.
+          Start it at 0 <em>before</em> the loop, add each score to it, and
+          print it once <em>after</em> the loop.
+        </div>
+      </details>
+      <details class="py-307-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-307-drawer-content">
+          <pre>
+scores = [80, 95, 65, 100]
+total = 0
+for score in scores:
+    total = total + score
+print("Total:", total)</pre
+          >
+          <p>
+            <code>total</code> remembers its value between rounds: 80, 175, 240,
+            340. The last <code>print</code> is not indented, so it runs once.
+          </p>
+          <span class="py-307-lesson-ref"
+            >📖 Review in lesson: Section 8 (Using if / else on the
+            values)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q6 -->
+  <article class="py-307-question-card">
+    <div class="py-307-q-top">
+      <span class="py-307-q-badge">Question 06</span
+      ><span class="py-307-q-topic">Last to first</span>
+    </div>
+    <p class="py-307-q-prompt">
+      Create <code>names = ["Ana", "Ben", "Cara", "Dan"]</code>. Print the names
+      from the <strong>last to the first</strong> on one line, by looping over
+      <strong>positive indexes</strong> backwards. Do not use slicing.
+    </p>
+    <div class="py-307-expected-box">
+      <span class="py-307-expected-label">Expected Output</span
+      ><span class="py-307-expected-output">Dan Cara Ben Ana</span>
+    </div>
+    <div class="py-307-help-actions">
+      <details class="py-307-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-307-drawer-content">
+          Start at the last index (<code>len(names) - 1</code>), step by
+          <code>-1</code>, and put the fence at <code>-1</code> so that index 0
+          is included.
+        </div>
+      </details>
+      <details class="py-307-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-307-drawer-content">
+          <pre>
+names = ["Ana", "Ben", "Cara", "Dan"]
+for i in range(len(names) - 1, -1, -1):
+    print(names[i], end=" ")</pre
+          >
+          <p>
+            The indexes run 3, 2, 1, 0. The stop of -1 is the fence, so 0 still
+            gets through.
+          </p>
+          <span class="py-307-lesson-ref"
+            >📖 Review in lesson: Section 5 (Walking backwards)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q7 -->
+  <article class="py-307-question-card">
+    <div class="py-307-q-top">
+      <span class="py-307-q-badge">Question 07</span
+      ><span class="py-307-q-topic">Negative indexes</span>
+    </div>
+    <p class="py-307-q-prompt">
+      Create <code>rides = ["Rocket", "Coaster", "Slide"]</code>. Loop with
+      <strong>negative indexes</strong> from the last value to the first. On
+      each line, print the negative index and the ride.
+    </p>
+    <div class="py-307-expected-box">
+      <span class="py-307-expected-label">Expected Output</span
+      ><span class="py-307-expected-output"
+        >-1 Slide<br />-2 Coaster<br />-3 Rocket</span
+      >
+    </div>
+    <div class="py-307-help-actions">
+      <details class="py-307-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-307-drawer-content">
+          The last value is at <code>-1</code>. You step by <code>-1</code>, and
+          the fence must be <em>one past</em> <code>-3</code> (the first value),
+          so which stop number is that?
+        </div>
+      </details>
+      <details class="py-307-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-307-drawer-content">
+          <pre>
+rides = ["Rocket", "Coaster", "Slide"]
+for i in range(-1, -len(rides) - 1, -1):
+    print(i, rides[i])</pre
+          >
+          <p>
+            The stop is <code>-len(rides) - 1</code>, which is <code>-4</code>.
+            The fence is never handed out, so the last index used is -3. With a
+            stop of -3, Rocket would be missed.
+          </p>
+          <span class="py-307-lesson-ref"
+            >📖 Review in lesson: Section 5 (Backwards and negative
+            indexes)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q8 -->
+  <article class="py-307-question-card">
+    <div class="py-307-q-top">
+      <span class="py-307-q-badge">Question 08</span
+      ><span class="py-307-q-topic">Every second one</span>
+    </div>
+    <p class="py-307-q-prompt">
+      Create <code>letters = ["a", "b", "c", "d", "e", "f"]</code>. Print the
+      <strong>position</strong> and the <strong>value</strong> of every second
+      item, starting with the first, each pair on its own line. Loop over
+      indexes with a <strong>step</strong>.
+    </p>
+    <div class="py-307-expected-box">
+      <span class="py-307-expected-label">Expected Output</span
+      ><span class="py-307-expected-output">0 a<br />2 c<br />4 e</span>
+    </div>
+    <div class="py-307-help-actions">
+      <details class="py-307-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-307-drawer-content">
+          The third number in <code>range</code> is the step. You want to start
+          at 0 and jump by 2 until you pass the end of the list.
+        </div>
+      </details>
+      <details class="py-307-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-307-drawer-content">
+          <pre>
+letters = ["a", "b", "c", "d", "e", "f"]
+for i in range(0, len(letters), 2):
+    print(i, letters[i])</pre
+          >
+          <p>
+            The step of 2 visits indexes 0, 2 and 4. The next jump would be 6,
+            which is the fence.
+          </p>
+          <span class="py-307-lesson-ref"
+            >📖 Review in lesson: Section 6 (Visiting every second or third
+            value)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q9 -->
+  <article class="py-307-question-card">
+    <div class="py-307-q-top">
+      <span class="py-307-q-badge">Question 09</span
+      ><span class="py-307-q-topic">Two teams</span>
+    </div>
+    <p class="py-307-q-prompt">
+      Create <code>names = ["Ana", "Ben", "Cara", "Dan"]</code>. Put the people
+      at <strong>even positions</strong> in the red team and the people at
+      <strong>odd positions</strong> in the blue team. Print each name followed
+      by its team, each on its own line.
+    </p>
+    <div class="py-307-expected-box">
+      <span class="py-307-expected-label">Expected Output</span
+      ><span class="py-307-expected-output"
+        >Ana red<br />Ben blue<br />Cara red<br />Dan blue</span
+      >
+    </div>
+    <div class="py-307-help-actions">
+      <details class="py-307-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-307-drawer-content">
+          You need the <em>position</em>, so loop over indexes. Ask a question
+          about <code>i</code> (not about the name) using <code>%</code>.
+        </div>
+      </details>
+      <details class="py-307-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-307-drawer-content">
+          <pre>
+names = ["Ana", "Ben", "Cara", "Dan"]
+for i in range(len(names)):
+    if i % 2 == 0:
+        print(names[i], "red")
+    else:
+        print(names[i], "blue")</pre
+          >
+          <p>
+            <code>i % 2 == 0</code> is true for positions 0 and 2. This is an
+            <code>if / else</code> on the <strong>index</strong>, not on the
+            value.
+          </p>
+          <span class="py-307-lesson-ref"
+            >📖 Review in lesson: Section 7 (Using if / else on the index)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q10 -->
+  <article class="py-307-question-card">
+    <div class="py-307-q-top">
+      <span class="py-307-q-badge">Question 10</span
+      ><span class="py-307-q-topic">The high scorers</span>
+    </div>
+    <p class="py-307-q-prompt">
+      Create <code>scores = [80, 95, 65, 100]</code>. On the first line, print
+      only the scores that are <strong>90 or more</strong>, separated by spaces.
+      On the second line, print <strong>how many</strong> there were.
+    </p>
+    <div class="py-307-expected-box">
+      <span class="py-307-expected-label">Expected Output</span
+      ><span class="py-307-expected-output">95 100<br />2</span>
+    </div>
+    <div class="py-307-help-actions">
+      <details class="py-307-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-307-drawer-content">
+          An <code>if</code> with no <code>else</code> works as a filter. Use a
+          counter that starts at 0 <em>before</em> the loop, and print it after
+          the loop, with an empty <code>print()</code> first to start a new
+          line.
+        </div>
+      </details>
+      <details class="py-307-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-307-drawer-content">
+          <pre>
+scores = [80, 95, 65, 100]
+count = 0
+for score in scores:
+    if score &gt;= 90:
+        print(score, end=" ")
+        count = count + 1
+print()
+print(count)</pre
+          >
+          <p>
+            Two statements run when the <code>if</code> passes: the print and
+            the count. The empty <code>print()</code> ends the first line.
+          </p>
+          <span class="py-307-lesson-ref"
+            >📖 Review in lesson: Section 8 (Using if / else on the values)
+            &amp; Section 9 (Many statements)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q11 -->
+  <article class="py-307-question-card">
+    <div class="py-307-q-top">
+      <span class="py-307-q-badge">Question 11</span
+      ><span class="py-307-q-topic">The best one, and where</span>
+    </div>
+    <p class="py-307-q-prompt">
+      Create <code>scores = [80, 95, 65, 100, 70]</code>. Find the
+      <strong>highest score yourself</strong> (do not use <code>max()</code>),
+      and also its <strong>position</strong>. Print them exactly as shown.
+    </p>
+    <div class="py-307-expected-box">
+      <span class="py-307-expected-label">Expected Output</span
+      ><span class="py-307-expected-output">Highest: 100 at position 3</span>
+    </div>
+    <div class="py-307-help-actions">
+      <details class="py-307-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-307-drawer-content">
+          Remember the best score and its position in two variables, starting
+          with the first item. Loop over <strong>indexes</strong>, and whenever
+          <code>scores[i]</code> beats the best, update <em>both</em> variables.
+        </div>
+      </details>
+      <details class="py-307-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-307-drawer-content">
+          <pre>
+scores = [80, 95, 65, 100, 70]
+best = scores[0]
+best_i = 0
+for i in range(len(scores)):
+    if scores[i] &gt; best:
+        best = scores[i]
+        best_i = i
+print("Highest:", best, "at position", best_i)</pre
+          >
+          <p>
+            You need the index loop, because the value alone can’t tell you its
+            position. Whenever a bigger score appears, both
+            <code>best</code> and <code>best_i</code> are updated.
+          </p>
+          <span class="py-307-lesson-ref"
+            >📖 Review in lesson: Section 8 (Using if / else on the
+            values)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q12 -->
+  <article class="py-307-question-card">
+    <div class="py-307-q-top">
+      <span class="py-307-q-badge">Question 12</span
+      ><span class="py-307-q-topic">Who passed?</span>
+    </div>
+    <p class="py-307-q-prompt">
+      Create <code>names = ["Ana", "Ben", "Cara", "Dan"]</code> and
+      <code>scores = [80, 95, 65, 100]</code>. A score of
+      <strong>70 or more</strong> passes. Print each person who passed, followed
+      by their score, each on its own line. Then print how many passed, exactly
+      as shown.
+    </p>
+    <div class="py-307-expected-box">
+      <span class="py-307-expected-label">Expected Output</span
+      ><span class="py-307-expected-output"
+        >Ana 80<br />Ben 95<br />Dan 100<br />Passed: 3</span
+      >
+    </div>
+    <div class="py-307-help-actions">
+      <details class="py-307-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-307-drawer-content">
+          The two lists line up by position, so use the
+          <strong>same index</strong> on both. Test <code>scores[i]</code>, and
+          print <code>names[i]</code>. Keep a counter outside the loop.
+        </div>
+      </details>
+      <details class="py-307-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-307-drawer-content">
+          <pre>
+names = ["Ana", "Ben", "Cara", "Dan"]
+scores = [80, 95, 65, 100]
+count = 0
+for i in range(len(names)):
+    if scores[i] &gt;= 70:
+        print(names[i], scores[i])
+        count = count + 1
+print("Passed:", count)</pre
+          >
+          <p>
+            The index <code>i</code> links the two lists. Cara (65) fails the
+            test and is skipped. The final <code>print</code> is outside the
+            loop, so it runs once.
+          </p>
+          <span class="py-307-lesson-ref"
+            >📖 Review in lesson: Section 4 (The value, the index, or both?)
+            &amp; Section 8 (Using if / else on the values)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q13 -->
+  <article class="py-307-question-card">
+    <div class="py-307-q-top">
+      <span class="py-307-q-badge">Question 13</span
+      ><span class="py-307-q-topic">The bonus that didn’t stick</span>
+    </div>
+    <div class="py-307-q-prompt">
+      This code should give every score a <strong>bonus of 5</strong> and print
+      <code>[85, 100, 70, 105]</code>, but it prints the original list. Fix it
+      so the <strong>list itself</strong> changes. Change only the loop.
+      <pre class="py-307-prompt-code">
+scores = [80, 95, 65, 100]
+for score in scores:
+    score = score + 5
+print(scores)</pre
+      >
+    </div>
+    <div class="py-307-expected-box">
+      <span class="py-307-expected-label">Expected Output</span
+      ><span class="py-307-expected-output">[85, 100, 70, 105]</span>
+    </div>
+    <div class="py-307-help-actions">
+      <details class="py-307-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-307-drawer-content">
+          The loop variable is only a <em>copy</em> of each value. To change the
+          list, you must assign to a <strong>position</strong>, so you need to
+          loop over indexes.
+        </div>
+      </details>
+      <details class="py-307-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-307-drawer-content">
+          <pre>
+scores = [80, 95, 65, 100]
+for i in range(len(scores)):
+    scores[i] = scores[i] + 5
+print(scores)</pre
+          >
+          <p>
+            Assigning to <code>scores[i]</code> changes the list at that
+            position. Changing <code>score</code> only changed a copy, which is
+            thrown away.
+          </p>
+          <span class="py-307-lesson-ref"
+            >📖 Review in lesson: Section 10 (Changing a list while
+            looping)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q14 -->
+  <article class="py-307-question-card">
+    <div class="py-307-q-top">
+      <span class="py-307-q-badge">Question 14</span
+      ><span class="py-307-q-topic">A new list from an old one</span>
+    </div>
+    <p class="py-307-q-prompt">
+      Create <code>scores = [80, 95, 65, 100]</code>. Build a
+      <strong>new list</strong> called <code>passed</code> that holds only the
+      scores of <strong>70 or more</strong>. Print <code>passed</code> on the
+      first line, then print the original <code>scores</code>, which must be
+      <strong>unchanged</strong>, on the second line.
+    </p>
+    <div class="py-307-expected-box">
+      <span class="py-307-expected-label">Expected Output</span
+      ><span class="py-307-expected-output"
+        >[80, 95, 100]<br />[80, 95, 65, 100]</span
+      >
+    </div>
+    <div class="py-307-help-actions">
+      <details class="py-307-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-307-drawer-content">
+          Start with an <strong>empty list</strong> before the loop. Inside an
+          <code>if</code>, add the qualifying scores with <code>append</code>.
+          You never touch <code>scores</code> itself.
+        </div>
+      </details>
+      <details class="py-307-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-307-drawer-content">
+          <pre>
+scores = [80, 95, 65, 100]
+passed = []
+for score in scores:
+    if score &gt;= 70:
+        passed.append(score)
+print(passed)
+print(scores)</pre
+          >
+          <p>
+            The original list is only read, never changed.
+            <code>append</code> builds the new list one value at a time.
+          </p>
+          <span class="py-307-lesson-ref"
+            >📖 Review in lesson: Section 10 (Changing a list while
+            looping)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q15 -->
+  <article class="py-307-question-card">
+    <div class="py-307-q-top">
+      <span class="py-307-q-badge">Question 15</span
+      ><span class="py-307-q-topic">The report</span>
+    </div>
+    <p class="py-307-q-prompt">
+      Create <code>names = ["Ana", "Ben", "Cara"]</code> and
+      <code>scores = [80, 95, 65]</code>. For <strong>each visitor</strong>,
+      print three lines: <code>Visitor</code>, their number (starting at 1), a
+      colon and their name; then the score indented by two spaces; then
+      <code>pass</code> or <code>fail</code> (70 or more passes), also indented
+      by two spaces. After the loop, print the <strong>average</strong> score.
+      Match the output exactly.
+    </p>
+    <div class="py-307-expected-box">
+      <span class="py-307-expected-label">Expected Output</span
+      ><span class="py-307-expected-output"
+        >Visitor 1: Ana<br />&nbsp;&nbsp;Score: 80<br />&nbsp;&nbsp;Result:
+        pass<br />Visitor 2: Ben<br />&nbsp;&nbsp;Score: 95<br />&nbsp;&nbsp;Result:
+        pass<br />Visitor 3: Cara<br />&nbsp;&nbsp;Score: 65<br />&nbsp;&nbsp;Result:
+        fail<br />Average: 80.0</span
+      >
+    </div>
+    <div class="py-307-help-actions">
+      <details class="py-307-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-307-drawer-content">
+          Many statements are allowed in each round. Loop over indexes, since
+          you need both lists. For the first line, use
+          <code>print("Visitor", i + 1, end=": ")</code>, then print the name on
+          the same line. Keep a total outside the loop, and divide it by
+          <code>len(scores)</code> at the end.
+        </div>
+      </details>
+      <details class="py-307-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-307-drawer-content">
+          <pre>
+names = ["Ana", "Ben", "Cara"]
+scores = [80, 95, 65]
+total = 0
+for i in range(len(names)):
+    print("Visitor", i + 1, end=": ")
+    print(names[i])
+    print("  Score:", scores[i])
+    if scores[i] &gt;= 70:
+        print("  Result: pass")
+    else:
+        print("  Result: fail")
+    total = total + scores[i]
+print("Average:", total / len(scores))</pre
+          >
+          <p>
+            Six statements run every round, including an <code>if / else</code>.
+            The total 240 divided by 3 is <code>80.0</code>. The final
+            <code>print</code> is not indented, so it runs once, after the loop.
+          </p>
+          <span class="py-307-lesson-ref"
+            >📖 Review in lesson: Sections 4, 8 &amp; 9 (both lists, if / else,
+            many statements)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+</main>

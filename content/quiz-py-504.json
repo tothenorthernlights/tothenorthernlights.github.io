@@ -1,0 +1,311 @@
+{
+  "title": "Looping Through Lists Quiz",
+  "questions": [
+    {
+      "id": "e1",
+      "level": "easy",
+      "q": "How many times does a for loop over a list run?",
+      "options": [
+        "Once for every value in the list",
+        "Once",
+        "Always 10 times",
+        "Once for every index plus one"
+      ],
+      "answer": 0,
+      "explain": "The loop takes one value from the list per round, so a list of 3 values means 3 rounds."
+    },
+    {
+      "id": "e2",
+      "level": "easy",
+      "q": "What does this code print?",
+      "code": "names = [\"Ana\", \"Ben\", \"Cara\"]\nfor name in names:\n    print(name, end=\" \")",
+      "options": ["names names names", "Cara Ben Ana", "0 1 2", "Ana Ben Cara"],
+      "answer": 3,
+      "explain": "The loop variable name holds each value in turn, from the first to the last."
+    },
+    {
+      "id": "e3",
+      "level": "easy",
+      "q": "scores has 4 values. Which numbers does range(len(scores)) hand out?",
+      "options": ["1 2 3 4", "0 1 2 3 4", "0 1 2 3", "0 1 2"],
+      "answer": 2,
+      "explain": "len(scores) is 4, and range(4) gives 0, 1, 2, 3, which are exactly the valid indexes."
+    },
+    {
+      "id": "e4",
+      "level": "easy",
+      "q": "What does this code print?",
+      "code": "scores = [80, 95, 65]\nfor i in range(len(scores)):\n    print(i, end=\" \")",
+      "options": ["80 95 65", "1 2 3", "0 1 2", "0 1 2 3"],
+      "answer": 2,
+      "explain": "The loop goes over the index numbers 0, 1, 2, not over the values."
+    },
+    {
+      "id": "e5",
+      "level": "easy",
+      "q": "Inside for i in range(len(scores)):, how do you get the value at position i?",
+      "options": ["scores(i)", "scores[i]", "scores{i}", "scores.i"],
+      "answer": 1,
+      "explain": "Square brackets with the index fetch the value: scores[i]."
+    },
+    {
+      "id": "e6",
+      "level": "easy",
+      "q": "How many times does a for loop over an empty list run?",
+      "options": ["Forever", "1", "It gives an error", "0"],
+      "answer": 3,
+      "explain": "There are no values to hand out, so the loop body never runs."
+    },
+    {
+      "id": "e7",
+      "level": "easy",
+      "q": "What does enumerate hand out in every round?",
+      "options": [
+        "The position and the value",
+        "Only the position",
+        "Only the value",
+        "The length of the list"
+      ],
+      "answer": 0,
+      "explain": "enumerate gives pairs: the position first, then the value."
+    },
+    {
+      "id": "e8",
+      "level": "easy",
+      "q": "What does this code print?",
+      "code": "for score in [80, 95]:\n    print(score + 1, end=\" \")",
+      "options": ["80 95", "81 96", "85 100", "1 1"],
+      "answer": 1,
+      "explain": "Each value from the list gets 1 added: 80 + 1 and 95 + 1."
+    },
+    {
+      "id": "e9",
+      "level": "easy",
+      "q": "What is the last index of a list with 5 values?",
+      "options": ["5", "4", "6", "-5"],
+      "answer": 1,
+      "explain": "Indexes start at 0, so the last index is always one less than the length."
+    },
+    {
+      "id": "e10",
+      "level": "easy",
+      "q": "Which loop gives you each value directly?",
+      "options": [
+        "for value in len(my_list):",
+        "for value in range(my_list):",
+        "for value in my_list:",
+        "for value in my_list[]:"
+      ],
+      "answer": 2,
+      "explain": "Looping directly over the list hands out its values one by one."
+    },
+    {
+      "id": "m1",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "for i, name in enumerate([\"Ana\", \"Ben\"]):\n    print(i, name, end=\" \")",
+      "options": ["0 Ana 1 Ben", "Ana 0 Ben 1", "Ana Ben", "0 1"],
+      "answer": 0,
+      "explain": "enumerate hands out the position first, then the value, so i is 0 or 1 and name is the person."
+    },
+    {
+      "id": "m2",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "for n, name in enumerate([\"Ana\", \"Ben\"], 1):\n    print(n, name, end=\" \")",
+      "options": ["0 Ana 1 Ben", "Ana 1 Ben 2", "1 Ben 2 Ana", "1 Ana 2 Ben"],
+      "answer": 3,
+      "explain": "The second number in enumerate says where to start counting, so the first position is 1."
+    },
+    {
+      "id": "m3",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "names = [\"Ana\", \"Ben\", \"Cara\"]\nfor i in range(len(names) - 1, -1, -1):\n    print(names[i], end=\" \")",
+      "options": ["Ana Ben Cara", "Cara Ben", "Cara Ben Ana", "Ben Cara Ana"],
+      "answer": 2,
+      "explain": "The index starts at the last position (2) and goes down to 0, so the names come out in reverse."
+    },
+    {
+      "id": "m4",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "names = [\"Ana\", \"Ben\", \"Cara\"]\nfor i in range(-1, -4, -1):\n    print(i, names[i], end=\" \")",
+      "options": [
+        "-3 Ana -2 Ben -1 Cara",
+        "-1 Cara -2 Ben -3 Ana",
+        "1 Cara 2 Ben 3 Ana",
+        "-1 Ana -2 Ben -3 Cara"
+      ],
+      "answer": 1,
+      "explain": "The negative index -1 is the last value, -2 the one before it, and so on. The range stops before -4."
+    },
+    {
+      "id": "m5",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "letters = [\"a\", \"b\", \"c\", \"d\", \"e\", \"f\"]\nfor i in range(0, len(letters), 2):\n    print(letters[i], end=\" \")",
+      "options": ["a b c", "a b c d e f", "b d f", "a c e"],
+      "answer": 3,
+      "explain": "The step of 2 visits indexes 0, 2 and 4."
+    },
+    {
+      "id": "m6",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "letters = [\"a\", \"b\", \"c\", \"d\", \"e\", \"f\"]\nfor letter in letters[::-1]:\n    print(letter, end=\" \")",
+      "options": ["f e d c b a", "a b c d e f", "a c e", "f d b"],
+      "answer": 0,
+      "explain": "The slice [::-1] is the list reversed, so the loop visits the values from the end."
+    },
+    {
+      "id": "m7",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "names = [\"Ana\", \"Ben\", \"Cara\"]\nfor i in range(len(names)):\n    if i == 0:\n        print(\"first\", end=\" \")\n    else:\n        print(\"other\", end=\" \")",
+      "options": [
+        "other other first",
+        "first other other",
+        "first first first",
+        "other other other"
+      ],
+      "answer": 1,
+      "explain": "Only position 0 passes i == 0. The other two go to the else."
+    },
+    {
+      "id": "m8",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "scores = [80, 95, 65, 100]\nfor score in scores:\n    if score >= 90:\n        print(score, end=\" \")",
+      "options": ["80 95", "65", "95 100", "80 95 65 100"],
+      "answer": 2,
+      "explain": "Only the scores that pass the test score >= 90 are printed."
+    },
+    {
+      "id": "m9",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "scores = [80, 95, 65, 100]\ncount = 0\nfor score in scores:\n    if score >= 90:\n        count = count + 1\nprint(count)",
+      "options": ["2", "1", "3", "4"],
+      "answer": 0,
+      "explain": "Two scores, 95 and 100, are 90 or more, so count goes up twice."
+    },
+    {
+      "id": "m10",
+      "level": "medium",
+      "q": "Why doesn't score = score + 5 inside the loop change the list?",
+      "options": [
+        "Because the loop runs backwards",
+        "Because 5 is too small",
+        "Because lists can't be changed",
+        "Because the loop variable is a copy of the value"
+      ],
+      "answer": 3,
+      "explain": "The loop variable is just a copy of each value. To change the list you must assign to scores[i]."
+    },
+    {
+      "id": "h1",
+      "level": "hard",
+      "q": "What happens when this code runs?",
+      "code": "scores = [80, 95, 65]\nfor i in range(len(scores) + 1):\n    print(scores[i])",
+      "options": [
+        "It prints 80, 95, 65 and then None",
+        "It prints 80, 95, 65 only",
+        "It prints 80, 95, 65 and then an IndexError stops it",
+        "It prints an empty list"
+      ],
+      "answer": 2,
+      "explain": "range(len(scores) + 1) goes up to index 3, but the list only has indexes 0 to 2."
+    },
+    {
+      "id": "h2",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "scores = [80, 95, 65]\nfor score in scores:\n    score = score + 5\nprint(scores)",
+      "options": ["[85, 100, 70]", "[80, 95, 65]", "[5, 5, 5]", "None"],
+      "answer": 1,
+      "explain": "The loop variable is only a copy, so the list is never touched."
+    },
+    {
+      "id": "h3",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "scores = [80, 95, 65]\nfor i in range(len(scores)):\n    scores[i] = scores[i] + 5\nprint(scores)",
+      "options": [
+        "[80, 100, 70]",
+        "[80, 95, 65]",
+        "[5, 5, 5]",
+        "[85, 100, 70]"
+      ],
+      "answer": 3,
+      "explain": "Assigning to scores[i] changes the list itself, one position at a time."
+    },
+    {
+      "id": "h4",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "scores = [80, 95, 65, 100]\nbest = scores[0]\nfor score in scores:\n    if score > best:\n        best = score\nprint(best)",
+      "options": ["100", "95", "80", "65"],
+      "answer": 0,
+      "explain": "best starts as the first score and is replaced whenever a bigger score appears, so it ends as the highest."
+    },
+    {
+      "id": "h5",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "names = [\"Ana\", \"Ben\", \"Cara\"]\nfor i in range(-1, -len(names), -1):\n    print(names[i], end=\" \")",
+      "options": ["Cara Ben Ana", "Cara Ben", "Ana Ben Cara", "Cara"],
+      "answer": 1,
+      "explain": "The stop of -3 is the fence, and -3 is where Ana is. So the loop stops before it and misses the first value."
+    },
+    {
+      "id": "h6",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "nums = [1, 2, 2, 3]\nfor n in nums:\n    if n == 2:\n        nums.remove(2)\nprint(nums)",
+      "options": ["[1, 3]", "[1, 2, 2, 3]", "[1, 2, 3]", "[3]"],
+      "answer": 2,
+      "explain": "Removing a value shifts the others, so the loop skips the second 2."
+    },
+    {
+      "id": "h7",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "scores = [80, 95, 65, 100]\nfor i in range(len(scores)):\n    if scores[i] < 70:\n        print(scores[i], \"at\", i)\n        break",
+      "options": ["65 at 2", "2", "65", "at 2"],
+      "answer": 0,
+      "explain": "The loop finds the first score below 70 at position 2, prints it, and break ends the loop."
+    },
+    {
+      "id": "h8",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "names = [\"Ana\", \"Ben\", \"Cara\"]\nscores = [80, 95, 65]\nfor i in range(len(names)):\n    if scores[i] >= 90:\n        print(names[i])",
+      "options": ["Ana", "Ben 95", "Cara", "Ben"],
+      "answer": 3,
+      "explain": "The same index i is used on both lists. Only position 1 has a score of 90 or more, and the name at position 1 is Ben."
+    },
+    {
+      "id": "h9",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "letters = [\"a\", \"b\", \"c\", \"d\", \"e\", \"f\"]\nfor i in range(len(letters) - 1, -1, -2):\n    print(letters[i], end=\" \")",
+      "options": ["a c e", "b d f", "f d b", "f e d"],
+      "answer": 2,
+      "explain": "The loop starts at the last index (5) and jumps back by 2 each time: 5, 3, 1."
+    },
+    {
+      "id": "h10",
+      "level": "hard",
+      "q": "Which statement is TRUE?",
+      "options": [
+        "for i in items: gives you the positions",
+        "To change the values in a list, assign to items[i] using the index",
+        "enumerate can only count from 0",
+        "It is safe to remove values from the list you are looping over"
+      ],
+      "answer": 1,
+      "explain": "The loop variable is only a copy of the value, so you need the index to change the list. for i in items gives values, enumerate can start at any number, and removing while looping skips values."
+    }
+  ]
+}
