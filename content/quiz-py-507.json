@@ -1,0 +1,353 @@
+{
+  "title": "Lists + Loops: Building and Moving Quiz",
+  "questions": [
+    {
+      "id": "e1",
+      "level": "easy",
+      "q": "In this lesson, what is a source list?",
+      "options": [
+        "The list we read from",
+        "The new list we are filling",
+        "A list with no values",
+        "A list inside another list"
+      ],
+      "answer": 0,
+      "explain": "The source list is the one the loop reads from. We usually don't change it."
+    },
+    {
+      "id": "e2",
+      "level": "easy",
+      "q": "What is a result list?",
+      "options": [
+        "The list the loop reads from",
+        "A list we have already deleted",
+        "The last value of a list",
+        "The new list we fill while the loop runs"
+      ],
+      "answer": 3,
+      "explain": "The result list is the new list that collects what we want from the source list."
+    },
+    {
+      "id": "e3",
+      "level": "easy",
+      "q": "What does “build” a list mean?",
+      "options": [
+        "Delete everything from a list",
+        "Sort the list",
+        "Start with an empty list and add values one at a time",
+        "Copy a list with copy()"
+      ],
+      "answer": 2,
+      "explain": "To build a list, we start from [] and append values as the loop runs."
+    },
+    {
+      "id": "e4",
+      "level": "easy",
+      "q": "Where should you create the empty result list?",
+      "options": [
+        "Inside the loop, on the first line",
+        "Before the loop",
+        "After the loop",
+        "Inside the if"
+      ],
+      "answer": 1,
+      "explain": "Create it once, before the loop. If it is created inside, it is wiped every round."
+    },
+    {
+      "id": "e5",
+      "level": "easy",
+      "q": "What does this code print?",
+      "code": "result = []\nfor n in range(1, 4):\n    result.append(n)\nprint(result)",
+      "options": ["[]", "[1, 2, 3, 4]", "[3]", "[1, 2, 3]"],
+      "answer": 3,
+      "explain": "Each round appends the next number from range(1, 4): 1, 2 and 3."
+    },
+    {
+      "id": "e6",
+      "level": "easy",
+      "q": "What does “filter” mean?",
+      "options": [
+        "Keep only the values that pass a test",
+        "Put the values in order",
+        "Copy every value",
+        "Remove the whole list"
+      ],
+      "answer": 0,
+      "explain": "To filter is to keep only the values that pass a test and leave the others out."
+    },
+    {
+      "id": "e7",
+      "level": "easy",
+      "q": "Which method adds a value at the end of a list?",
+      "options": ["add", "append", "insert", "extend"],
+      "answer": 1,
+      "explain": "append adds one value at the end of the list."
+    },
+    {
+      "id": "e8",
+      "level": "easy",
+      "q": "What does pop(0) do?",
+      "options": [
+        "Adds a 0 at the front",
+        "Removes every 0",
+        "Removes the first value and hands it back",
+        "Empties the list"
+      ],
+      "answer": 2,
+      "explain": "pop(0) takes out the value at position 0 and returns it, so you can put it in another list."
+    },
+    {
+      "id": "e9",
+      "level": "easy",
+      "q": "What does this code print?",
+      "code": "prices = [5, 10]\ndoubled = []\nfor price in prices:\n    doubled.append(price * 2)\nprint(doubled)",
+      "options": ["[10, 20]", "[5, 10]", "[10]", "[20]"],
+      "answer": 0,
+      "explain": "The loop builds a new list with each price doubled."
+    },
+    {
+      "id": "e10",
+      "level": "easy",
+      "q": "What does it mean to “move” (transfer) a value?",
+      "options": [
+        "Change it to a different type",
+        "Sort it",
+        "Print it twice",
+        "Take it out of one list and put it into another"
+      ],
+      "answer": 3,
+      "explain": "A transfer removes the value from the first list and adds it to the second."
+    },
+    {
+      "id": "m1",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "scores = [80, 95, 65, 100, 70]\npassed = []\nfor score in scores:\n    if score >= 70:\n        passed.append(score)\nprint(passed)",
+      "options": [
+        "[80, 95, 65, 100, 70]",
+        "[65]",
+        "[80, 95, 100, 70]",
+        "[80, 95, 100]"
+      ],
+      "answer": 2,
+      "explain": "Only scores of 70 or more pass the test, so the 65 is left out."
+    },
+    {
+      "id": "m2",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "found = []\nfor n in range(1, 13):\n    if n % 3 == 0:\n        found.append(n)\nprint(found)",
+      "options": ["[3, 6, 9]", "[3, 6, 9, 12]", "[1, 2, 3, 4]", "[0, 3, 6, 9]"],
+      "answer": 1,
+      "explain": "The numbers from 1 to 12 that leave a remainder of 0 when divided by 3 are 3, 6, 9 and 12."
+    },
+    {
+      "id": "m3",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "letters = [\"a\", \"b\", \"a\", \"c\", \"a\"]\nplaces = []\nfor i in range(len(letters)):\n    if letters[i] == \"a\":\n        places.append(i)\nprint(places)",
+      "options": ["[\"a\", \"a\", \"a\"]", "[1, 3]", "[0]", "[0, 2, 4]"],
+      "answer": 3,
+      "explain": "The loop checks every position and stores the position, not the value, whenever the letter is a."
+    },
+    {
+      "id": "m4",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "nums = [3, 1, 3, 2, 1]\nunique = []\nfor n in nums:\n    if n not in unique:\n        unique.append(n)\nprint(unique)",
+      "options": ["[3, 1, 2]", "[3, 1, 3, 2, 1]", "[1, 2, 3]", "[3, 1]"],
+      "answer": 0,
+      "explain": "A value is only added if it isn't in the result list yet, so each number appears once, in the order it was first seen."
+    },
+    {
+      "id": "m5",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "squares = []\nfor n in range(1, 5):\n    squares.append(n * n)\nprint(squares)",
+      "options": [
+        "[1, 2, 3, 4]",
+        "[1, 4, 9, 16]",
+        "[1, 4, 9, 16, 25]",
+        "[4, 9, 16]"
+      ],
+      "answer": 1,
+      "explain": "range(1, 5) gives 1 to 4, and each number is multiplied by itself."
+    },
+    {
+      "id": "m6",
+      "level": "medium",
+      "q": "What does this code print on the last line?",
+      "code": "waiting = [\"Ana\", \"Ben\"]\nserved = []\nfor _ in range(len(waiting)):\n    person = waiting.pop(0)\n    served.append(person)\nprint(served)",
+      "options": ["[]", "['Ben', 'Ana']", "['Ana', 'Ben']", "['Ana']"],
+      "answer": 2,
+      "explain": "Each round pops the first person from waiting and appends them to served, so they keep their order."
+    },
+    {
+      "id": "m7",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "a = [1, 2, 3]\nb = []\nfor _ in range(len(a)):\n    b.append(a.pop())\nprint(a, b)",
+      "options": [
+        "[] [3, 2, 1]",
+        "[] [1, 2, 3]",
+        "[1, 2, 3] []",
+        "[3, 2, 1] [1, 2, 3]"
+      ],
+      "answer": 0,
+      "explain": "pop() with no number takes from the end, so the values arrive in b in reverse order."
+    },
+    {
+      "id": "m8",
+      "level": "medium",
+      "q": "Why do we write range(len(waiting)) when moving values with pop?",
+      "options": [
+        "Because the loop can't read lists directly",
+        "Because it makes the list longer",
+        "Because pop only works with range",
+        "Because len() is worked out once at the start, so the loop doesn't depend on the shrinking list"
+      ],
+      "answer": 3,
+      "explain": "len(waiting) is calculated once, so the loop runs the right number of times, even though the list shrinks while we pop."
+    },
+    {
+      "id": "m9",
+      "level": "medium",
+      "q": "What does this code print on the first line?",
+      "code": "nums = [3, 2, 5, 2, 7]\nclean = []\nfor n in nums:\n    if n != 2:\n        clean.append(n)\nprint(clean)",
+      "options": ["[3, 2, 5, 2, 7]", "[2, 2]", "[3, 5, 7]", "[3, 5]"],
+      "answer": 2,
+      "explain": "Instead of removing the 2s, we build a new list of the values to keep."
+    },
+    {
+      "id": "m10",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "names = [\"Ana\", \"Ben\"]\nscores = [80, 95]\nlabels = []\nfor i in range(len(names)):\n    labels.append(names[i] + \" scored \" + str(scores[i]))\nprint(labels)",
+      "options": [
+        "['Ana', 'Ben']",
+        "['Ana scored 80', 'Ben scored 95']",
+        "['80', '95']",
+        "[80, 95]"
+      ],
+      "answer": 1,
+      "explain": "The loop uses the same position for both lists and str() turns each number into text so + can join it."
+    },
+    {
+      "id": "h1",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "for n in range(1, 4):\n    result = []\n    result.append(n)\nprint(result)",
+      "options": ["[1, 2, 3]", "[1]", "[]", "[3]"],
+      "answer": 3,
+      "explain": "result = [] is inside the loop, so the list restarts every round. Only the last value survives."
+    },
+    {
+      "id": "h2",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "scores = [80, 95]\nresult = scores\nresult.append(100)\nprint(scores)",
+      "options": ["[80, 95, 100]", "[80, 95]", "[100]", "[]"],
+      "answer": 0,
+      "explain": "result = scores doesn't make a new list. It gives the same list a second name, so appending through result also changes scores."
+    },
+    {
+      "id": "h3",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "nums = [2, 4, 6, 1, 3]\nevens = []\nfor n in nums:\n    if n % 2 == 0:\n        nums.remove(n)\n        evens.append(n)\nprint(nums, evens)",
+      "options": [
+        "[1, 3] [2, 4, 6]",
+        "[4, 1, 3] [2, 6]",
+        "[2, 4, 6, 1, 3] []",
+        "[1, 3] [2, 6]"
+      ],
+      "answer": 1,
+      "explain": "Removing values from the list being looped over shifts the others, so the 4 gets skipped and stays in nums."
+    },
+    {
+      "id": "h4",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "nums = [2, 4, 6, 1, 3]\nevens = []\nfor n in nums.copy():\n    if n % 2 == 0:\n        nums.remove(n)\n        evens.append(n)\nprint(nums, evens)",
+      "options": [
+        "[4, 1, 3] [2, 6]",
+        "[2, 4, 6] [1, 3]",
+        "[1, 3] [2, 4, 6]",
+        "[1, 3] [2, 6]"
+      ],
+      "answer": 2,
+      "explain": "Looping over a copy means the original can change safely, so every even number is moved."
+    },
+    {
+      "id": "h5",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "result = []\nresult = result.append(1)\nprint(result)",
+      "options": ["None", "[]", "[1]", "1"],
+      "answer": 0,
+      "explain": "append changes the list and returns None, so saving its result into the same name replaces the list with None."
+    },
+    {
+      "id": "h6",
+      "level": "hard",
+      "q": "You want the position of every \"a\" in a list. Which way works?",
+      "options": [
+        "letters.index(\"a\"), because it returns every position",
+        "pop each value and look at it",
+        "letters.count(\"a\"), because it returns the positions",
+        "Loop over range(len(letters)) and append i whenever letters[i] is \"a\""
+      ],
+      "answer": 3,
+      "explain": "index() only gives the first match. A loop over the positions can collect all of them into a result list."
+    },
+    {
+      "id": "h7",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "scores = [80, 95, 65]\npassed = []\nfor score in scores:\n    if score >= 70:\n        passed.append(score)\nprint(len(scores), len(passed))",
+      "options": ["3 3", "2 3", "3 2", "2 2"],
+      "answer": 2,
+      "explain": "The source list keeps all 3 scores, and the result list has the 2 that passed."
+    },
+    {
+      "id": "h8",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "a = [1, 2, 3]\nb = []\nfor _ in range(len(a)):\n    b.append(a.pop(0))\nprint(a, b)",
+      "options": [
+        "[] [3, 2, 1]",
+        "[] [1, 2, 3]",
+        "[1, 2, 3] []",
+        "[1, 2, 3] [1, 2, 3]"
+      ],
+      "answer": 1,
+      "explain": "pop(0) takes from the front, so the order is kept, and a ends up empty."
+    },
+    {
+      "id": "h9",
+      "level": "hard",
+      "q": "Which is a safe way to get rid of unwanted values?",
+      "options": [
+        "Remove them inside a loop that walks through the same list",
+        "Loop with a negative index",
+        "Use append on the original list",
+        "Build a new list of the values to keep, or loop over a copy() of the list"
+      ],
+      "answer": 3,
+      "explain": "Don't change the list you are looping over. A keeper list or a copy avoids skipped values."
+    },
+    {
+      "id": "h10",
+      "level": "hard",
+      "q": "Which statement is TRUE?",
+      "options": [
+        "The result list is created once, before the loop, and used after it",
+        "The result list should be created inside the loop",
+        "result = scores makes an independent copy",
+        "append returns the updated list"
+      ],
+      "answer": 0,
+      "explain": "Create it once before the loop and use the finished list after the loop. result = scores shares one list, and append returns None."
+    }
+  ]
+}

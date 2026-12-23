@@ -1,0 +1,1574 @@
+<style>
+  .py-310-lesson {
+    --p-ink: #1d2333;
+    --p-muted: #5a6479;
+    --p-accent: #2f4fd8;
+    --p-line: #d9ddea;
+    --p-code: #ebeef7;
+    --p-str: #1b7a4b;
+    --p-com: #7a8499;
+    --p-kw: #b0307a;
+    --p-out: #1b2133;
+    --p-outink: #dbe4ff;
+    --p-errbg: #fdeeee;
+    --p-err: #a11d1d;
+    --p-okbg: #e8f6ee;
+    --p-ok: #17653d;
+    --p-notebg: #eef1ff;
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 1rem;
+    color: var(--p-ink);
+    font:
+      18px/1.65 system-ui,
+      -apple-system,
+      "Segoe UI",
+      Roboto,
+      sans-serif;
+    box-sizing: border-box;
+  }
+  @media (prefers-color-scheme: dark) {
+    .py-310-lesson {
+      --p-ink: #e6e9f4;
+      --p-muted: #9aa3b8;
+      --p-accent: #8ea2ff;
+      --p-line: #2b3144;
+      --p-code: #1b2030;
+      --p-str: #6fd6a1;
+      --p-com: #7f8aa3;
+      --p-kw: #f08ccb;
+      --p-out: #0a0d16;
+      --p-outink: #cfd9ff;
+      --p-errbg: #2a1719;
+      --p-err: #ff9d9d;
+      --p-okbg: #142a1e;
+      --p-ok: #8fe3b4;
+      --p-notebg: #1a2040;
+    }
+  }
+  .py-310-lesson * {
+    box-sizing: border-box;
+  }
+  .py-310-lesson h1 {
+    font-size: 2.2rem;
+    line-height: 1.15;
+    margin: 0 0 0.6rem;
+  }
+  .py-310-lesson h2 {
+    font-size: 1.5rem;
+    line-height: 1.25;
+    margin: 3rem 0 0.6rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--p-line);
+  }
+  .py-310-lesson .py-310-sub {
+    margin-top: 2rem;
+  }
+  .py-310-lesson p {
+    margin: 0.7rem 0;
+    max-width: 40rem;
+  }
+  .py-310-lesson .py-310-lead {
+    color: var(--p-muted);
+    font-size: 1.1rem;
+  }
+  .py-310-lesson code,
+  .py-310-lesson pre {
+    font-family: ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  .py-310-lesson p code,
+  .py-310-lesson li code,
+  .py-310-lesson td code,
+  .py-310-lesson th code {
+    background: var(--p-code);
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+    font-size: 0.88em;
+  }
+  .py-310-lesson pre {
+    margin: 0.9rem 0;
+    padding: 0.9rem 1rem;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    max-width: 100%;
+  }
+  .py-310-lesson .py-310-code {
+    background: var(--p-code);
+    border-left: 4px solid var(--p-accent);
+  }
+  .py-310-lesson .py-310-out {
+    background: var(--p-out);
+    color: var(--p-outink);
+    margin-top: -0.4rem;
+    border-radius: 0 0 8px 8px;
+  }
+  .py-310-lesson .py-310-out::before {
+    content: "Output";
+    display: block;
+    color: #8b97c4;
+    font-size: 0.75rem;
+    margin-bottom: 0.3rem;
+  }
+  .py-310-lesson .py-310-s {
+    color: var(--p-str);
+  }
+  .py-310-lesson .py-310-c {
+    color: var(--p-com);
+    font-style: italic;
+  }
+  .py-310-lesson .py-310-b {
+    color: var(--p-accent);
+    font-weight: 600;
+  }
+  .py-310-lesson .py-310-k {
+    color: var(--p-kw);
+    font-weight: 600;
+  }
+  .py-310-lesson .py-310-note,
+  .py-310-lesson .py-310-good,
+  .py-310-lesson .py-310-warn {
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    margin: 1rem 0;
+  }
+  .py-310-lesson .py-310-note {
+    background: var(--p-notebg);
+  }
+  .py-310-lesson .py-310-good {
+    background: var(--p-okbg);
+    color: var(--p-ok);
+  }
+  .py-310-lesson .py-310-warn {
+    background: var(--p-errbg);
+    color: var(--p-err);
+  }
+  .py-310-lesson .py-310-note p,
+  .py-310-lesson .py-310-good p,
+  .py-310-lesson .py-310-warn p {
+    margin: 0.2rem 0;
+  }
+  .py-310-lesson .py-310-wrap {
+    overflow-x: auto;
+    margin: 1rem 0;
+  }
+  .py-310-lesson table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.95rem;
+  }
+  .py-310-lesson th,
+  .py-310-lesson td {
+    border-bottom: 1px solid var(--p-line);
+    padding: 0.5rem 0.6rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  .py-310-lesson .py-310-nav {
+    margin: 1.2rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    font-size: 0.95rem;
+  }
+  .py-310-lesson .py-310-nav a {
+    color: var(--p-accent);
+  }
+  .py-310-lesson ul,
+  .py-310-lesson ol {
+    padding-left: 1.3rem;
+  }
+  .py-310-lesson li {
+    margin: 0.3rem 0;
+  }
+
+  .py-310-lesson {
+    --p-on: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    .py-310-lesson {
+      --p-on: #0b1020;
+    }
+  }
+  .py-310-lesson .py-310-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 1rem 0 1.6rem;
+    padding-bottom: 1.1rem;
+  }
+  .py-310-lesson .py-310-cell {
+    position: relative;
+    min-width: 2.5rem;
+    height: 2.5rem;
+    padding: 0 0.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    border: 2px solid var(--p-line);
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-weight: 600;
+    background: var(--p-code);
+    color: var(--p-muted);
+  }
+  .py-310-lesson .py-310-on {
+    background: var(--p-accent);
+    border-color: var(--p-accent);
+    color: var(--p-on);
+  }
+  .py-310-lesson .py-310-wall {
+    background: transparent;
+    border: 2px dashed var(--p-err);
+    color: var(--p-err);
+  }
+  .py-310-lesson .py-310-cell[data-tag]::after {
+    content: attr(data-tag);
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 3px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    white-space: nowrap;
+    color: var(--p-muted);
+  }
+  .py-310-lesson .py-310-wall[data-tag]::after {
+    color: var(--p-err);
+  }
+  .py-310-lesson .py-310-chip {
+    display: inline-block;
+    border: 1px solid var(--p-line);
+    border-radius: 10px;
+    padding: 0.35rem 0.7rem;
+    background: var(--p-notebg);
+    margin: 0.2rem 0.3rem 0.2rem 0;
+    font-size: 0.95rem;
+  }
+  .py-310-lesson .py-310-hid {
+    opacity: 0.6;
+    border-style: dashed;
+    font-style: italic;
+  }
+  .py-310-lesson .py-310-dim {
+    opacity: 0.55;
+    font-style: italic;
+  }
+  .py-310-lesson .py-310-legend {
+    font-size: 0.9rem;
+    color: var(--p-muted);
+    margin: -0.8rem 0 1rem;
+  }
+  .py-310-lesson .py-310-play {
+    border: 1px solid var(--p-line);
+    border-radius: 12px;
+    padding: 1rem;
+    margin: 1rem 0;
+    background: var(--p-notebg);
+  }
+  .py-310-lesson .py-310-modes label {
+    display: block;
+    margin: 0.2rem 0;
+    cursor: pointer;
+  }
+  .py-310-lesson .py-310-ctl {
+    display: grid;
+    grid-template-columns: minmax(6rem, auto) 1fr 2.2rem;
+    gap: 0.4rem 0.8rem;
+    align-items: center;
+    margin: 0.8rem 0;
+  }
+  .py-310-lesson .py-310-ctl input[type="range"] {
+    width: 100%;
+  }
+  .py-310-lesson .py-310-ctl input:disabled {
+    opacity: 0.4;
+  }
+  .py-310-lesson .py-310-call {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 0.4rem 0;
+  }
+  .py-310-lesson .py-310-result {
+    min-height: 1.6em;
+  }
+  .py-310-lesson details {
+    margin: 0.5rem 0;
+    border: 1px solid var(--p-line);
+    border-radius: 8px;
+    padding: 0.5rem 0.8rem;
+  }
+  .py-310-lesson summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--p-accent);
+  }
+
+  .py-310-lesson .py-310-alt {
+    background: #f59e0b;
+    border-color: #f59e0b;
+    color: #1a1200;
+    font-weight: 700;
+  }
+  .py-310-lesson .py-310-cap {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--p-muted);
+    margin: 0.9rem 0 -0.7rem;
+  }
+
+  .py-310-lesson .py-310-list {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 1.8rem 0 2rem;
+  }
+  .py-310-lesson .py-310-item {
+    position: relative;
+    min-width: 4rem;
+    padding: 0.55rem 0.8rem;
+    border: 2px solid var(--p-accent);
+    margin-left: -2px;
+    text-align: center;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    background: var(--p-code);
+  }
+  .py-310-lesson .py-310-item:first-child {
+    border-radius: 8px 0 0 8px;
+    margin-left: 0;
+  }
+  .py-310-lesson .py-310-item:last-child {
+    border-radius: 0 8px 8px 0;
+  }
+  .py-310-lesson .py-310-item[data-pos]::after {
+    content: attr(data-pos);
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 3px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--p-accent);
+  }
+  .py-310-lesson .py-310-item[data-neg]::before {
+    content: attr(data-neg);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-bottom: 3px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--p-err);
+  }
+  .py-310-lesson .py-310-hl {
+    background: var(--p-accent);
+    color: var(--p-on);
+  }
+  .py-310-lesson .py-310-alias {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    margin: 1rem 0;
+  }
+  .py-310-lesson .py-310-names {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .py-310-lesson .py-310-arrow {
+    font-size: 1.6rem;
+    color: var(--p-accent);
+  }
+  .py-310-lesson .py-310-use {
+    border-left: 4px solid var(--p-accent);
+    background: var(--p-notebg);
+    padding: 0.6rem 0.9rem;
+    border-radius: 0 8px 8px 0;
+    margin: 1rem 0;
+  }
+  .py-310-lesson .py-310-use p {
+    margin: 0.2rem 0;
+  }
+
+  .py-310-lesson .py-310-flow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.8rem 1.2rem;
+    margin: 1.2rem 0 1.4rem;
+  }
+  .py-310-lesson .py-310-flow .py-310-list {
+    margin: 0.4rem 0;
+  }
+  .py-310-lesson .py-310-cap {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--p-muted);
+    margin-bottom: 0.2rem;
+  }
+  .py-310-lesson .py-310-arrowbox {
+    text-align: center;
+  }
+  .py-310-lesson .py-310-skip {
+    opacity: 0.4;
+    text-decoration: line-through;
+  }
+  .py-310-lesson .py-310-empty {
+    border-style: dashed;
+    color: var(--p-muted);
+    font-style: italic;
+  }
+  .py-310-lesson .py-310-word {
+    border-left: 4px solid var(--p-accent);
+    padding: 0.1rem 0 0.1rem 0.8rem;
+    margin: 0.7rem 0;
+  }
+
+  .py-310-lesson .py-310-item[data-n]::before {
+    content: attr(data-n);
+    position: absolute;
+    top: -0.7rem;
+    right: -0.5rem;
+    width: 1.35rem;
+    height: 1.35rem;
+    border-radius: 50%;
+    background: var(--p-ink);
+    color: var(--p-bg, #fff);
+    font-size: 0.72rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .py-310-lesson .py-310-fence {
+    border-style: dashed;
+    border-color: var(--p-err);
+    color: var(--p-err);
+  }
+  .py-310-lesson .py-310-miniwrap {
+    margin: 0.2rem 0 0.6rem;
+  }
+  .py-310-lesson .py-310-miniwrap .py-310-list {
+    margin: 0.5rem 0 1.9rem;
+  }
+  .py-310-lesson .py-310-play {
+    border: 1px solid var(--p-line);
+    border-radius: 12px;
+    padding: 1rem;
+    margin: 1rem 0;
+    background: var(--p-notebg);
+  }
+  .py-310-lesson .py-310-ctl {
+    display: grid;
+    grid-template-columns: minmax(6.5rem, auto) 1fr 2.4rem;
+    gap: 0.4rem 0.8rem;
+    align-items: center;
+    margin: 0.6rem 0;
+  }
+  .py-310-lesson .py-310-ctl input[type="range"] {
+    width: 100%;
+  }
+  .py-310-lesson .py-310-ctl input:disabled {
+    opacity: 0.4;
+  }
+  .py-310-lesson .py-310-expr {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 0.6rem 0 0.2rem;
+  }
+  .py-310-lesson .py-310-result {
+    min-height: 1.6em;
+    font-weight: 700;
+  }
+  .py-310-lesson .py-310-read {
+    color: var(--p-muted);
+    font-size: 0.92rem;
+    margin: 0.2rem 0;
+  }
+  .py-310-lesson .py-310-ctl label {
+    cursor: pointer;
+  }
+</style>
+<div class="py-310-lesson">
+  <h1>Slicing lists</h1>
+  <p class="py-310-lead">
+    Sometimes you don’t want one value, and you don’t want the whole list. You
+    want a <b>piece</b>: the first three scores, the last two visitors, every
+    other item, or the list backwards. That is what <b>slicing</b> is for. It
+    looks like indexing with a colon, and it follows the same “start, stop,
+    step” idea as <code>range</code>, so you already know most of it. In this
+    lesson we cover every detail.
+  </p>
+  <nav class="py-310-nav">
+    <a href="#py-310-why">1. Why?</a><a href="#py-310-basics">2. start:stop</a
+    ><a href="#py-310-negative">3. Negative numbers</a
+    ><a href="#py-310-step">4. step</a><a href="#py-310-reverse">5. Backwards</a
+    ><a href="#py-310-forgiving">6. Forgiving</a
+    ><a href="#py-310-defaults">7. Defaults</a
+    ><a href="#py-310-play">8. Playground</a
+    ><a href="#py-310-copy">9. New list</a
+    ><a href="#py-310-assign">10. Changing with slices</a
+    ><a href="#py-310-use">11. In loops</a
+    ><a href="#py-310-text">12. Text and more</a
+    ><a href="#py-310-vs">13. Slice or method?</a
+    ><a href="#py-310-cheat">14. Cheat sheet</a
+    ><a href="#py-310-mistakes">15. Mistakes</a
+    ><a href="#py-310-recap">16. Recap</a>
+  </nav>
+
+  <h2 id="py-310-why">1. Why do we need slicing?</h2>
+  <p>
+    Indexing gives you <b>one</b> value. Slicing gives you a
+    <b>new list</b> holding several values, with no loop and no
+    <code>append</code>:
+  </p>
+  <pre class="py-310-code">
+scores = [80, 95, 65, 100, 70]
+print(scores[0])
+print(scores[0:3])</pre
+  >
+  <pre class="py-310-out">
+80
+[80, 95, 65]</pre
+  >
+  <p>
+    Here are jobs where a slice is the simplest tool: “the first 3”, “the last
+    2”, “everything except the first”, “every other item”, “reverse it”, “make a
+    copy”, and “show page 2 of the results”. We’ll meet all of them.
+  </p>
+  <p>
+    Here is the list we will use for most examples. It has the letters a to f,
+    and each box shows its positive index (blue, below) and its negative index
+    (red, above):
+  </p>
+  <div class="py-310-list">
+    <span class="py-310-item" data-pos="0" data-neg="-6">&quot;a&quot;</span
+    ><span class="py-310-item" data-pos="1" data-neg="-5">&quot;b&quot;</span
+    ><span class="py-310-item" data-pos="2" data-neg="-4">&quot;c&quot;</span
+    ><span class="py-310-item" data-pos="3" data-neg="-3">&quot;d&quot;</span
+    ><span class="py-310-item" data-pos="4" data-neg="-2">&quot;e&quot;</span
+    ><span class="py-310-item" data-pos="5" data-neg="-1">&quot;f&quot;</span>
+  </div>
+  <p class="py-310-legend">letters = ["a", "b", "c", "d", "e", "f"]</p>
+
+  <h2 id="py-310-basics">2. The basic form: [start:stop]</h2>
+  <p>
+    Write two numbers with a colon between them. The first is
+    <b>where to start</b> (included). The second is the <b>fence</b>, which is
+    where to stop, and it is <b>never included</b>. Just like
+    <code>range</code>:
+  </p>
+  <pre class="py-310-code">
+letters = ["a", "b", "c", "d", "e", "f"]
+print(letters[1:4])</pre
+  >
+  <pre class="py-310-out">['b', 'c', 'd']</pre>
+  <p>
+    It starts at index 1 and stops before the fence at index 4. The number of
+    values you get is <b>stop − start</b>, so 4 − 1 = 3. You can leave either
+    number out, and Python uses the beginning or the end:
+  </p>
+  <pre class="py-310-code">
+letters = ["a", "b", "c", "d", "e", "f"]
+print(letters[:3])
+print(letters[3:])
+print(letters[:])</pre
+  >
+  <pre class="py-310-out">
+['a', 'b', 'c']
+['d', 'e', 'f']
+['a', 'b', 'c', 'd', 'e', 'f']</pre
+  >
+  <div class="py-310-miniwrap">
+    <div class="py-310-cap"><code>letters[1:4]</code></div>
+    <div class="py-310-list">
+      <span class="py-310-item" data-pos="0">a</span
+      ><span class="py-310-item py-310-hl" data-pos="1" data-n="1">b</span
+      ><span class="py-310-item py-310-hl" data-pos="2" data-n="2">c</span
+      ><span class="py-310-item py-310-hl" data-pos="3" data-n="3">d</span
+      ><span class="py-310-item py-310-fence" data-pos="4">e</span
+      ><span class="py-310-item" data-pos="5">f</span>
+    </div>
+  </div>
+  <div class="py-310-miniwrap">
+    <div class="py-310-cap"><code>letters[:3]</code></div>
+    <div class="py-310-list">
+      <span class="py-310-item py-310-hl" data-pos="0" data-n="1">a</span
+      ><span class="py-310-item py-310-hl" data-pos="1" data-n="2">b</span
+      ><span class="py-310-item py-310-hl" data-pos="2" data-n="3">c</span
+      ><span class="py-310-item py-310-fence" data-pos="3">d</span
+      ><span class="py-310-item" data-pos="4">e</span
+      ><span class="py-310-item" data-pos="5">f</span>
+    </div>
+  </div>
+  <div class="py-310-miniwrap">
+    <div class="py-310-cap"><code>letters[3:]</code></div>
+    <div class="py-310-list">
+      <span class="py-310-item" data-pos="0">a</span
+      ><span class="py-310-item" data-pos="1">b</span
+      ><span class="py-310-item" data-pos="2">c</span
+      ><span class="py-310-item py-310-hl" data-pos="3" data-n="1">d</span
+      ><span class="py-310-item py-310-hl" data-pos="4" data-n="2">e</span
+      ><span class="py-310-item py-310-hl" data-pos="5" data-n="3">f</span>
+    </div>
+  </div>
+  <div class="py-310-miniwrap">
+    <div class="py-310-cap"><code>letters[-2:]</code></div>
+    <div class="py-310-list">
+      <span class="py-310-item" data-pos="0">a</span
+      ><span class="py-310-item" data-pos="1">b</span
+      ><span class="py-310-item" data-pos="2">c</span
+      ><span class="py-310-item" data-pos="3">d</span
+      ><span class="py-310-item py-310-hl" data-pos="4" data-n="1">e</span
+      ><span class="py-310-item py-310-hl" data-pos="5" data-n="2">f</span>
+    </div>
+  </div>
+  <p class="py-310-legend">
+    Blue boxes are in the slice. The small black number is the order they come
+    out in. A dashed box is the fence (never included).
+  </p>
+  <ul>
+    <li>
+      <code>[:3]</code> means “from the beginning, stop before 3”, which gives
+      the <b>first 3</b>.
+    </li>
+    <li>
+      <code>[3:]</code> means “from 3 to the end”, which is
+      <b>everything except the first 3</b>.
+    </li>
+    <li>
+      <code>[:]</code> means “the whole list”, which is a <b>copy</b> (section
+      9).
+    </li>
+  </ul>
+  <p>
+    A handy fact: <code>letters[:n] + letters[n:]</code> always gives back the
+    whole list, for any <code>n</code>. The two slices meet exactly at the
+    fence.
+  </p>
+  <pre class="py-310-code">
+letters = ["a", "b", "c", "d", "e", "f"]
+n = 2
+print(letters[:n])
+print(letters[n:])
+print(letters[:n] + letters[n:] == letters)</pre
+  >
+  <pre class="py-310-out">
+['a', 'b']
+['c', 'd', 'e', 'f']
+True</pre
+  >
+
+  <h2 id="py-310-negative">3. Negative numbers in slices</h2>
+  <p>
+    Negative indexes count from the end, and they work in slices too. They are
+    perfect for “the last few”:
+  </p>
+  <pre class="py-310-code">
+letters = ["a", "b", "c", "d", "e", "f"]
+print(letters[-2:])
+print(letters[:-1])
+print(letters[-4:-1])</pre
+  >
+  <pre class="py-310-out">
+['e', 'f']
+['a', 'b', 'c', 'd', 'e']
+['c', 'd', 'e']</pre
+  >
+  <ul>
+    <li>
+      <code>[-2:]</code>: start at the second-from-last, go to the end. That is
+      the <b>last 2</b>.
+    </li>
+    <li>
+      <code>[:-1]</code>: from the beginning, stop before the last one. That is
+      <b>everything except the last</b>.
+    </li>
+    <li>
+      <code>[-4:-1]</code>: start at the fourth from the end (<code>"c"</code>),
+      stop before the last one (<code>"f"</code>).
+    </li>
+  </ul>
+  <p>
+    You can also <b>mix</b> positive and negative numbers.
+    <code>letters[1:-1]</code> drops the first and the last:
+  </p>
+  <pre class="py-310-code">
+letters = ["a", "b", "c", "d", "e", "f"]
+print(letters[1:-1])</pre
+  >
+  <pre class="py-310-out">['b', 'c', 'd', 'e']</pre>
+  <div class="py-310-use">
+    <p>
+      <b>Where you’ll use it:</b> <code>scores[-3:]</code> for “the last 3
+      scores” without needing to know how long the list is.
+    </p>
+  </div>
+
+  <h2 id="py-310-step">4. The third number: step</h2>
+  <p>
+    A second colon adds a <b>step</b>, the size of each jump. Without it, the
+    step is 1:
+  </p>
+  <pre class="py-310-code">
+letters = ["a", "b", "c", "d", "e", "f"]
+print(letters[::2])
+print(letters[1::2])
+print(letters[::3])</pre
+  >
+  <pre class="py-310-out">
+['a', 'c', 'e']
+['b', 'd', 'f']
+['a', 'd']</pre
+  >
+  <div class="py-310-miniwrap">
+    <div class="py-310-cap"><code>letters[::2]</code></div>
+    <div class="py-310-list">
+      <span class="py-310-item py-310-hl" data-pos="0" data-n="1">a</span
+      ><span class="py-310-item" data-pos="1">b</span
+      ><span class="py-310-item py-310-hl" data-pos="2" data-n="2">c</span
+      ><span class="py-310-item" data-pos="3">d</span
+      ><span class="py-310-item py-310-hl" data-pos="4" data-n="3">e</span
+      ><span class="py-310-item" data-pos="5">f</span>
+    </div>
+  </div>
+  <div class="py-310-miniwrap">
+    <div class="py-310-cap"><code>letters[1::2]</code></div>
+    <div class="py-310-list">
+      <span class="py-310-item" data-pos="0">a</span
+      ><span class="py-310-item py-310-hl" data-pos="1" data-n="1">b</span
+      ><span class="py-310-item" data-pos="2">c</span
+      ><span class="py-310-item py-310-hl" data-pos="3" data-n="2">d</span
+      ><span class="py-310-item" data-pos="4">e</span
+      ><span class="py-310-item py-310-hl" data-pos="5" data-n="3">f</span>
+    </div>
+  </div>
+  <p class="py-310-legend">
+    Step 2 takes every second box. The start decides which half you get.
+  </p>
+  <p>
+    Notice the <b>double colon</b> in <code>[::2]</code>. It means “no start, no
+    stop, step 2”. The empty places use their default values.
+  </p>
+
+  <h2 id="py-310-reverse">5. A negative step: walking backwards</h2>
+  <p>
+    A negative step walks <b>backwards</b>. The most famous slice in Python is
+    <code>[::-1]</code>, which reverses a list:
+  </p>
+  <pre class="py-310-code">
+letters = ["a", "b", "c", "d", "e", "f"]
+print(letters[::-1])
+print(letters[::-2])
+print(letters[4:1:-1])</pre
+  >
+  <pre class="py-310-out">
+['f', 'e', 'd', 'c', 'b', 'a']
+['f', 'd', 'b']
+['e', 'd', 'c']</pre
+  >
+  <div class="py-310-miniwrap">
+    <div class="py-310-cap"><code>letters[::-1]</code></div>
+    <div class="py-310-list">
+      <span class="py-310-item py-310-hl" data-pos="0" data-n="6">a</span
+      ><span class="py-310-item py-310-hl" data-pos="1" data-n="5">b</span
+      ><span class="py-310-item py-310-hl" data-pos="2" data-n="4">c</span
+      ><span class="py-310-item py-310-hl" data-pos="3" data-n="3">d</span
+      ><span class="py-310-item py-310-hl" data-pos="4" data-n="2">e</span
+      ><span class="py-310-item py-310-hl" data-pos="5" data-n="1">f</span>
+    </div>
+  </div>
+  <div class="py-310-miniwrap">
+    <div class="py-310-cap"><code>letters[4:1:-1]</code></div>
+    <div class="py-310-list">
+      <span class="py-310-item" data-pos="0">a</span
+      ><span class="py-310-item py-310-fence" data-pos="1">b</span
+      ><span class="py-310-item py-310-hl" data-pos="2" data-n="3">c</span
+      ><span class="py-310-item py-310-hl" data-pos="3" data-n="2">d</span
+      ><span class="py-310-item py-310-hl" data-pos="4" data-n="1">e</span
+      ><span class="py-310-item" data-pos="5">f</span>
+    </div>
+  </div>
+  <div class="py-310-miniwrap">
+    <div class="py-310-cap"><code>letters[::-2]</code></div>
+    <div class="py-310-list">
+      <span class="py-310-item" data-pos="0">a</span
+      ><span class="py-310-item py-310-hl" data-pos="1" data-n="3">b</span
+      ><span class="py-310-item" data-pos="2">c</span
+      ><span class="py-310-item py-310-hl" data-pos="3" data-n="2">d</span
+      ><span class="py-310-item" data-pos="4">e</span
+      ><span class="py-310-item py-310-hl" data-pos="5" data-n="1">f</span>
+    </div>
+  </div>
+  <p class="py-310-legend">
+    With a negative step you start on the right and walk left.
+  </p>
+  <p>Two details to remember:</p>
+  <ul>
+    <li>
+      <b>The defaults flip.</b> With a negative step, a missing start means “the
+      last item”, and a missing stop means “go all the way to the beginning”.
+    </li>
+    <li>
+      <b>The start must be bigger than the stop.</b> When you walk backwards,
+      you have to start on the right. If you get it the wrong way round, the
+      slice is empty:
+    </li>
+  </ul>
+  <pre class="py-310-code">
+letters = ["a", "b", "c", "d", "e", "f"]
+print(letters[1:4:-1])</pre
+  >
+  <pre class="py-310-out">[]</pre>
+  <p>That is exactly like <code>range(1, 4, -1)</code>, which is also empty.</p>
+
+  <h2 id="py-310-forgiving">6. Slices never crash</h2>
+  <p>
+    Remember that asking for one index that doesn’t exist gives an
+    <code>IndexError</code>. <b>Slices are forgiving</b>. If the numbers go past
+    the ends, Python quietly stops at the ends:
+  </p>
+  <pre class="py-310-code">
+letters = ["a", "b", "c", "d", "e", "f"]
+print(letters[2:100])
+print(letters[-100:2])
+print(letters[10:20])
+print(letters[4:2])</pre
+  >
+  <pre class="py-310-out">
+['c', 'd', 'e', 'f']
+['a', 'b']
+[]
+[]</pre
+  >
+  <p>
+    The last two give an <b>empty list</b>: there is nothing past the end, and
+    with the usual step, a start that is after the stop has nothing in between.
+    Compare this with a single index:
+  </p>
+  <pre class="py-310-code">
+letters = ["a", "b", "c", "d", "e", "f"]
+print(letters[10])</pre
+  >
+  <pre class="py-310-out">IndexError: list index out of range</pre>
+  <p>
+    The only way to make a slice fail is a step of <b>zero</b>, since you would
+    never move:
+  </p>
+  <pre class="py-310-code">
+letters = ["a", "b", "c", "d", "e", "f"]
+print(letters[::0])</pre
+  >
+  <pre class="py-310-out">ValueError: slice step cannot be zero</pre>
+  <p>
+    One more detail: a slice <b>always gives a list</b>, even for one item.
+    Compare:
+  </p>
+  <pre class="py-310-code">
+letters = ["a", "b", "c", "d", "e", "f"]
+print(letters[0], letters[:1])</pre
+  >
+  <pre class="py-310-out">a ['a']</pre>
+
+  <h2 id="py-310-defaults">7. The three values, and their hidden defaults</h2>
+  <p>
+    A slice <code>[start:stop:step]</code> has three values, just like
+    <code>range</code>, and every one can be left out:
+  </p>
+  <div class="py-310-wrap">
+    <table>
+      <tr>
+        <th>Value</th>
+        <th>If you leave it out (step is positive)</th>
+        <th>If you leave it out (step is negative)</th>
+      </tr>
+      <tr>
+        <td><b>start</b></td>
+        <td>The beginning of the list</td>
+        <td>The last item</td>
+      </tr>
+      <tr>
+        <td><b>stop</b></td>
+        <td>The end of the list</td>
+        <td>Past the beginning (so index 0 is included)</td>
+      </tr>
+      <tr>
+        <td><b>step</b></td>
+        <td colspan="2">1</td>
+      </tr>
+    </table>
+  </div>
+  <p>
+    The big difference from <code>range</code>: in a slice, going past the ends
+    is <b>allowed</b> (it just stops), while <code>range</code> hands out
+    whatever numbers you ask for.
+  </p>
+
+  <h2 id="py-310-play">8. Try it yourself</h2>
+  <p>
+    Tick the boxes to choose which of the three values to write, and drag the
+    sliders. Watch which boxes light up, where the fence is, and what the hidden
+    defaults turn into:
+  </p>
+  <div class="py-310-play">
+    <div class="py-310-ctl">
+      <label
+        ><input type="checkbox" class="py-310-c-start" checked /> start</label
+      ><input
+        class="py-310-s-start"
+        type="range"
+        min="-9"
+        max="9"
+        value="1"
+        aria-label="start"
+      /><b class="py-310-r-start">1</b>
+    </div>
+    <div class="py-310-ctl">
+      <label><input type="checkbox" class="py-310-c-stop" checked /> stop</label
+      ><input
+        class="py-310-s-stop"
+        type="range"
+        min="-9"
+        max="9"
+        value="5"
+        aria-label="stop"
+      /><b class="py-310-r-stop">5</b>
+    </div>
+    <div class="py-310-ctl">
+      <label><input type="checkbox" class="py-310-c-step" /> step</label
+      ><input
+        class="py-310-s-step"
+        type="range"
+        min="-3"
+        max="3"
+        value="2"
+        aria-label="step"
+      /><b class="py-310-r-step">2</b>
+    </div>
+    <div class="py-310-expr"></div>
+    <div class="py-310-read"></div>
+    <div class="py-310-board"></div>
+    <div class="py-310-result" aria-live="polite"></div>
+  </div>
+  <p>
+    Things to try: leave only <b>step</b> ticked and set it to <b>-1</b>. Tick
+    <b>start</b> and <b>stop</b> with a negative step, and see what must be true
+    for something to appear. Slide <b>stop</b> far past the end, and watch
+    nothing break.
+  </p>
+
+  <h2 id="py-310-copy">9. A slice is a brand new list</h2>
+  <p>
+    A slice <b>copies</b> the values into a new list. Changing the new list
+    doesn’t touch the original:
+  </p>
+  <pre class="py-310-code">
+a = [1, 2, 3]
+b = a[:]
+b.append(4)
+print(a, b)</pre
+  >
+  <pre class="py-310-out">[1, 2, 3] [1, 2, 3, 4]</pre>
+  <p>
+    This is different from <code>b = a</code>, which only gives the same list a
+    second name. Also, a slice on its own line <b>doesn’t change anything</b>,
+    because you must use the new list it creates:
+  </p>
+  <pre class="py-310-code">
+letters = ["a", "b", "c", "d", "e", "f"]
+letters[:3]
+print(letters)
+first_three = letters[:3]
+print(first_three)</pre
+  >
+  <pre class="py-310-out">
+['a', 'b', 'c', 'd', 'e', 'f']
+['a', 'b', 'c']</pre
+  >
+  <p>
+    One catch, which you saw with <code>copy()</code>: a slice copies only the
+    <b>outer</b> list. Lists nested inside are still shared:
+  </p>
+  <pre class="py-310-code">
+grid = [[1, 2, 3], [4, 5, 6], [7, 8, 9]]
+print(grid[:2])
+print(grid[1][1:])
+copy = grid[:]
+copy[0].append(99)
+print(grid[0])</pre
+  >
+  <pre class="py-310-out">
+[[1, 2, 3], [4, 5, 6]]
+[5, 6]
+[1, 2, 3, 99]</pre
+  >
+
+  <h2 id="py-310-assign">10. Changing a list with slices</h2>
+  <p>
+    A slice can also go on the <b>left</b> of an <code>=</code>. Then it
+    <b>replaces that piece of the list</b> with whatever you give it. The new
+    piece doesn’t have to be the same length:
+  </p>
+  <pre class="py-310-code">
+nums = [10, 20, 30, 40, 50]
+nums[1:3] = [99]
+print(nums)</pre
+  >
+  <pre class="py-310-out">[10, 99, 40, 50]</pre>
+  <p>
+    Two values (20 and 30) were replaced by one (99). That gives us two more
+    tricks. An <b>empty slice</b>, where start and stop are the same, replaces
+    nothing, so it <b>inserts</b>. And replacing with an <b>empty list</b>
+    <b>deletes</b>:
+  </p>
+  <pre class="py-310-code">
+nums = [10, 20, 30]
+nums[1:1] = [15, 16]
+print(nums)
+nums = [10, 20, 30, 40, 50]
+nums[1:3] = []
+print(nums)
+nums = [10, 20, 30, 40, 50]
+del nums[1:3]
+print(nums)</pre
+  >
+  <pre class="py-310-out">
+[10, 15, 16, 20, 30]
+[10, 40, 50]
+[10, 40, 50]</pre
+  >
+  <p>
+    There are some rules. What you assign must be something Python can walk
+    through, like a list:
+  </p>
+  <pre class="py-310-code">
+nums = [10, 20, 30, 40, 50]
+nums[1:3] = 5</pre
+  >
+  <pre class="py-310-out">TypeError: can only assign an iterable</pre>
+  <p>
+    And if the slice has a <b>step</b> (other than 1), the new piece
+    <b>must be exactly the same length</b>, because every spot has to be filled:
+  </p>
+  <pre class="py-310-code">
+nums = [1, 2, 3, 4, 5, 6]
+nums[::2] = [0, 0, 0]
+print(nums)
+nums[::2] = [0, 0]</pre
+  >
+  <pre class="py-310-out">
+[0, 2, 0, 4, 0, 6]
+ValueError: attempt to assign sequence of size 2 to extended slice of size 3</pre
+  >
+
+  <h2 id="py-310-use">11. Slices in loops, and with variables</h2>
+  <p>
+    A slice is just a list, so you can loop over it. That’s an easy way to visit
+    only part of a list:
+  </p>
+  <pre class="py-310-code">
+letters = ["a", "b", "c", "d", "e", "f"]
+for letter in letters[:3]:
+    print(letter, end=" ")
+print()
+for letter in letters[::-1]:
+    print(letter, end=" ")</pre
+  >
+  <pre class="py-310-out">
+a b c
+f e d c b a</pre
+  >
+  <p>
+    Slice numbers can be <b>variables</b>, which makes slices very flexible.
+    Here is a “pages” example. Each page shows 3 items, and the last page is
+    shorter. Remember, slices never crash, so no special case is needed:
+  </p>
+  <pre class="py-310-code">
+items = ["a", "b", "c", "d", "e", "f", "g"]
+size = 3
+for page in range(1, 4):
+    start = (page - 1) * size
+    print("Page", page, items[start:start + size])</pre
+  >
+  <pre class="py-310-out">
+Page 1 ['a', 'b', 'c']
+Page 2 ['d', 'e', 'f']
+Page 3 ['g']</pre
+  >
+
+  <h2 id="py-310-text">12. Slicing works on text too, and one extra tool</h2>
+  <p>
+    Text (a string) is also a sequence of characters, so every slicing rule on
+    this page works on it. The result is a new string:
+  </p>
+  <pre class="py-310-code">
+word = "Python"
+print(word[0:2])
+print(word[-3:])
+print(word[::-1])</pre
+  >
+  <pre class="py-310-out">
+Py
+hon
+nohtyP</pre
+  >
+  <p>
+    Remember that text can’t be changed in place, so you can’t assign to a slice
+    of a string. You build a new string instead.
+  </p>
+  <p>
+    For the curious: the <code>start:stop:step</code> part is secretly an object
+    called <code>slice</code>, and these two lines mean exactly the same thing:
+  </p>
+  <pre class="py-310-code">
+nums = [10, 20, 30, 40, 50]
+print(nums[1:4])
+print(nums[slice(1, 4)])</pre
+  >
+  <pre class="py-310-out">
+[20, 30, 40]
+[20, 30, 40]</pre
+  >
+
+  <h2 id="py-310-vs">13. Slice or method?</h2>
+  <p>
+    Several jobs can be done either with a slice or with a list method. The big
+    difference: <b>slices make a new list</b>, while most methods
+    <b>change the original</b>:
+  </p>
+  <div class="py-310-wrap">
+    <table>
+      <tr>
+        <th>Job</th>
+        <th>Slice (new list)</th>
+        <th>Method (changes the list)</th>
+      </tr>
+      <tr>
+        <td>Reverse</td>
+        <td><code>nums[::-1]</code></td>
+        <td><code>nums.reverse()</code></td>
+      </tr>
+      <tr>
+        <td>Copy</td>
+        <td><code>nums[:]</code></td>
+        <td><code>nums.copy()</code> (also a new list)</td>
+      </tr>
+      <tr>
+        <td>Drop the last value</td>
+        <td><code>nums[:-1]</code></td>
+        <td><code>nums.pop()</code></td>
+      </tr>
+      <tr>
+        <td>Drop the first value</td>
+        <td><code>nums[1:]</code></td>
+        <td><code>nums.pop(0)</code></td>
+      </tr>
+      <tr>
+        <td>Top 3 scores</td>
+        <td><code>sorted(nums, reverse=True)[:3]</code></td>
+        <td>(sort first, then slice)</td>
+      </tr>
+    </table>
+  </div>
+
+  <h2 id="py-310-cheat">14. The cheat sheet</h2>
+  <p>All of these use <code>letters = ["a", "b", "c", "d", "e", "f"]</code>:</p>
+  <div class="py-310-wrap">
+    <table>
+      <tr>
+        <th>Slice</th>
+        <th>Meaning</th>
+        <th>Result</th>
+      </tr>
+      <tr>
+        <td><code>letters[1:4]</code></td>
+        <td>From index 1, stop before 4</td>
+        <td><code>[&#x27;b&#x27;, &#x27;c&#x27;, &#x27;d&#x27;]</code></td>
+      </tr>
+      <tr>
+        <td><code>letters[:3]</code></td>
+        <td>The first 3</td>
+        <td><code>[&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;]</code></td>
+      </tr>
+      <tr>
+        <td><code>letters[3:]</code></td>
+        <td>From index 3 to the end</td>
+        <td><code>[&#x27;d&#x27;, &#x27;e&#x27;, &#x27;f&#x27;]</code></td>
+      </tr>
+      <tr>
+        <td><code>letters[:]</code></td>
+        <td>Everything (a copy)</td>
+        <td>
+          <code
+            >[&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;, &#x27;d&#x27;,
+            &#x27;e&#x27;, &#x27;f&#x27;]</code
+          >
+        </td>
+      </tr>
+      <tr>
+        <td><code>letters[-2:]</code></td>
+        <td>The last 2</td>
+        <td><code>[&#x27;e&#x27;, &#x27;f&#x27;]</code></td>
+      </tr>
+      <tr>
+        <td><code>letters[:-1]</code></td>
+        <td>Everything except the last</td>
+        <td>
+          <code
+            >[&#x27;a&#x27;, &#x27;b&#x27;, &#x27;c&#x27;, &#x27;d&#x27;,
+            &#x27;e&#x27;]</code
+          >
+        </td>
+      </tr>
+      <tr>
+        <td><code>letters[-4:-1]</code></td>
+        <td>From 4th-from-end, stop before the last</td>
+        <td><code>[&#x27;c&#x27;, &#x27;d&#x27;, &#x27;e&#x27;]</code></td>
+      </tr>
+      <tr>
+        <td><code>letters[::2]</code></td>
+        <td>Every 2nd, from the start</td>
+        <td><code>[&#x27;a&#x27;, &#x27;c&#x27;, &#x27;e&#x27;]</code></td>
+      </tr>
+      <tr>
+        <td><code>letters[1::2]</code></td>
+        <td>Every 2nd, from index 1</td>
+        <td><code>[&#x27;b&#x27;, &#x27;d&#x27;, &#x27;f&#x27;]</code></td>
+      </tr>
+      <tr>
+        <td><code>letters[::-1]</code></td>
+        <td>Reversed</td>
+        <td>
+          <code
+            >[&#x27;f&#x27;, &#x27;e&#x27;, &#x27;d&#x27;, &#x27;c&#x27;,
+            &#x27;b&#x27;, &#x27;a&#x27;]</code
+          >
+        </td>
+      </tr>
+      <tr>
+        <td><code>letters[4:1:-1]</code></td>
+        <td>Walk backwards from 4, stop before 1</td>
+        <td><code>[&#x27;e&#x27;, &#x27;d&#x27;, &#x27;c&#x27;]</code></td>
+      </tr>
+      <tr>
+        <td><code>letters[::-2]</code></td>
+        <td>Backwards, every 2nd</td>
+        <td><code>[&#x27;f&#x27;, &#x27;d&#x27;, &#x27;b&#x27;]</code></td>
+      </tr>
+      <tr>
+        <td><code>letters[2:100]</code></td>
+        <td>Stop too big: just goes to the end</td>
+        <td>
+          <code
+            >[&#x27;c&#x27;, &#x27;d&#x27;, &#x27;e&#x27;, &#x27;f&#x27;]</code
+          >
+        </td>
+      </tr>
+      <tr>
+        <td><code>letters[4:2]</code></td>
+        <td>Start after stop: empty</td>
+        <td><code>[]</code></td>
+      </tr>
+    </table>
+  </div>
+
+  <h2 id="py-310-mistakes">15. Common mistakes</h2>
+  <div class="py-310-wrap">
+    <table>
+      <tr>
+        <th>Mistake</th>
+        <th>What happens</th>
+        <th>Fix</th>
+      </tr>
+      <tr>
+        <td>Expecting the stop to be included: <code>[1:4]</code></td>
+        <td>You get 3 values, not 4</td>
+        <td>Think of the fence, and use stop − start to count</td>
+      </tr>
+      <tr>
+        <td>Expecting an error from <code>[2:100]</code></td>
+        <td>No error. It stops at the end</td>
+        <td>(Only single indexes raise <code>IndexError</code>)</td>
+      </tr>
+      <tr>
+        <td>
+          Negative step with start smaller than stop: <code>[1:4:-1]</code>
+        </td>
+        <td>Empty list</td>
+        <td>When walking back, start on the right: <code>[4:1:-1]</code></td>
+      </tr>
+      <tr>
+        <td>A step of 0: <code>[::0]</code></td>
+        <td><code>ValueError</code></td>
+        <td>Use a non-zero step</td>
+      </tr>
+      <tr>
+        <td>
+          Writing <code>letters[:3]</code> and expecting <code>letters</code> to
+          change
+        </td>
+        <td>Nothing changes</td>
+        <td>Save it: <code>first = letters[:3]</code></td>
+      </tr>
+      <tr>
+        <td><code>letters[:1]</code> when you wanted the value</td>
+        <td>You get <code>['a']</code>, a list</td>
+        <td>Use <code>letters[0]</code></td>
+      </tr>
+      <tr>
+        <td><code>b = a</code> instead of <code>b = a[:]</code></td>
+        <td>One list, two names</td>
+        <td>Slice or <code>copy()</code></td>
+      </tr>
+      <tr>
+        <td>Assigning a number to a slice</td>
+        <td><code>TypeError</code></td>
+        <td>Assign a list: <code>nums[1:3] = [5]</code></td>
+      </tr>
+      <tr>
+        <td>Wrong-sized list in a stepped slice assignment</td>
+        <td><code>ValueError</code></td>
+        <td>Match the length exactly</td>
+      </tr>
+      <tr>
+        <td>Assuming a slice copies nested lists too</td>
+        <td>Inner lists are shared</td>
+        <td>Remember: a shallow copy</td>
+      </tr>
+    </table>
+  </div>
+
+  <h2 id="py-310-recap">16. Recap</h2>
+  <div class="py-310-wrap">
+    <table>
+      <tr>
+        <th>I want…</th>
+        <th>Use</th>
+      </tr>
+      <tr>
+        <td>The first n</td>
+        <td><code>x[:n]</code></td>
+      </tr>
+      <tr>
+        <td>The last n</td>
+        <td><code>x[-n:]</code></td>
+      </tr>
+      <tr>
+        <td>Everything except the first n</td>
+        <td><code>x[n:]</code></td>
+      </tr>
+      <tr>
+        <td>Everything except the last n</td>
+        <td><code>x[:-n]</code></td>
+      </tr>
+      <tr>
+        <td>A piece in the middle</td>
+        <td><code>x[start:stop]</code></td>
+      </tr>
+      <tr>
+        <td>Every other item</td>
+        <td><code>x[::2]</code> or <code>x[1::2]</code></td>
+      </tr>
+      <tr>
+        <td>Reversed</td>
+        <td><code>x[::-1]</code></td>
+      </tr>
+      <tr>
+        <td>A copy</td>
+        <td><code>x[:]</code></td>
+      </tr>
+      <tr>
+        <td>Replace, insert or delete a piece</td>
+        <td>
+          <code>x[a:b] = [...]</code>, <code>x[a:a] = [...]</code>,
+          <code>del x[a:b]</code>
+        </td>
+      </tr>
+    </table>
+  </div>
+  <div class="py-310-good">
+    <p>
+      <b>Remember:</b> <code>[start:stop:step]</code> works like
+      <code>range</code>. The start is included, the stop is a fence that is
+      never reached, and the step sets the direction. Every part can be left
+      out, slices never crash, and a slice is always a <em>new</em> list.
+    </p>
+  </div>
+</div>
+<script>
+  (function () {
+    var re =
+      /(#.*$)|(f?"[^"\n]*"|f?'[^'\n]*')|\b(print|input|int|str|range|len|list|max|min|sum|sorted|type|enumerate|slice)\b|\b(if|elif|else|and|or|not|True|False|None|match|case|as|for|in|break|continue|del)\b/gm;
+    document
+      .querySelectorAll(".py-310-lesson pre.py-310-code")
+      .forEach(function (el) {
+        var t = el.textContent
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+        el.innerHTML = t.replace(re, function (m, c, s, b, k) {
+          return c
+            ? '<span class="py-310-c">' + c + "</span>"
+            : s
+              ? '<span class="py-310-s">' + s + "</span>"
+              : b
+                ? '<span class="py-310-b">' + b + "</span>"
+                : '<span class="py-310-k">' + k + "</span>";
+        });
+      });
+  })();
+</script>
+<script>
+  (function () {
+    var root = document.querySelector(".py-310-play");
+    if (!root || root.getAttribute("data-ready")) return;
+    root.setAttribute("data-ready", "1");
+    var q = function (s) {
+      return root.querySelector(s);
+    };
+    var L = ["a", "b", "c", "d", "e", "f", "g", "h"],
+      n = L.length;
+    var cb = {
+      start: q(".py-310-c-start"),
+      stop: q(".py-310-c-stop"),
+      step: q(".py-310-c-step"),
+    };
+    var sl = {
+      start: q(".py-310-s-start"),
+      stop: q(".py-310-s-stop"),
+      step: q(".py-310-s-step"),
+    };
+    var rd = {
+      start: q(".py-310-r-start"),
+      stop: q(".py-310-r-stop"),
+      step: q(".py-310-r-step"),
+    };
+    function sliceIdx(n, start, stop, step) {
+      var lower,
+        upper,
+        i,
+        out = [];
+      if (step === 0) return null;
+      if (step > 0) {
+        lower = 0;
+        upper = n;
+      } else {
+        lower = -1;
+        upper = n - 1;
+      }
+      if (start === null) {
+        start = step < 0 ? upper : lower;
+      } else {
+        if (start < 0) {
+          start += n;
+          if (start < lower) start = lower;
+        } else if (start > upper) start = upper;
+      }
+      if (stop === null) {
+        stop = step < 0 ? lower : upper;
+      } else {
+        if (stop < 0) {
+          stop += n;
+          if (stop < lower) stop = lower;
+        } else if (stop > upper) stop = upper;
+      }
+      for (i = start; step > 0 ? i < stop : i > stop; i += step) out.push(i);
+      return { idx: out, start: start, stop: stop };
+    }
+    function repr(a) {
+      return a.length ? "['" + a.join("', '") + "']" : "[]";
+    }
+    function render() {
+      var useStart = cb.start.checked,
+        useStop = cb.stop.checked,
+        useStep = cb.step.checked;
+      var vs = +sl.start.value,
+        vp = +sl.stop.value,
+        vt = +sl.step.value;
+      sl.start.disabled = !useStart;
+      sl.stop.disabled = !useStop;
+      sl.step.disabled = !useStep;
+      rd.start.textContent = useStart ? vs : "–";
+      rd.stop.textContent = useStop ? vp : "–";
+      rd.step.textContent = useStep ? vt : "1";
+      var expr =
+        "letters[" +
+        (useStart ? vs : "") +
+        ":" +
+        (useStop ? vp : "") +
+        (useStep ? ":" + vt : "") +
+        "]";
+      q(".py-310-expr").textContent = expr;
+      var step = useStep ? vt : 1;
+      var res = sliceIdx(n, useStart ? vs : null, useStop ? vp : null, step);
+      var board = q(".py-310-board"),
+        out = q(".py-310-result"),
+        rdz = q(".py-310-read");
+      if (res === null) {
+        board.innerHTML = "";
+        rdz.textContent = "";
+        out.textContent =
+          "A step of 0 is not allowed. Python raises: ValueError: slice step cannot be zero.";
+        return;
+      }
+      var order = {},
+        h = "",
+        k,
+        i;
+      for (k = 0; k < res.idx.length; k++) order[res.idx[k]] = k + 1;
+      h = '<div class="py-310-list">';
+      for (i = 0; i < n; i++) {
+        var c = "py-310-item",
+          a = ' data-pos="' + i + '"';
+        if (order[i]) {
+          c += " py-310-hl";
+          a += ' data-n="' + order[i] + '"';
+        }
+        if (i === res.stop && res.stop >= 0 && res.stop < n)
+          c += " py-310-fence";
+        h += '<span class="' + c + '"' + a + ">" + L[i] + "</span>";
+      }
+      board.innerHTML = h + "</div>";
+      var s1 = useStart
+        ? vs
+        : step < 0
+          ? "default: the last item"
+          : "default: the beginning";
+      var s2 = useStop
+        ? vp
+        : step < 0
+          ? "default: past the beginning"
+          : "default: the end";
+      rdz.textContent =
+        "start = " +
+        s1 +
+        "   ·   stop = " +
+        s2 +
+        "   ·   step = " +
+        (useStep ? vt : "1 (default)");
+      var items = res.idx.map(function (j) {
+        return L[j];
+      });
+      out.textContent = items.length
+        ? "Result: " +
+          repr(items) +
+          "  (" +
+          items.length +
+          " item" +
+          (items.length === 1 ? "" : "s") +
+          ")"
+        : "Result: [] (empty: nothing between start and stop in that direction)";
+    }
+    ["start", "stop", "step"].forEach(function (k) {
+      sl[k].addEventListener("input", render);
+      cb[k].addEventListener("change", render);
+    });
+    render();
+  })();
+</script>

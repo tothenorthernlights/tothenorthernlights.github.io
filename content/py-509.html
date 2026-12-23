@@ -1,0 +1,1014 @@
+<style>
+  .py-309-practice-container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 1rem 0 4rem;
+    font-family:
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      sans-serif;
+    color: #e2e8f0;
+  }
+  .py-309-practice-header {
+    background: linear-gradient(
+      135deg,
+      rgba(56, 189, 248, 0.12),
+      rgba(16, 185, 129, 0.08)
+    );
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 16px;
+    padding: 1.75rem 2rem;
+    margin-bottom: 2.25rem;
+  }
+  .py-309-practice-header h1 {
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: #f8fafc;
+    margin: 0 0 0.75rem 0;
+    letter-spacing: -0.02em;
+  }
+  .py-309-practice-rule {
+    background: rgba(245, 158, 11, 0.12);
+    border-left: 4px solid #f59e0b;
+    padding: 0.85rem 1.15rem;
+    border-radius: 0 10px 10px 0;
+    font-size: 1.05rem;
+    color: #fef3c7;
+    margin: 0;
+  }
+  .py-309-practice-rule code {
+    background: rgba(0, 0, 0, 0.35);
+    padding: 0.15rem 0.45rem;
+    border-radius: 6px;
+    color: #fcd34d;
+    font-weight: 600;
+  }
+  .py-309-question-card {
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    border-left: 5px solid #38bdf8;
+    border-radius: 14px;
+    padding: 1.75rem 2rem;
+    margin-bottom: 1.75rem;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+    transition:
+      transform 0.18s ease,
+      border-color 0.18s ease,
+      box-shadow 0.18s ease;
+  }
+  .py-309-question-card:hover {
+    border-color: #334155;
+    border-left-color: #7dd3fc;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px -5px rgba(0, 0, 0, 0.55);
+  }
+  .py-309-q-top {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 0.9rem;
+  }
+  .py-309-q-badge {
+    background: rgba(56, 189, 248, 0.16);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    font-size: 0.85rem;
+    font-weight: 800;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .py-309-q-topic {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #94a3b8;
+  }
+  .py-309-q-prompt {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.6;
+    color: #f8fafc;
+    margin: 0 0 1.15rem 0;
+  }
+  .py-309-q-prompt code {
+    background: #1e293b;
+    color: #7dd3fc;
+    padding: 0.2rem 0.5rem;
+    border-radius: 6px;
+    font-size: 1.1rem;
+    border: 1px solid #334155;
+  }
+  .py-309-prompt-code {
+    background: #020617;
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+    padding: 0.9rem 1.1rem;
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: #f8fafc;
+    overflow-x: auto;
+    margin: 0.85rem 0 0 0;
+  }
+  .py-309-expected-box {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    background: #020617;
+    border: 1px dashed #334155;
+    border-radius: 10px;
+    padding: 0.85rem 1.15rem;
+    margin-bottom: 1.35rem;
+  }
+  .py-309-expected-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #64748b;
+  }
+  .py-309-expected-output {
+    font-family:
+      ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #34d399;
+    background: rgba(16, 185, 129, 0.1);
+    padding: 0.25rem 0.65rem;
+    border-radius: 6px;
+  }
+  .py-309-help-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  details.py-309-clue-box,
+  details.py-309-answer-box {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #1e293b;
+    background: rgba(15, 23, 42, 0.6);
+  }
+  details.py-309-clue-box summary,
+  details.py-309-answer-box summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.8rem 1.1rem;
+    font-size: 0.98rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+    transition: background 0.15s ease;
+  }
+  details.py-309-clue-box summary::-webkit-details-marker,
+  details.py-309-answer-box summary::-webkit-details-marker {
+    display: none;
+  }
+  details.py-309-clue-box summary {
+    color: #fbbf24;
+    background: rgba(245, 158, 11, 0.08);
+  }
+  details.py-309-clue-box summary:hover {
+    background: rgba(245, 158, 11, 0.15);
+  }
+  details.py-309-answer-box summary {
+    color: #34d399;
+    background: rgba(16, 185, 129, 0.08);
+  }
+  details.py-309-answer-box summary:hover {
+    background: rgba(16, 185, 129, 0.15);
+  }
+  details.py-309-clue-box summary::after,
+  details.py-309-answer-box summary::after {
+    content: "Click to reveal";
+    font-size: 0.8rem;
+    font-weight: 500;
+    opacity: 0.75;
+  }
+  details.py-309-clue-box[open] summary::after,
+  details.py-309-answer-box[open] summary::after {
+    content: "Hide";
+  }
+  .py-309-drawer-content {
+    padding: 1.1rem 1.25rem;
+    border-top: 1px solid #1e293b;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #cbd5e1;
+    background: #090d16;
+  }
+  .py-309-drawer-content pre {
+    background: #020617;
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+    padding: 0.9rem 1.1rem;
+    font-size: 1.05rem;
+    color: #f8fafc;
+    overflow-x: auto;
+    margin: 0 0 0.85rem 0;
+  }
+  .py-309-drawer-content code {
+    background: #1e293b;
+    color: #e2e8f0;
+    padding: 0.15rem 0.4rem;
+    border-radius: 5px;
+    font-size: 0.95rem;
+  }
+  .py-309-lesson-ref {
+    display: inline-block;
+    margin-top: 0.35rem;
+    font-size: 0.9rem;
+    color: #93c5fd;
+    background: rgba(59, 130, 246, 0.12);
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    padding: 0.3rem 0.7rem;
+    border-radius: 6px;
+  }
+</style>
+<main class="py-309-practice-container">
+  <header class="py-309-practice-header">
+    <h1>Practice: Lists + Loops, Building and Moving</h1>
+    <p class="py-309-practice-rule">
+      <span
+        ><strong>Rule:</strong> Use only lists, <code>for</code> loops with
+        <code>range()</code> and <code>len()</code>, <code>if / else</code>, the
+        list methods (<code>append</code>, <code>pop</code>,
+        <code>remove</code>, <code>insert</code>, <code>copy</code>…),
+        <code>len()</code>, <code>in</code> / <code>not in</code> and
+        <code>print()</code>. No loops inside loops and no <code>input()</code>.
+        You <strong>MUST</strong> print <strong>EXACTLY</strong> what each
+        question asks for. Remember the recipe:
+        <strong
+          >make the empty list first, loop, append inside, print after.</strong
+        ></span
+      >
+    </p>
+  </header>
+
+  <!-- Q1 -->
+  <article class="py-309-question-card">
+    <div class="py-309-q-top">
+      <span class="py-309-q-badge">Question 01</span
+      ><span class="py-309-q-topic">Five years later</span>
+    </div>
+    <p class="py-309-q-prompt">
+      Create <code>ages = [8, 25, 11]</code>.
+      <strong>Build a new list</strong> called <code>later</code> where every
+      age has <strong>5 added</strong>. Print <code>later</code> on the first
+      line, and then print the original <code>ages</code> on the second line.
+    </p>
+    <div class="py-309-expected-box">
+      <span class="py-309-expected-label">Expected Output</span
+      ><span class="py-309-expected-output">[13, 30, 16]<br />[8, 25, 11]</span>
+    </div>
+    <div class="py-309-help-actions">
+      <details class="py-309-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-309-drawer-content">
+          Follow the recipe: <strong>1.</strong> make an empty list,
+          <strong>2.</strong> start a loop over <code>ages</code>,
+          <strong>3.</strong> <code>append</code> the new value inside the loop,
+          <strong>4.</strong> print the lists <em>after</em> the loop.
+        </div>
+      </details>
+      <details class="py-309-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-309-drawer-content">
+          <pre>
+ages = [8, 25, 11]
+later = []
+for age in ages:
+    later.append(age + 5)
+print(later)
+print(ages)</pre
+          >
+          <p>
+            <code>ages</code> is the <em>source list</em> and
+            <code>later</code> is the <em>result list</em>. The loop only reads
+            from <code>ages</code>, so it stays the same.
+          </p>
+          <span class="py-309-lesson-ref"
+            >📖 Review in lesson: Section 4 (Job one: build a new list)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q2 -->
+  <article class="py-309-question-card">
+    <div class="py-309-q-top">
+      <span class="py-309-q-badge">Question 02</span
+      ><span class="py-309-q-topic">The top scorers</span>
+    </div>
+    <p class="py-309-q-prompt">
+      Create <code>scores = [80, 95, 65, 100, 70]</code>.
+      <strong>Filter</strong> it: build a new list called
+      <code>top</code> holding only the scores that are
+      <strong>90 or more</strong>. Print <code>top</code>.
+    </p>
+    <div class="py-309-expected-box">
+      <span class="py-309-expected-label">Expected Output</span
+      ><span class="py-309-expected-output">[95, 100]</span>
+    </div>
+    <div class="py-309-help-actions">
+      <details class="py-309-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-309-drawer-content">
+          Same recipe as before, but add an <code>if</code> <em>before</em> the
+          <code>append</code>, so only the values that pass the test are added.
+        </div>
+      </details>
+      <details class="py-309-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-309-drawer-content">
+          <pre>
+scores = [80, 95, 65, 100, 70]
+top = []
+for score in scores:
+    if score &gt;= 90:
+        top.append(score)
+print(top)</pre
+          >
+          <p>
+            The <code>if</code> is the filter. Only 95 and 100 pass it, so only
+            those two are appended.
+          </p>
+          <span class="py-309-lesson-ref"
+            >📖 Review in lesson: Section 5 (Job two: filter and search)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q3 -->
+  <article class="py-309-question-card">
+    <div class="py-309-q-top">
+      <span class="py-309-q-badge">Question 03</span
+      ><span class="py-309-q-topic">Search the numbers</span>
+    </div>
+    <p class="py-309-q-prompt">
+      Search the numbers from <code>1</code> to <code>20</code> and build a list
+      called <code>found</code> with every <strong>multiple of 4</strong>. Print
+      <code>found</code>.
+    </p>
+    <div class="py-309-expected-box">
+      <span class="py-309-expected-label">Expected Output</span
+      ><span class="py-309-expected-output">[4, 8, 12, 16, 20]</span>
+    </div>
+    <div class="py-309-help-actions">
+      <details class="py-309-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-309-drawer-content">
+          You don’t need a source list this time, because
+          <code>range</code> hands out the numbers. A multiple of 4 leaves a
+          remainder of 0 after dividing by 4, so use <code>%</code>. Make sure
+          20 is included in the range.
+        </div>
+      </details>
+      <details class="py-309-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-309-drawer-content">
+          <pre>
+found = []
+for n in range(1, 21):
+    if n % 4 == 0:
+        found.append(n)
+print(found)</pre
+          >
+          <p>
+            <code>range(1, 21)</code> gives 1 to 20, and
+            <code>n % 4 == 0</code> keeps only the multiples of 4.
+          </p>
+          <span class="py-309-lesson-ref"
+            >📖 Review in lesson: Section 5 (Job two: filter and search)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q4 -->
+  <article class="py-309-question-card">
+    <div class="py-309-q-top">
+      <span class="py-309-q-badge">Question 04</span
+      ><span class="py-309-q-topic">Serve one person</span>
+    </div>
+    <p class="py-309-q-prompt">
+      Create <code>waiting = ["Ana", "Ben", "Cara"]</code> and an empty list
+      called <code>served</code>. <strong>Move the first person</strong> from
+      <code>waiting</code> into <code>served</code>. Print
+      <code>waiting</code> on the first line, and <code>served</code> on the
+      second line. You don’t need a loop.
+    </p>
+    <div class="py-309-expected-box">
+      <span class="py-309-expected-label">Expected Output</span
+      ><span class="py-309-expected-output">['Ben', 'Cara']<br />['Ana']</span>
+    </div>
+    <div class="py-309-help-actions">
+      <details class="py-309-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-309-drawer-content">
+          One method takes a value out by position <em>and hands it back</em>.
+          Give it to the other list with <code>append</code>. Which position is
+          the first person at?
+        </div>
+      </details>
+      <details class="py-309-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-309-drawer-content">
+          <pre>
+waiting = ["Ana", "Ben", "Cara"]
+served = []
+person = waiting.pop(0)
+served.append(person)
+print(waiting)
+print(served)</pre
+          >
+          <p>
+            <code>pop(0)</code> removes Ana from the front and returns her name,
+            and <code>append</code> adds it to <code>served</code>. That is a
+            transfer.
+          </p>
+          <span class="py-309-lesson-ref"
+            >📖 Review in lesson: Section 6 (Job three: move items)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q5 -->
+  <article class="py-309-question-card">
+    <div class="py-309-q-top">
+      <span class="py-309-q-badge">Question 05</span
+      ><span class="py-309-q-topic">How many passed?</span>
+    </div>
+    <p class="py-309-q-prompt">
+      Create <code>scores = [80, 95, 65, 100, 70]</code>. Build a list called
+      <code>passed</code> with the scores that are <strong>70 or more</strong>.
+      Then print <code>Passed:</code> followed by
+      <strong>how many</strong> values are in <code>passed</code>.
+    </p>
+    <div class="py-309-expected-box">
+      <span class="py-309-expected-label">Expected Output</span
+      ><span class="py-309-expected-output">Passed: 4</span>
+    </div>
+    <div class="py-309-help-actions">
+      <details class="py-309-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-309-drawer-content">
+          Build the filtered list first. A built-in function tells you how many
+          values a list has, so you don’t need a separate counter.
+        </div>
+      </details>
+      <details class="py-309-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-309-drawer-content">
+          <pre>
+scores = [80, 95, 65, 100, 70]
+passed = []
+for score in scores:
+    if score &gt;= 70:
+        passed.append(score)
+print("Passed:", len(passed))</pre
+          >
+          <p>
+            Once the result list exists, <code>len(passed)</code> counts it for
+            you. The 65 is the only score left out.
+          </p>
+          <span class="py-309-lesson-ref"
+            >📖 Review in lesson: Section 5 (Filter) &amp; Section 3 (Quick
+            refresher)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q6 -->
+  <article class="py-309-question-card">
+    <div class="py-309-q-top">
+      <span class="py-309-q-badge">Question 06</span
+      ><span class="py-309-q-topic">Every position</span>
+    </div>
+    <p class="py-309-q-prompt">
+      Create <code>letters = ["a", "b", "a", "c", "a"]</code>. Build a list
+      called <code>places</code> that holds the
+      <strong>position of every <code>"a"</code></strong
+      >, and print it. Do not use <code>index()</code>.
+    </p>
+    <div class="py-309-expected-box">
+      <span class="py-309-expected-label">Expected Output</span
+      ><span class="py-309-expected-output">[0, 2, 4]</span>
+    </div>
+    <div class="py-309-help-actions">
+      <details class="py-309-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-309-drawer-content">
+          You need to know the <em>positions</em>, so loop over
+          <code>range(len(letters))</code>. Test <code>letters[i]</code> and
+          append <code>i</code> (the position, not the letter).
+        </div>
+      </details>
+      <details class="py-309-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-309-drawer-content">
+          <pre>
+letters = ["a", "b", "a", "c", "a"]
+places = []
+for i in range(len(letters)):
+    if letters[i] == "a":
+        places.append(i)
+print(places)</pre
+          >
+          <p>
+            <code>index("a")</code> would only give the first position. The loop
+            checks every position and stores each match.
+          </p>
+          <span class="py-309-lesson-ref"
+            >📖 Review in lesson: Section 5 (Finding every position)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q7 -->
+  <article class="py-309-question-card">
+    <div class="py-309-q-top">
+      <span class="py-309-q-badge">Question 07</span
+      ><span class="py-309-q-topic">No repeats</span>
+    </div>
+    <p class="py-309-q-prompt">
+      Create <code>nums = [3, 1, 3, 2, 1, 2]</code>. Build a list called
+      <code>unique</code> that holds each number <strong>only once</strong>, in
+      the order they first appear. Print it.
+    </p>
+    <div class="py-309-expected-box">
+      <span class="py-309-expected-label">Expected Output</span
+      ><span class="py-309-expected-output">[3, 1, 2]</span>
+    </div>
+    <div class="py-309-help-actions">
+      <details class="py-309-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-309-drawer-content">
+          Before you append a number, ask whether it is
+          <strong>already</strong> in the result list. Two words in front of
+          <code>in</code> can flip the question.
+        </div>
+      </details>
+      <details class="py-309-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-309-drawer-content">
+          <pre>
+nums = [3, 1, 3, 2, 1, 2]
+unique = []
+for n in nums:
+    if n not in unique:
+        unique.append(n)
+print(unique)</pre
+          >
+          <p>
+            <code>n not in unique</code> is <code>True</code> only the first
+            time a number is seen, so duplicates are left out.
+          </p>
+          <span class="py-309-lesson-ref"
+            >📖 Review in lesson: Section 5 (Leaving out duplicates)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q8 -->
+  <article class="py-309-question-card">
+    <div class="py-309-q-top">
+      <span class="py-309-q-badge">Question 08</span
+      ><span class="py-309-q-topic">Serve everyone</span>
+    </div>
+    <p class="py-309-q-prompt">
+      Create <code>waiting = ["Ana", "Ben", "Cara"]</code> and an empty list
+      called <code>served</code>. Use a loop to
+      <strong>move everyone</strong> from <code>waiting</code> to
+      <code>served</code>, keeping the same order. Print <code>waiting</code> on
+      the first line and <code>served</code> on the second.
+    </p>
+    <div class="py-309-expected-box">
+      <span class="py-309-expected-label">Expected Output</span
+      ><span class="py-309-expected-output"
+        >[]<br />['Ana', 'Ben', 'Cara']</span
+      >
+    </div>
+    <div class="py-309-help-actions">
+      <details class="py-309-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-309-drawer-content">
+          Take from the front with <code>pop(0)</code> and
+          <code>append</code> to <code>served</code>. The list shrinks while you
+          work, so loop with <code>range(len(waiting))</code>, which is worked
+          out <strong>once</strong>, at the start.
+        </div>
+      </details>
+      <details class="py-309-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-309-drawer-content">
+          <pre>
+waiting = ["Ana", "Ben", "Cara"]
+served = []
+for _ in range(len(waiting)):
+    person = waiting.pop(0)
+    served.append(person)
+print(waiting)
+print(served)</pre
+          >
+          <p>
+            <code>len(waiting)</code> is 3 when the loop starts, so it runs
+            exactly 3 times even though the list gets shorter. The underscore
+            means we don’t need the loop number.
+          </p>
+          <span class="py-309-lesson-ref"
+            >📖 Review in lesson: Section 6 (Job three: move items)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q9 -->
+  <article class="py-309-question-card">
+    <div class="py-309-q-top">
+      <span class="py-309-q-badge">Question 09</span
+      ><span class="py-309-q-topic">Move it backwards</span>
+    </div>
+    <p class="py-309-q-prompt">
+      Create <code>a = [1, 2, 3, 4]</code> and an empty list <code>b</code>.
+      Move <strong>every value</strong> from <code>a</code> into <code>b</code>,
+      but take them from the <strong>end</strong> of <code>a</code>. Print
+      <code>a</code> and <code>b</code> on one line, separated by a space.
+    </p>
+    <div class="py-309-expected-box">
+      <span class="py-309-expected-label">Expected Output</span
+      ><span class="py-309-expected-output">[] [4, 3, 2, 1]</span>
+    </div>
+    <div class="py-309-help-actions">
+      <details class="py-309-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-309-drawer-content">
+          <code>pop()</code> with <strong>no number</strong> takes the last
+          value. Use the same <code>range(len(...))</code> trick as before.
+        </div>
+      </details>
+      <details class="py-309-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-309-drawer-content">
+          <pre>
+a = [1, 2, 3, 4]
+b = []
+for _ in range(len(a)):
+    b.append(a.pop())
+print(a, b)</pre
+          >
+          <p>
+            Each round takes the last value of <code>a</code> (4, then 3, then
+            2, then 1) and adds it to the end of <code>b</code>, so
+            <code>b</code> ends up reversed.
+          </p>
+          <span class="py-309-lesson-ref"
+            >📖 Review in lesson: Section 6 (Job three: move items)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q10 -->
+  <article class="py-309-question-card">
+    <div class="py-309-q-top">
+      <span class="py-309-q-badge">Question 10</span
+      ><span class="py-309-q-topic">Keep the good ones</span>
+    </div>
+    <p class="py-309-q-prompt">
+      Create <code>nums = [3, 2, 5, 2, 7]</code>. Build a new list called
+      <code>clean</code> that holds every number <strong>except the 2s</strong>.
+      Print <code>clean</code> on the first line and the
+      <strong>original</strong> <code>nums</code> on the second line. Do
+      <strong>not</strong> use <code>remove</code>.
+    </p>
+    <div class="py-309-expected-box">
+      <span class="py-309-expected-label">Expected Output</span
+      ><span class="py-309-expected-output"
+        >[3, 5, 7]<br />[3, 2, 5, 2, 7]</span
+      >
+    </div>
+    <div class="py-309-help-actions">
+      <details class="py-309-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-309-drawer-content">
+          Instead of taking the 2s <em>out</em>, only put the numbers you want
+          to <em>keep</em> into the new list. Which comparison means “is not 2”?
+        </div>
+      </details>
+      <details class="py-309-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-309-drawer-content">
+          <pre>
+nums = [3, 2, 5, 2, 7]
+clean = []
+for n in nums:
+    if n != 2:
+        clean.append(n)
+print(clean)
+print(nums)</pre
+          >
+          <p>
+            A “keeper” list is the easiest way to remove unwanted values,
+            because nothing shifts while you loop, and you still have the
+            original.
+          </p>
+          <span class="py-309-lesson-ref"
+            >📖 Review in lesson: Section 8 (Which job do I need?)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q11 -->
+  <article class="py-309-question-card">
+    <div class="py-309-q-top">
+      <span class="py-309-q-badge">Question 11</span
+      ><span class="py-309-q-topic">Names with scores</span>
+    </div>
+    <p class="py-309-q-prompt">
+      Create <code>names = ["Ana", "Ben", "Cara"]</code> and
+      <code>scores = [80, 95, 65]</code>. Build a list called
+      <code>labels</code> where each item looks like <code>Ana scored 80</code>.
+      Print <code>labels</code>.
+    </p>
+    <div class="py-309-expected-box">
+      <span class="py-309-expected-label">Expected Output</span
+      ><span class="py-309-expected-output"
+        >['Ana scored 80', 'Ben scored 95', 'Cara scored 65']</span
+      >
+    </div>
+    <div class="py-309-help-actions">
+      <details class="py-309-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-309-drawer-content">
+          The two lists line up by <strong>position</strong>, so loop over
+          <code>range(len(names))</code>. To join a number to text with
+          <code>+</code>, turn the number into text first with
+          <code>str()</code>.
+        </div>
+      </details>
+      <details class="py-309-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-309-drawer-content">
+          <pre>
+names = ["Ana", "Ben", "Cara"]
+scores = [80, 95, 65]
+labels = []
+for i in range(len(names)):
+    labels.append(names[i] + " scored " + str(scores[i]))
+print(labels)</pre
+          >
+          <p>
+            <code>names[i]</code> and <code>scores[i]</code> use the same
+            position. <code>str(scores[i])</code> turns the number into text so
+            it can be joined with <code>+</code>.
+          </p>
+          <span class="py-309-lesson-ref"
+            >📖 Review in lesson: Section 4 (Job one: build a new list)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q12 -->
+  <article class="py-309-question-card">
+    <div class="py-309-q-top">
+      <span class="py-309-q-badge">Question 12</span
+      ><span class="py-309-q-topic">Small and big</span>
+    </div>
+    <p class="py-309-q-prompt">
+      Create <code>numbers = [5, 12, 7, 20, 3, 18]</code>. Sort them into
+      <strong>two</strong> new lists in one loop: <code>small</code> for numbers
+      <strong>under 10</strong>, and <code>big</code> for the rest. Print the
+      two lists as shown.
+    </p>
+    <div class="py-309-expected-box">
+      <span class="py-309-expected-label">Expected Output</span
+      ><span class="py-309-expected-output"
+        >Small: [5, 7, 3]<br />Big: [12, 20, 18]</span
+      >
+    </div>
+    <div class="py-309-help-actions">
+      <details class="py-309-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-309-drawer-content">
+          You need <strong>two</strong> empty result lists before the loop.
+          Inside the loop, use an <code>if / else</code>, with one
+          <code>append</code> in each branch.
+        </div>
+      </details>
+      <details class="py-309-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-309-drawer-content">
+          <pre>
+numbers = [5, 12, 7, 20, 3, 18]
+small = []
+big = []
+for number in numbers:
+    if number &lt; 10:
+        small.append(number)
+    else:
+        big.append(number)
+print("Small:", small)
+print("Big:", big)</pre
+          >
+          <p>
+            Every number goes into exactly one of the two result lists,
+            depending on the test. The order inside each list follows the
+            original order.
+          </p>
+          <span class="py-309-lesson-ref"
+            >📖 Review in lesson: Section 7 (Putting it together)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q13 -->
+  <article class="py-309-question-card">
+    <div class="py-309-q-top">
+      <span class="py-309-q-badge">Question 13</span
+      ><span class="py-309-q-topic">The list that keeps restarting</span>
+    </div>
+    <div class="py-309-q-prompt">
+      This code should print <code>[80, 95, 100]</code>, but it prints
+      <code>[100]</code>. Fix it by <strong>moving one line</strong>.
+      <pre class="py-309-prompt-code">
+scores = [80, 95, 65, 100]
+for score in scores:
+    passed = []
+    if score &gt;= 70:
+        passed.append(score)
+print(passed)</pre
+      >
+    </div>
+    <div class="py-309-expected-box">
+      <span class="py-309-expected-label">Expected Output</span
+      ><span class="py-309-expected-output">[80, 95, 100]</span>
+    </div>
+    <div class="py-309-help-actions">
+      <details class="py-309-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-309-drawer-content">
+          Look at where <code>passed = []</code> is. What happens to the list at
+          the start of <em>every</em> round?
+        </div>
+      </details>
+      <details class="py-309-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-309-drawer-content">
+          <pre>
+scores = [80, 95, 65, 100]
+passed = []
+for score in scores:
+    if score &gt;= 70:
+        passed.append(score)
+print(passed)</pre
+          >
+          <p>
+            With <code>passed = []</code> inside the loop, the list is wiped at
+            the start of every round, so only the last round’s value survives.
+            Create the result list once, <em>before</em> the loop.
+          </p>
+          <span class="py-309-lesson-ref"
+            >📖 Review in lesson: Section 9 (Common mistakes)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q14 -->
+  <article class="py-309-question-card">
+    <div class="py-309-q-top">
+      <span class="py-309-q-badge">Question 14</span
+      ><span class="py-309-q-topic">The skipped even number</span>
+    </div>
+    <div class="py-309-q-prompt">
+      This code should move <strong>all</strong> the even numbers into
+      <code>evens</code> and leave <code>[1, 3]</code> in <code>nums</code>, but
+      the 4 gets skipped. Fix it by changing
+      <strong>only the line with the <code>for</code></strong
+      >.
+      <pre class="py-309-prompt-code">
+nums = [2, 4, 6, 1, 3]
+evens = []
+for n in nums:
+    if n % 2 == 0:
+        nums.remove(n)
+        evens.append(n)
+print(nums, evens)</pre
+      >
+    </div>
+    <div class="py-309-expected-box">
+      <span class="py-309-expected-label">Expected Output</span
+      ><span class="py-309-expected-output">[1, 3] [2, 4, 6]</span>
+    </div>
+    <div class="py-309-help-actions">
+      <details class="py-309-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-309-drawer-content">
+          The loop is walking through the very list it is removing from, so the
+          values shift under its feet. What could it walk through instead, that
+          won’t change?
+        </div>
+      </details>
+      <details class="py-309-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-309-drawer-content">
+          <pre>
+nums = [2, 4, 6, 1, 3]
+evens = []
+for n in nums.copy():
+    if n % 2 == 0:
+        nums.remove(n)
+        evens.append(n)
+print(nums, evens)</pre
+          >
+          <p>
+            <code>nums.copy()</code> is an independent list. The loop walks
+            through the copy, while the removals happen on the original, so
+            nothing is skipped.
+          </p>
+          <span class="py-309-lesson-ref"
+            >📖 Review in lesson: Section 6 (Moving only some values)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q15 -->
+  <article class="py-309-question-card">
+    <div class="py-309-q-top">
+      <span class="py-309-q-badge">Question 15</span
+      ><span class="py-309-q-topic">The ticket office</span>
+    </div>
+    <p class="py-309-q-prompt">
+      Create <code>names = ["Ava", "Bo", "Cy", "Di", "Ed"]</code> and
+      <code>ages = [7, 30, 10, 45, 12]</code>. Sort the names into a
+      <code>kids</code> list (under 12) and an <code>adults</code> list
+      (everyone else). Then put <code>"Guide"</code> at the
+      <strong>front</strong> of the adults. Print the result exactly as shown.
+    </p>
+    <div class="py-309-expected-box">
+      <span class="py-309-expected-label">Expected Output</span
+      ><span class="py-309-expected-output"
+        >Kids: ['Ava', 'Cy']<br />Adults: ['Guide', 'Bo', 'Di', 'Ed']<br />Kids
+        count: 2</span
+      >
+    </div>
+    <div class="py-309-help-actions">
+      <details class="py-309-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-309-drawer-content">
+          The two lists line up by position, so loop over indexes, test
+          <code>ages[i]</code> and append <code>names[i]</code>. After the loop,
+          use a method that adds a value at a chosen position, and a function
+          that counts a list.
+        </div>
+      </details>
+      <details class="py-309-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-309-drawer-content">
+          <pre>
+names = ["Ava", "Bo", "Cy", "Di", "Ed"]
+ages = [7, 30, 10, 45, 12]
+kids = []
+adults = []
+for i in range(len(names)):
+    if ages[i] &lt; 12:
+        kids.append(names[i])
+    else:
+        adults.append(names[i])
+adults.insert(0, "Guide")
+print("Kids:", kids)
+print("Adults:", adults)
+print("Kids count:", len(kids))</pre
+          >
+          <p>
+            Ava (7) and Cy (10) are under 12. Ed is 12, which is
+            <em>not</em> under 12, so he is an adult.
+            <code>insert(0, "Guide")</code> adds the guide at the front after
+            the loop, and <code>len(kids)</code> counts the kids.
+          </p>
+          <span class="py-309-lesson-ref"
+            >📖 Review in lesson: Section 7 (Putting it together: the ticket
+            office)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+</main>
