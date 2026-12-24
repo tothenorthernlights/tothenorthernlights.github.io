@@ -1,0 +1,390 @@
+{
+  "title": "Slicing Lists Quiz",
+  "questions": [
+    {
+      "id": "e1",
+      "level": "easy",
+      "q": "What does a slice give you?",
+      "options": [
+        "A new list holding a piece of the original",
+        "One value from the list",
+        "The length of the list",
+        "The position of a value"
+      ],
+      "answer": 0,
+      "explain": "A slice gives back a new list with the values from the part you asked for."
+    },
+    {
+      "id": "e2",
+      "level": "easy",
+      "q": "What does this code print?",
+      "code": "letters = [\"a\", \"b\", \"c\", \"d\", \"e\", \"f\"]\nprint(letters[1:4])",
+      "options": [
+        "['b', 'c', 'd', 'e']",
+        "['c', 'd', 'e']",
+        "['a', 'b', 'c', 'd']",
+        "['b', 'c', 'd']"
+      ],
+      "answer": 3,
+      "explain": "The slice starts at index 1 and stops before index 4, so it holds b, c and d."
+    },
+    {
+      "id": "e3",
+      "level": "easy",
+      "q": "In a slice like [1:4], is the stop number (4) included?",
+      "options": [
+        "Yes, always",
+        "Only when the step is 1",
+        "No, it is never included",
+        "Only for negative numbers"
+      ],
+      "answer": 2,
+      "explain": "The stop is a fence. The slice stops before it, just like in range."
+    },
+    {
+      "id": "e4",
+      "level": "easy",
+      "q": "What does this code print?",
+      "code": "letters = [\"a\", \"b\", \"c\", \"d\", \"e\", \"f\"]\nprint(letters[:3])",
+      "options": [
+        "['a', 'b', 'c', 'd']",
+        "['a', 'b', 'c']",
+        "['c', 'd', 'e', 'f']",
+        "['b', 'c', 'd']"
+      ],
+      "answer": 1,
+      "explain": "[:3] means from the beginning, stopping before index 3, so the first three values."
+    },
+    {
+      "id": "e5",
+      "level": "easy",
+      "q": "What does this code print?",
+      "code": "letters = [\"a\", \"b\", \"c\", \"d\", \"e\", \"f\"]\nprint(letters[3:])",
+      "options": [
+        "['a', 'b', 'c']",
+        "['e', 'f']",
+        "['c', 'd', 'e', 'f']",
+        "['d', 'e', 'f']"
+      ],
+      "answer": 3,
+      "explain": "[3:] means from index 3 all the way to the end."
+    },
+    {
+      "id": "e6",
+      "level": "easy",
+      "q": "What does this code print?",
+      "code": "letters = [\"a\", \"b\", \"c\", \"d\", \"e\", \"f\"]\nprint(letters[-2:])",
+      "options": ["['e', 'f']", "['f']", "['d', 'e', 'f']", "['a', 'b']"],
+      "answer": 0,
+      "explain": "A start of -2 is the second-from-last value, and with no stop it goes to the end."
+    },
+    {
+      "id": "e7",
+      "level": "easy",
+      "q": "What does letters[:] give you?",
+      "options": [
+        "An empty list",
+        "A copy of the whole list",
+        "Only the first value",
+        "An error"
+      ],
+      "answer": 1,
+      "explain": "With no start and no stop, the slice covers everything, so you get a copy of the whole list."
+    },
+    {
+      "id": "e8",
+      "level": "easy",
+      "q": "What does this code print?",
+      "code": "letters = [\"a\", \"b\", \"c\", \"d\", \"e\", \"f\"]\nprint(letters[::2])",
+      "options": [
+        "['a', 'b', 'c']",
+        "['b', 'd', 'f']",
+        "['a', 'c', 'e']",
+        "['a', 'd']"
+      ],
+      "answer": 2,
+      "explain": "A step of 2 takes every second value, starting from the first."
+    },
+    {
+      "id": "e9",
+      "level": "easy",
+      "q": "What does this code print?",
+      "code": "letters = [\"a\", \"b\", \"c\", \"d\", \"e\", \"f\"]\nprint(letters[::-1])",
+      "options": [
+        "['f', 'e', 'd', 'c', 'b', 'a']",
+        "['a', 'b', 'c', 'd', 'e', 'f']",
+        "['f']",
+        "[]"
+      ],
+      "answer": 0,
+      "explain": "A step of -1 walks backwards through the whole list, which reverses it."
+    },
+    {
+      "id": "e10",
+      "level": "easy",
+      "q": "In [1:4], what is the 4 called?",
+      "options": [
+        "The start",
+        "The step",
+        "The length",
+        "The stop (the fence)"
+      ],
+      "answer": 3,
+      "explain": "The first number is the start, the second is the stop (the fence), and an optional third is the step."
+    },
+    {
+      "id": "m1",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "letters = [\"a\", \"b\", \"c\", \"d\", \"e\", \"f\"]\nprint(letters[:-1])",
+      "options": [
+        "['a', 'b', 'c', 'd', 'e', 'f']",
+        "['b', 'c', 'd', 'e', 'f']",
+        "['a', 'b', 'c', 'd', 'e']",
+        "['f']"
+      ],
+      "answer": 2,
+      "explain": "[:-1] stops before the last value, so everything except the last."
+    },
+    {
+      "id": "m2",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "letters = [\"a\", \"b\", \"c\", \"d\", \"e\", \"f\"]\nprint(letters[1:-1])",
+      "options": [
+        "['b', 'c', 'd', 'e', 'f']",
+        "['b', 'c', 'd', 'e']",
+        "['a', 'b', 'c', 'd', 'e']",
+        "['c', 'd', 'e']"
+      ],
+      "answer": 1,
+      "explain": "It starts at index 1 and stops before the last value, so the first and the last are dropped."
+    },
+    {
+      "id": "m3",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "letters = [\"a\", \"b\", \"c\", \"d\", \"e\", \"f\"]\nprint(letters[1::2])",
+      "options": [
+        "['a', 'c', 'e']",
+        "['a', 'b']",
+        "['b', 'c', 'd']",
+        "['b', 'd', 'f']"
+      ],
+      "answer": 3,
+      "explain": "Starting at index 1 with a step of 2 gives indexes 1, 3 and 5."
+    },
+    {
+      "id": "m4",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "letters = [\"a\", \"b\", \"c\", \"d\", \"e\", \"f\"]\nprint(letters[4:1:-1])",
+      "options": [
+        "['e', 'd', 'c']",
+        "['e', 'd', 'c', 'b']",
+        "['b', 'c', 'd', 'e']",
+        "[]"
+      ],
+      "answer": 0,
+      "explain": "It walks backwards from index 4 and stops before index 1, so e, d and c."
+    },
+    {
+      "id": "m5",
+      "level": "medium",
+      "q": "What happens with this code?",
+      "code": "letters = [\"a\", \"b\", \"c\", \"d\", \"e\", \"f\"]\nprint(letters[2:100])",
+      "options": [
+        "An IndexError stops the program",
+        "It prints the values from c to the end, with no error",
+        "It prints an empty list",
+        "It prints only c"
+      ],
+      "answer": 1,
+      "explain": "Slices are forgiving. If the stop goes past the end, Python simply stops at the end."
+    },
+    {
+      "id": "m6",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "letters = [\"a\", \"b\", \"c\", \"d\", \"e\", \"f\"]\nprint(letters[4:2])",
+      "options": ["['c', 'd']", "['d', 'c']", "[]", "An error"],
+      "answer": 2,
+      "explain": "The start is after the stop and the step is +1, so there is nothing in between."
+    },
+    {
+      "id": "m7",
+      "level": "medium",
+      "q": "nums has 10 values. How many values are in nums[2:7]?",
+      "code": "nums = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100]\nprint(len(nums[2:7]))",
+      "options": ["4", "5", "6", "7"],
+      "answer": 1,
+      "explain": "The number of values is stop minus start: 7 − 2 = 5."
+    },
+    {
+      "id": "m8",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "letters = [\"a\", \"b\", \"c\", \"d\", \"e\", \"f\"]\nprint(letters[0], letters[:1])",
+      "options": ["a ['a']", "a a", "['a'] ['a']", "a a a"],
+      "answer": 0,
+      "explain": "An index gives one value, but a slice always gives a list, even with a single item."
+    },
+    {
+      "id": "m9",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "a = [1, 2, 3]\nb = a[:]\nb.append(4)\nprint(a, b)",
+      "options": [
+        "[1, 2, 3, 4] [1, 2, 3]",
+        "[1, 2, 3, 4] [1, 2, 3, 4]",
+        "[1, 2, 3] [1, 2, 3]",
+        "[1, 2, 3] [1, 2, 3, 4]"
+      ],
+      "answer": 3,
+      "explain": "A slice makes a new list, so adding to b does not change a."
+    },
+    {
+      "id": "m10",
+      "level": "medium",
+      "q": "What does print(letters) show on the last line?",
+      "code": "letters = [\"a\", \"b\", \"c\", \"d\", \"e\", \"f\"]\nletters[:3]\nprint(letters)",
+      "options": [
+        "['a', 'b', 'c']",
+        "['d', 'e', 'f']",
+        "['a', 'b', 'c', 'd', 'e', 'f']",
+        "None"
+      ],
+      "answer": 2,
+      "explain": "A slice on its own line makes a new list and throws it away. The original isn't changed."
+    },
+    {
+      "id": "h1",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "letters = [\"a\", \"b\", \"c\", \"d\", \"e\", \"f\"]\nprint(letters[1:4:-1])",
+      "options": ["['b', 'c', 'd']", "[]", "['e', 'd', 'c']", "An error"],
+      "answer": 1,
+      "explain": "A negative step walks backwards, so the start has to be bigger than the stop. Here it isn't, so the slice is empty."
+    },
+    {
+      "id": "h2",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "letters = [\"a\", \"b\", \"c\", \"d\", \"e\", \"f\"]\nprint(letters[::-2])",
+      "options": [
+        "['b', 'd', 'f']",
+        "['a', 'c', 'e']",
+        "['f', 'e', 'd']",
+        "['f', 'd', 'b']"
+      ],
+      "answer": 3,
+      "explain": "With a negative step, the missing start means the last item, so it takes f, then every second value going backwards."
+    },
+    {
+      "id": "h3",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "letters = [\"a\", \"b\", \"c\", \"d\", \"e\", \"f\"]\nprint(letters[-4:-1])",
+      "options": [
+        "['c', 'd', 'e']",
+        "['c', 'd', 'e', 'f']",
+        "['d', 'e', 'f']",
+        "['a', 'b', 'c']"
+      ],
+      "answer": 0,
+      "explain": "-4 is the value c, and -1 is the value f. The slice starts at c and stops before f."
+    },
+    {
+      "id": "h4",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "nums = [10, 20, 30, 40, 50]\nnums[1:3] = [99]\nprint(nums)",
+      "options": [
+        "[10, 99, 30, 40, 50]",
+        "[10, 99, 40, 50]",
+        "[99, 40, 50]",
+        "[10, 20, 99, 40, 50]"
+      ],
+      "answer": 1,
+      "explain": "The slice [1:3] covers 20 and 30. Assigning a one-item list replaces those two values with a single 99."
+    },
+    {
+      "id": "h5",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "nums = [10, 20, 30]\nnums[1:1] = [15, 16]\nprint(nums)",
+      "options": [
+        "[10, 20, 15, 16, 30]",
+        "[15, 16, 20, 30]",
+        "[10, 15, 16, 20, 30]",
+        "[10, 15, 16, 30]"
+      ],
+      "answer": 2,
+      "explain": "The slice [1:1] is empty, so it replaces nothing and the values are inserted at that spot."
+    },
+    {
+      "id": "h6",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "nums = [10, 20, 30, 40, 50]\ndel nums[1:3]\nprint(nums)",
+      "options": [
+        "[10, 40, 50]",
+        "[10, 20, 50]",
+        "[10, 30, 40, 50]",
+        "[10, 20, 30]"
+      ],
+      "answer": 0,
+      "explain": "del removes the piece from index 1 up to, but not including, index 3, which is 20 and 30."
+    },
+    {
+      "id": "h7",
+      "level": "hard",
+      "q": "nums has 6 values. What happens when this code runs?",
+      "code": "nums = [1, 2, 3, 4, 5, 6]\nnums[::2] = [0, 0]",
+      "options": [
+        "It replaces three values with two",
+        "A TypeError, because of the step",
+        "It ignores the last value",
+        "A ValueError, because a stepped slice needs the same number of values"
+      ],
+      "answer": 3,
+      "explain": "The slice [::2] covers 3 positions, so you must assign exactly 3 values. Assigning 2 raises a ValueError."
+    },
+    {
+      "id": "h8",
+      "level": "hard",
+      "q": "items has 7 values. What does this code print?",
+      "code": "items = [\"a\", \"b\", \"c\", \"d\", \"e\", \"f\", \"g\"]\nprint(items[6:9])",
+      "options": ["An IndexError", "[]", "['g']", "['g', 'h', 'i']"],
+      "answer": 2,
+      "explain": "Slices never crash. The stop goes past the end, so the slice stops at the end of the list and only g is left."
+    },
+    {
+      "id": "h9",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "grid = [[1, 2], [3, 4]]\ncopy = grid[:]\ncopy[0].append(9)\nprint(grid)",
+      "options": [
+        "[[1, 2], [3, 4]]",
+        "[[1, 2, 9], [3, 4]]",
+        "[[1, 2], [3, 4], 9]",
+        "[1, 2, 9]"
+      ],
+      "answer": 1,
+      "explain": "A slice copies only the outer list. The inner lists are still shared, so appending to one changes both."
+    },
+    {
+      "id": "h10",
+      "level": "hard",
+      "q": "Which statement is TRUE?",
+      "options": [
+        "A slice raises an IndexError when its numbers are too big",
+        "A slice with a step of 0 gives an empty list",
+        "A slice on its own line changes the original list",
+        "With a negative step, the start must be bigger than the stop to get any values"
+      ],
+      "answer": 3,
+      "explain": "Walking backwards needs the start on the right. Slices never raise IndexError, they don't change the original, and a step of 0 is a ValueError."
+    }
+  ]
+}
