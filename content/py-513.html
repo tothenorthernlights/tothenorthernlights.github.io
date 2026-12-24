@@ -1,0 +1,1349 @@
+<style>
+  .py-311-lesson {
+    --p-ink: #1d2333;
+    --p-muted: #5a6479;
+    --p-accent: #2f4fd8;
+    --p-line: #d9ddea;
+    --p-code: #ebeef7;
+    --p-str: #1b7a4b;
+    --p-com: #7a8499;
+    --p-kw: #b0307a;
+    --p-out: #1b2133;
+    --p-outink: #dbe4ff;
+    --p-errbg: #fdeeee;
+    --p-err: #a11d1d;
+    --p-okbg: #e8f6ee;
+    --p-ok: #17653d;
+    --p-notebg: #eef1ff;
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 1rem;
+    color: var(--p-ink);
+    font:
+      18px/1.65 system-ui,
+      -apple-system,
+      "Segoe UI",
+      Roboto,
+      sans-serif;
+    box-sizing: border-box;
+  }
+  @media (prefers-color-scheme: dark) {
+    .py-311-lesson {
+      --p-ink: #e6e9f4;
+      --p-muted: #9aa3b8;
+      --p-accent: #8ea2ff;
+      --p-line: #2b3144;
+      --p-code: #1b2030;
+      --p-str: #6fd6a1;
+      --p-com: #7f8aa3;
+      --p-kw: #f08ccb;
+      --p-out: #0a0d16;
+      --p-outink: #cfd9ff;
+      --p-errbg: #2a1719;
+      --p-err: #ff9d9d;
+      --p-okbg: #142a1e;
+      --p-ok: #8fe3b4;
+      --p-notebg: #1a2040;
+    }
+  }
+  .py-311-lesson * {
+    box-sizing: border-box;
+  }
+  .py-311-lesson h1 {
+    font-size: 2.2rem;
+    line-height: 1.15;
+    margin: 0 0 0.6rem;
+  }
+  .py-311-lesson h2 {
+    font-size: 1.5rem;
+    line-height: 1.25;
+    margin: 3rem 0 0.6rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--p-line);
+  }
+  .py-311-lesson .py-311-sub {
+    margin-top: 2rem;
+  }
+  .py-311-lesson p {
+    margin: 0.7rem 0;
+    max-width: 40rem;
+  }
+  .py-311-lesson .py-311-lead {
+    color: var(--p-muted);
+    font-size: 1.1rem;
+  }
+  .py-311-lesson code,
+  .py-311-lesson pre {
+    font-family: ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  .py-311-lesson p code,
+  .py-311-lesson li code,
+  .py-311-lesson td code,
+  .py-311-lesson th code {
+    background: var(--p-code);
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+    font-size: 0.88em;
+  }
+  .py-311-lesson pre {
+    margin: 0.9rem 0;
+    padding: 0.9rem 1rem;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    max-width: 100%;
+  }
+  .py-311-lesson .py-311-code {
+    background: var(--p-code);
+    border-left: 4px solid var(--p-accent);
+  }
+  .py-311-lesson .py-311-out {
+    background: var(--p-out);
+    color: var(--p-outink);
+    margin-top: -0.4rem;
+    border-radius: 0 0 8px 8px;
+  }
+  .py-311-lesson .py-311-out::before {
+    content: "Output";
+    display: block;
+    color: #8b97c4;
+    font-size: 0.75rem;
+    margin-bottom: 0.3rem;
+  }
+  .py-311-lesson .py-311-s {
+    color: var(--p-str);
+  }
+  .py-311-lesson .py-311-c {
+    color: var(--p-com);
+    font-style: italic;
+  }
+  .py-311-lesson .py-311-b {
+    color: var(--p-accent);
+    font-weight: 600;
+  }
+  .py-311-lesson .py-311-k {
+    color: var(--p-kw);
+    font-weight: 600;
+  }
+  .py-311-lesson .py-311-note,
+  .py-311-lesson .py-311-good,
+  .py-311-lesson .py-311-warn {
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    margin: 1rem 0;
+  }
+  .py-311-lesson .py-311-note {
+    background: var(--p-notebg);
+  }
+  .py-311-lesson .py-311-good {
+    background: var(--p-okbg);
+    color: var(--p-ok);
+  }
+  .py-311-lesson .py-311-warn {
+    background: var(--p-errbg);
+    color: var(--p-err);
+  }
+  .py-311-lesson .py-311-note p,
+  .py-311-lesson .py-311-good p,
+  .py-311-lesson .py-311-warn p {
+    margin: 0.2rem 0;
+  }
+  .py-311-lesson .py-311-wrap {
+    overflow-x: auto;
+    margin: 1rem 0;
+  }
+  .py-311-lesson table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.95rem;
+  }
+  .py-311-lesson th,
+  .py-311-lesson td {
+    border-bottom: 1px solid var(--p-line);
+    padding: 0.5rem 0.6rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  .py-311-lesson .py-311-nav {
+    margin: 1.2rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    font-size: 0.95rem;
+  }
+  .py-311-lesson .py-311-nav a {
+    color: var(--p-accent);
+  }
+  .py-311-lesson ul,
+  .py-311-lesson ol {
+    padding-left: 1.3rem;
+  }
+  .py-311-lesson li {
+    margin: 0.3rem 0;
+  }
+
+  .py-311-lesson {
+    --p-on: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    .py-311-lesson {
+      --p-on: #0b1020;
+    }
+  }
+  .py-311-lesson .py-311-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 1rem 0 1.6rem;
+    padding-bottom: 1.1rem;
+  }
+  .py-311-lesson .py-311-cell {
+    position: relative;
+    min-width: 2.5rem;
+    height: 2.5rem;
+    padding: 0 0.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    border: 2px solid var(--p-line);
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-weight: 600;
+    background: var(--p-code);
+    color: var(--p-muted);
+  }
+  .py-311-lesson .py-311-on {
+    background: var(--p-accent);
+    border-color: var(--p-accent);
+    color: var(--p-on);
+  }
+  .py-311-lesson .py-311-wall {
+    background: transparent;
+    border: 2px dashed var(--p-err);
+    color: var(--p-err);
+  }
+  .py-311-lesson .py-311-cell[data-tag]::after {
+    content: attr(data-tag);
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 3px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    white-space: nowrap;
+    color: var(--p-muted);
+  }
+  .py-311-lesson .py-311-wall[data-tag]::after {
+    color: var(--p-err);
+  }
+  .py-311-lesson .py-311-chip {
+    display: inline-block;
+    border: 1px solid var(--p-line);
+    border-radius: 10px;
+    padding: 0.35rem 0.7rem;
+    background: var(--p-notebg);
+    margin: 0.2rem 0.3rem 0.2rem 0;
+    font-size: 0.95rem;
+  }
+  .py-311-lesson .py-311-hid {
+    opacity: 0.6;
+    border-style: dashed;
+    font-style: italic;
+  }
+  .py-311-lesson .py-311-dim {
+    opacity: 0.55;
+    font-style: italic;
+  }
+  .py-311-lesson .py-311-legend {
+    font-size: 0.9rem;
+    color: var(--p-muted);
+    margin: -0.8rem 0 1rem;
+  }
+  .py-311-lesson .py-311-play {
+    border: 1px solid var(--p-line);
+    border-radius: 12px;
+    padding: 1rem;
+    margin: 1rem 0;
+    background: var(--p-notebg);
+  }
+  .py-311-lesson .py-311-modes label {
+    display: block;
+    margin: 0.2rem 0;
+    cursor: pointer;
+  }
+  .py-311-lesson .py-311-ctl {
+    display: grid;
+    grid-template-columns: minmax(6rem, auto) 1fr 2.2rem;
+    gap: 0.4rem 0.8rem;
+    align-items: center;
+    margin: 0.8rem 0;
+  }
+  .py-311-lesson .py-311-ctl input[type="range"] {
+    width: 100%;
+  }
+  .py-311-lesson .py-311-ctl input:disabled {
+    opacity: 0.4;
+  }
+  .py-311-lesson .py-311-call {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 0.4rem 0;
+  }
+  .py-311-lesson .py-311-result {
+    min-height: 1.6em;
+  }
+  .py-311-lesson details {
+    margin: 0.5rem 0;
+    border: 1px solid var(--p-line);
+    border-radius: 8px;
+    padding: 0.5rem 0.8rem;
+  }
+  .py-311-lesson summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--p-accent);
+  }
+
+  .py-311-lesson .py-311-alt {
+    background: #f59e0b;
+    border-color: #f59e0b;
+    color: #1a1200;
+    font-weight: 700;
+  }
+  .py-311-lesson .py-311-cap {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--p-muted);
+    margin: 0.9rem 0 -0.7rem;
+  }
+
+  .py-311-lesson .py-311-list {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 1.8rem 0 2rem;
+  }
+  .py-311-lesson .py-311-item {
+    position: relative;
+    min-width: 4rem;
+    padding: 0.55rem 0.8rem;
+    border: 2px solid var(--p-accent);
+    margin-left: -2px;
+    text-align: center;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    background: var(--p-code);
+  }
+  .py-311-lesson .py-311-item:first-child {
+    border-radius: 8px 0 0 8px;
+    margin-left: 0;
+  }
+  .py-311-lesson .py-311-item:last-child {
+    border-radius: 0 8px 8px 0;
+  }
+  .py-311-lesson .py-311-item[data-pos]::after {
+    content: attr(data-pos);
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 3px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--p-accent);
+  }
+  .py-311-lesson .py-311-item[data-neg]::before {
+    content: attr(data-neg);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-bottom: 3px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--p-err);
+  }
+  .py-311-lesson .py-311-hl {
+    background: var(--p-accent);
+    color: var(--p-on);
+  }
+  .py-311-lesson .py-311-alias {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    margin: 1rem 0;
+  }
+  .py-311-lesson .py-311-names {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .py-311-lesson .py-311-arrow {
+    font-size: 1.6rem;
+    color: var(--p-accent);
+  }
+  .py-311-lesson .py-311-use {
+    border-left: 4px solid var(--p-accent);
+    background: var(--p-notebg);
+    padding: 0.6rem 0.9rem;
+    border-radius: 0 8px 8px 0;
+    margin: 1rem 0;
+  }
+  .py-311-lesson .py-311-use p {
+    margin: 0.2rem 0;
+  }
+
+  .py-311-lesson .py-311-flow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.8rem 1.2rem;
+    margin: 1.2rem 0 1.4rem;
+  }
+  .py-311-lesson .py-311-flow .py-311-list {
+    margin: 0.4rem 0;
+  }
+  .py-311-lesson .py-311-cap {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--p-muted);
+    margin-bottom: 0.2rem;
+  }
+  .py-311-lesson .py-311-arrowbox {
+    text-align: center;
+  }
+  .py-311-lesson .py-311-skip {
+    opacity: 0.4;
+    text-decoration: line-through;
+  }
+  .py-311-lesson .py-311-empty {
+    border-style: dashed;
+    color: var(--p-muted);
+    font-style: italic;
+  }
+  .py-311-lesson .py-311-word {
+    border-left: 4px solid var(--p-accent);
+    padding: 0.1rem 0 0.1rem 0.8rem;
+    margin: 0.7rem 0;
+  }
+
+  .py-311-lesson .py-311-item[data-n]::before {
+    content: attr(data-n);
+    position: absolute;
+    top: -0.7rem;
+    right: -0.5rem;
+    width: 1.35rem;
+    height: 1.35rem;
+    border-radius: 50%;
+    background: var(--p-ink);
+    color: var(--p-bg, #fff);
+    font-size: 0.72rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .py-311-lesson .py-311-fence {
+    border-style: dashed;
+    border-color: var(--p-err);
+    color: var(--p-err);
+  }
+  .py-311-lesson .py-311-miniwrap {
+    margin: 0.2rem 0 0.6rem;
+  }
+  .py-311-lesson .py-311-miniwrap .py-311-list {
+    margin: 0.5rem 0 1.9rem;
+  }
+  .py-311-lesson .py-311-play {
+    border: 1px solid var(--p-line);
+    border-radius: 12px;
+    padding: 1rem;
+    margin: 1rem 0;
+    background: var(--p-notebg);
+  }
+  .py-311-lesson .py-311-ctl {
+    display: grid;
+    grid-template-columns: minmax(6.5rem, auto) 1fr 2.4rem;
+    gap: 0.4rem 0.8rem;
+    align-items: center;
+    margin: 0.6rem 0;
+  }
+  .py-311-lesson .py-311-ctl input[type="range"] {
+    width: 100%;
+  }
+  .py-311-lesson .py-311-ctl input:disabled {
+    opacity: 0.4;
+  }
+  .py-311-lesson .py-311-expr {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 0.6rem 0 0.2rem;
+  }
+  .py-311-lesson .py-311-result {
+    min-height: 1.6em;
+    font-weight: 700;
+  }
+  .py-311-lesson .py-311-read {
+    color: var(--p-muted);
+    font-size: 0.92rem;
+    margin: 0.2rem 0;
+  }
+  .py-311-lesson .py-311-ctl label {
+    cursor: pointer;
+  }
+
+  .py-311-lesson .py-311-compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1rem 0;
+  }
+  @media (max-width: 640px) {
+    .py-311-lesson .py-311-compare {
+      grid-template-columns: 1fr;
+    }
+  }
+  .py-311-lesson .py-311-compare pre {
+    margin: 0.3rem 0;
+  }
+  .py-311-lesson .py-311-parts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin: 1.2rem 0;
+  }
+  .py-311-lesson .py-311-bracket {
+    font-size: 2.4rem;
+    line-height: 1;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    color: var(--p-muted);
+  }
+  .py-311-lesson .py-311-part {
+    border-radius: 10px;
+    padding: 0.5rem 0.8rem;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-weight: 700;
+    border: 2px solid;
+  }
+  .py-311-lesson .py-311-part small {
+    display: block;
+    font-family: system-ui, sans-serif;
+    font-weight: 400;
+    font-size: 0.78rem;
+    margin-top: 0.2rem;
+    white-space: normal;
+    max-width: 12rem;
+  }
+  .py-311-lesson .py-311-p1 {
+    border-color: var(--p-accent);
+    background: var(--p-notebg);
+  }
+  .py-311-lesson .py-311-p2 {
+    border-color: #d97706;
+    background: rgba(245, 158, 11, 0.15);
+  }
+  .py-311-lesson .py-311-p3 {
+    border-color: var(--p-str);
+    background: rgba(34, 160, 100, 0.14);
+    border-style: dashed;
+  }
+  .py-311-lesson .py-311-play {
+    border: 1px solid var(--p-line);
+    border-radius: 12px;
+    padding: 1rem;
+    margin: 1rem 0;
+    background: var(--p-notebg);
+  }
+  .py-311-lesson .py-311-play label {
+    display: block;
+    margin: 0.4rem 0;
+    font-weight: 700;
+  }
+  .py-311-lesson .py-311-play select {
+    font: inherit;
+    margin-left: 0.5rem;
+    padding: 0.25rem 0.4rem;
+    border-radius: 6px;
+  }
+  .py-311-lesson .py-311-expr {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 0.8rem 0 0.3rem;
+    word-break: break-word;
+  }
+  .py-311-lesson .py-311-board .py-311-list {
+    margin: 0.6rem 0 1.4rem;
+  }
+  .py-311-lesson .py-311-result {
+    font-weight: 700;
+    min-height: 1.6em;
+  }
+</style>
+<div class="py-311-lesson">
+  <h1>List comprehension: a shortcut for building lists</h1>
+  <p class="py-311-lead">
+    You already know how to build a new list: make an empty list, loop, and
+    <code>append</code>. It works well, but for simple jobs it takes
+    <b>a lot of lines</b>. Python has a short form for it, called a
+    <b>list comprehension</b>. It sounds fancy, but it is only the same recipe
+    written on one line. And remember: you never <em>have</em> to use it.
+    Anything a comprehension does, a loop can do too. This lesson is about
+    reading it with confidence, and knowing when it helps.
+  </p>
+  <nav class="py-311-nav">
+    <a href="#py-311-why">1. Why?</a
+    ><a href="#py-311-from">2. From loop to comprehension</a
+    ><a href="#py-311-parts">3. The three parts</a
+    ><a href="#py-311-examples">4. Examples</a
+    ><a href="#py-311-filter">5. Filtering</a
+    ><a href="#py-311-ifelse">6. if / else</a
+    ><a href="#py-311-two">7. Two lists</a
+    ><a href="#py-311-nested">8. Two for parts</a
+    ><a href="#py-311-details">9. Small details</a
+    ><a href="#py-311-when">10. When to use it</a
+    ><a href="#py-311-mistakes">11. Mistakes</a
+    ><a href="#py-311-cheat">12. Cheat sheet</a
+    ><a href="#py-311-recap">13. Recap</a>
+  </nav>
+
+  <h2 id="py-311-why">1. What problem does it solve?</h2>
+  <p>
+    In the lessons on lists and loops, you learned the recipe for a new list:
+    <b>1.</b> make an empty list, <b>2.</b> loop, <b>3.</b>
+    <code>append</code> inside the loop, <b>4.</b> use the list after. Here it
+    is again, building the squares of 1 to 5:
+  </p>
+  <pre class="py-311-code">
+squares = []
+for n in range(1, 6):
+    squares.append(n * n)
+print(squares)</pre
+  >
+  <pre class="py-311-out">[1, 4, 9, 16, 25]</pre>
+  <p>
+    Look at how much is going on for such a small idea: <b>four lines</b>, a
+    placeholder list, a loop, and an <code>append</code>. And each part is a
+    chance for a small mistake, like creating the empty list inside the loop, or
+    forgetting the <code>append</code>. This pattern (“make a new list from an
+    old one”) is so common that Python gives it a short form. A list
+    comprehension solves these problems:
+  </p>
+  <ul>
+    <li><b>Shorter:</b> the whole recipe fits in one line.</li>
+    <li>
+      <b>Fewer things to forget:</b> no empty list to create and no
+      <code>append</code> to remember.
+    </li>
+    <li>
+      <b>Reads as one idea:</b> “the squares of the numbers 1 to 5”, instead of
+      four separate steps.
+    </li>
+  </ul>
+  <pre class="py-311-code">
+squares = [n * n for n in range(1, 6)]
+print(squares)</pre
+  >
+  <pre class="py-311-out">[1, 4, 9, 16, 25]</pre>
+  <p>
+    Same list, one line. Let’s see exactly how we get from the first version to
+    the second.
+  </p>
+
+  <h2 id="py-311-from">2. From loop to comprehension, step by step</h2>
+  <p>
+    Start with the loop. We are going to <b>rearrange the same pieces</b>, not
+    learn anything new:
+  </p>
+  <ol>
+    <li>
+      The thing we <code>append</code> is <code>n * n</code>.
+      <b>Move it to the front.</b>
+    </li>
+    <li>
+      Keep the loop line as it is, <code>for n in range(1, 6)</code>, and put it
+      <b>after</b> it.
+    </li>
+    <li>
+      Wrap everything in <b>square brackets</b>. The brackets mean “this builds
+      a list”.
+    </li>
+  </ol>
+  <div class="py-311-compare">
+    <div>
+      <div class="py-311-cap">The loop way</div>
+      <pre class="py-311-code">
+squares = []
+for n in range(1, 6):
+    squares.append(n * n)</pre
+      >
+    </div>
+    <div>
+      <div class="py-311-cap">The comprehension way</div>
+      <pre class="py-311-code">squares = [n * n for n in range(1, 6)]</pre>
+    </div>
+  </div>
+  <p>
+    That’s it. The left side and the right side do exactly the same job. Notice
+    that you didn’t need the empty list or the <code>append</code>: the brackets
+    <em>are</em> the new list.
+  </p>
+
+  <h2 id="py-311-parts">3. The three parts</h2>
+  <p>
+    Every comprehension is built from the same pieces. Here they are in a bigger
+    example, so you can see all three, with their colours:
+  </p>
+  <div class="py-311-parts">
+    <span class="py-311-bracket">[</span
+    ><span class="py-311-part py-311-p1"
+      >n * n<small>1. What to put in the new list</small></span
+    ><span class="py-311-part py-311-p2"
+      >for n in range(1, 9)<small>2. Where the values come from</small></span
+    ><span class="py-311-part py-311-p3"
+      >if n % 2 == 0<small>3. (Optional) Which ones to keep</small></span
+    ><span class="py-311-bracket">]</span>
+  </div>
+  <ol>
+    <li>
+      <b>The expression</b> (blue): what goes into the new list for each value.
+      It can use the loop variable, like <code>n * n</code>, or just be
+      <code>n</code> itself.
+    </li>
+    <li>
+      <b>The for part</b> (orange): the same loop line you already know, saying
+      where the values come from and what to call each one.
+    </li>
+    <li>
+      <b>The filter</b> (green, optional): an <code>if</code> that decides which
+      values to keep. Leave it out to keep everything.
+    </li>
+  </ol>
+  <p>
+    The trick for reading one: start in the <b>middle</b>. Read the
+    <b>for part</b> first (“for each n in range 1 to 8”), then the
+    <b>filter</b> (“but only if n is even”), and last the
+    <b>expression</b> (“put in n times n”). The pieces work in that order, even
+    though the expression is written first.
+  </p>
+
+  <h2 id="py-311-examples">4. Examples</h2>
+  <p>
+    The values can come from <code>range</code>, or from <b>another list</b>.
+    Here the loop reads a list of prices, and the comprehension builds a new
+    list. The original isn’t changed:
+  </p>
+  <pre class="py-311-code">
+prices = [5, 10, 15]
+doubled = [price * 2 for price in prices]
+print(doubled)
+print(prices)</pre
+  >
+  <pre class="py-311-out">
+[10, 20, 30]
+[5, 10, 15]</pre
+  >
+  <p>The expression can use methods and functions too, not only maths:</p>
+  <pre class="py-311-code">
+names = ["Ana", "Benjamin", "Cy"]
+print([name.upper() for name in names])
+print([len(name) for name in names])</pre
+  >
+  <pre class="py-311-out">
+['ANA', 'BENJAMIN', 'CY']
+[3, 8, 2]</pre
+  >
+  <p>
+    Or leave the expression as just the value, when you only want to copy values
+    from somewhere:
+  </p>
+  <pre class="py-311-code">
+print([n * 10 for n in range(1, 4)])
+print([letter for letter in "Hi!"])</pre
+  >
+  <pre class="py-311-out">
+[10, 20, 30]
+['H', 'i', '!']</pre
+  >
+
+  <h2 id="py-311-filter">5. Filtering: add an if at the end</h2>
+  <p>
+    An <code>if</code> at the <b>end</b> keeps only the values that pass the
+    test. It’s the comprehension version of “loop, <code>if</code>,
+    <code>append</code>”:
+  </p>
+  <div class="py-311-compare">
+    <div>
+      <div class="py-311-cap">The loop way</div>
+      <pre class="py-311-code">
+passed = []
+for score in [80, 95, 65, 100, 70]:
+    if score &gt;= 70:
+        passed.append(score)</pre
+      >
+    </div>
+    <div>
+      <div class="py-311-cap">The comprehension way</div>
+      <pre class="py-311-code">
+passed = [score for score in [80, 95, 65, 100, 70] if score &gt;= 70]</pre
+      >
+    </div>
+  </div>
+  <pre class="py-311-code">
+scores = [80, 95, 65, 100, 70]
+passed = [score for score in scores if score >= 70]
+print(passed)
+evens = [n for n in range(1, 11) if n % 2 == 0]
+print(evens)</pre
+  >
+  <pre class="py-311-out">
+[80, 95, 100, 70]
+[2, 4, 6, 8, 10]</pre
+  >
+  <p>
+    You can use the filter <b>and</b> a changing expression together. Each value
+    is first checked by the filter, and only the survivors reach the expression:
+  </p>
+  <pre class="py-311-code">
+print([n * n for n in range(1, 9) if n % 2 == 0])</pre
+  >
+  <pre class="py-311-out">[4, 16, 36, 64]</pre>
+  <p>
+    Only 2, 4, 6 and 8 passed the filter, and then each of them was squared.
+    Play with the builder below. Choose what to put in the list and which
+    numbers to keep, and watch which numbers get filtered out:
+  </p>
+  <div class="py-311-play">
+    <label
+      >Put in the list:
+      <select class="py-311-sel-expr">
+        <option value="0">n (as it is)</option>
+        <option value="1">n * 2 (double it)</option>
+        <option value="2">n * n (square it)</option>
+        <option value="3">n + 10 (add ten)</option>
+      </select></label
+    >
+    <label
+      >Keep only:
+      <select class="py-311-sel-filter">
+        <option value="0">everything (no filter)</option>
+        <option value="1">even numbers</option>
+        <option value="2">odd numbers</option>
+        <option value="3">numbers bigger than 4</option>
+      </select></label
+    >
+    <div class="py-311-expr"></div>
+    <div class="py-311-board"></div>
+    <div class="py-311-result" aria-live="polite"></div>
+  </div>
+
+  <h2 id="py-311-ifelse">6. A different if: choosing between two things</h2>
+  <p>
+    Sometimes you don’t want to <b>leave values out</b>. You want to
+    <b>change them</b> in two different ways, and keep all of them. For that,
+    put an <code>if ... else</code> at the <b>front</b>, inside the expression:
+  </p>
+  <div class="py-311-compare">
+    <div>
+      <div class="py-311-cap">The loop way</div>
+      <pre class="py-311-code">
+labels = []
+for score in [80, 65]:
+    if score &gt;= 70:
+        labels.append("pass")
+    else:
+        labels.append("fail")</pre
+      >
+    </div>
+    <div>
+      <div class="py-311-cap">The comprehension way</div>
+      <pre class="py-311-code">
+labels = ["pass" if score &gt;= 70 else "fail" for score in [80, 65]]</pre
+      >
+    </div>
+  </div>
+  <pre class="py-311-code">
+scores = [80, 95, 65, 100, 70]
+labels = ["pass" if score >= 70 else "fail" for score in scores]
+print(labels)
+print(["even" if n % 2 == 0 else "odd" for n in range(1, 5)])</pre
+  >
+  <pre class="py-311-out">
+['pass', 'pass', 'fail', 'pass', 'pass']
+['odd', 'even', 'odd', 'even']</pre
+  >
+  <p>
+    Five scores went in, and five labels came out. This is the one thing that
+    confuses almost everyone at first, so remember the difference:
+  </p>
+  <div class="py-311-wrap">
+    <table>
+      <tr>
+        <th></th>
+        <th><code>if</code> at the <b>end</b></th>
+        <th><code>if ... else</code> at the <b>front</b></th>
+      </tr>
+      <tr>
+        <td>What it does</td>
+        <td><b>Filters</b>: leaves some values out</td>
+        <td><b>Chooses</b>: changes each value, keeps all</td>
+      </tr>
+      <tr>
+        <td>Is <code>else</code> allowed?</td>
+        <td>No</td>
+        <td>Required</td>
+      </tr>
+      <tr>
+        <td>List length</td>
+        <td>Same or shorter</td>
+        <td>Always the same</td>
+      </tr>
+      <tr>
+        <td>Example</td>
+        <td><code>[n for n in nums if n &gt; 2]</code></td>
+        <td><code>[n if n &gt; 2 else 0 for n in nums]</code></td>
+      </tr>
+    </table>
+  </div>
+  <p>
+    Writing it in the wrong place is a <code>SyntaxError</code>: an
+    <code>else</code> after a filter is not allowed, and an
+    <code>if</code> without an <code>else</code> at the front is not allowed
+    either. You can even use <b>both</b> in one comprehension: the filter at the
+    end, and the choice at the front:
+  </p>
+  <pre class="py-311-code">
+print(["big" if n > 5 else "small" for n in range(1, 9) if n % 2 == 0])</pre
+  >
+  <pre class="py-311-out">['small', 'small', 'big', 'big']</pre>
+  <p>The filter kept 2, 4, 6 and 8, and then each one was labelled.</p>
+
+  <h2 id="py-311-two">7. Using the position, or two lists at once</h2>
+  <p>
+    If you need the position, loop over indexes just like before. Here we join
+    two lists into one list of text, and then number a list with
+    <code>enumerate</code>:
+  </p>
+  <pre class="py-311-code">
+names = ["Ana", "Ben"]
+scores = [80, 95]
+labels = [names[i] + " scored " + str(scores[i]) for i in range(len(names))]
+print(labels)
+print([str(i) + ". " + name for i, name in enumerate(names, 1)])</pre
+  >
+  <pre class="py-311-out">
+['Ana scored 80', 'Ben scored 95']
+['1. Ana', '2. Ben']</pre
+  >
+
+  <h2 id="py-311-nested">8. Optional: two for parts</h2>
+  <p>
+    You can put <b>two</b> <code>for</code> parts in one comprehension. This is
+    the comprehension version of a nested loop, so only read this section once
+    nested loops feel comfortable. The <b>first</b> <code>for</code> is the
+    outer loop, and the second is the inner one:
+  </p>
+  <pre class="py-311-code">
+print(["Ride " + str(ride) + " lap " + str(lap) for ride in range(1, 3) for lap in range(1, 3)])</pre
+  >
+  <pre class="py-311-out">
+['Ride 1 lap 1', 'Ride 1 lap 2', 'Ride 2 lap 1', 'Ride 2 lap 2']</pre
+  >
+  <p>
+    It reads in the same order as the nested loop: for each ride, for each lap.
+    The result is one flat list. If a comprehension starts needing more than two
+    <code>for</code> parts, write ordinary loops instead.
+  </p>
+
+  <h2 id="py-311-details">9. Some small details</h2>
+  <p>
+    <b>It builds a new list.</b> Like a slice, a comprehension on its own line
+    is created and thrown away, so remember to save it:
+  </p>
+  <pre class="py-311-code">
+[n * 2 for n in range(3)]
+doubled = [n * 2 for n in range(3)]
+print(doubled)</pre
+  >
+  <pre class="py-311-out">[0, 2, 4]</pre>
+  <p>
+    <b>The loop variable stays inside.</b> The <code>n</code> in a comprehension
+    doesn’t leak out and change a variable of the same name outside:
+  </p>
+  <pre class="py-311-code">
+n = 100
+squares = [n * n for n in range(1, 4)]
+print(n)
+print(squares)</pre
+  >
+  <pre class="py-311-out">
+100
+[1, 4, 9]</pre
+  >
+  <p>
+    <b>Use it to build values, not for actions.</b> The next example “works”,
+    but it is the wrong tool. It prints, and also builds a useless list of
+    <code>None</code>:
+  </p>
+  <pre class="py-311-code">
+x = [print(n) for n in range(3)]
+print(x)</pre
+  >
+  <pre class="py-311-out">
+0
+1
+2
+[None, None, None]</pre
+  >
+  <p>
+    If you just want to <em>do something</em> for each value (like printing),
+    use a normal <code>for</code> loop.
+  </p>
+
+  <h2 id="py-311-when">10. When should I use one?</h2>
+  <div class="py-311-wrap">
+    <table>
+      <tr>
+        <th>Use a comprehension when…</th>
+        <th>Use a normal loop when…</th>
+      </tr>
+      <tr>
+        <td>You are building a <b>new list</b> from another list or a range</td>
+        <td>You are <b>doing</b> something (printing, counting, adding up)</td>
+      </tr>
+      <tr>
+        <td>Each value needs <b>one simple step</b> (and maybe one test)</td>
+        <td>Each round needs <b>several statements</b></td>
+      </tr>
+      <tr>
+        <td>You can read it out loud in one breath</td>
+        <td>You need <code>break</code> or <code>continue</code></td>
+      </tr>
+      <tr>
+        <td>Examples: doubled prices, upper-cased names, passed scores</td>
+        <td>
+          Examples: searching with <code>break</code>, moving values between
+          lists
+        </td>
+      </tr>
+    </table>
+  </div>
+  <div class="py-311-note">
+    <p>
+      <b>A good rule:</b> if a comprehension gets so long that you have to
+      squint at it, write the loop instead. Shorter is only better when it is
+      also <em>clearer</em>.
+    </p>
+  </div>
+
+  <h2 id="py-311-mistakes">11. Common mistakes</h2>
+  <div class="py-311-wrap">
+    <table>
+      <tr>
+        <th>Mistake</th>
+        <th>What happens</th>
+        <th>Fix</th>
+      </tr>
+      <tr>
+        <td>Not saving the result</td>
+        <td>The new list is thrown away</td>
+        <td><code>result = [...]</code></td>
+      </tr>
+      <tr>
+        <td>Forgetting the square brackets</td>
+        <td>You get something that isn’t a list</td>
+        <td>Wrap it in <code>[ ]</code></td>
+      </tr>
+      <tr>
+        <td><code>[n for n in nums if n &gt; 2 else 0]</code></td>
+        <td><code>SyntaxError</code></td>
+        <td>
+          A filter has no <code>else</code>. For a choice, put it at the front:
+          <code>[n if n &gt; 2 else 0 for n in nums]</code>
+        </td>
+      </tr>
+      <tr>
+        <td><code>[n if n &gt; 2 for n in nums]</code></td>
+        <td><code>SyntaxError</code></td>
+        <td>
+          A choice at the front needs an <code>else</code>. To filter, put the
+          <code>if</code> at the end
+        </td>
+      </tr>
+      <tr>
+        <td>Expecting the expression to run first</td>
+        <td>Confusion when reading</td>
+        <td>
+          Read the <code>for</code> part first, then the <code>if</code>, then
+          the expression
+        </td>
+      </tr>
+      <tr>
+        <td>Using it to print things</td>
+        <td>A useless list of <code>None</code></td>
+        <td>Use a normal loop</td>
+      </tr>
+      <tr>
+        <td>Packing too much into one line</td>
+        <td>Hard to read</td>
+        <td>Use a loop</td>
+      </tr>
+    </table>
+  </div>
+
+  <h2 id="py-311-cheat">12. Cheat sheet</h2>
+  <div class="py-311-wrap">
+    <table>
+      <tr>
+        <th>Comprehension</th>
+        <th>What it does</th>
+        <th>Result</th>
+      </tr>
+      <tr>
+        <td><code>[n * 2 for n in range(1, 6)]</code></td>
+        <td>Double every number</td>
+        <td><code>[2, 4, 6, 8, 10]</code></td>
+      </tr>
+      <tr>
+        <td><code>[n for n in range(1, 11) if n % 2 == 0]</code></td>
+        <td>Keep the even numbers</td>
+        <td><code>[2, 4, 6, 8, 10]</code></td>
+      </tr>
+      <tr>
+        <td><code>[n * n for n in range(1, 6) if n &gt; 2]</code></td>
+        <td>Square only the numbers above 2</td>
+        <td><code>[9, 16, 25]</code></td>
+      </tr>
+      <tr>
+        <td>
+          <code
+            >[&quot;even&quot; if n % 2 == 0 else &quot;odd&quot; for n in
+            range(1, 5)]</code
+          >
+        </td>
+        <td>Label every number</td>
+        <td>
+          <code
+            >[&#x27;odd&#x27;, &#x27;even&#x27;, &#x27;odd&#x27;,
+            &#x27;even&#x27;]</code
+          >
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <code
+            >[name.upper() for name in [&quot;ana&quot;, &quot;ben&quot;]]</code
+          >
+        </td>
+        <td>Change every value of a list of text</td>
+        <td><code>[&#x27;ANA&#x27;, &#x27;BEN&#x27;]</code></td>
+      </tr>
+      <tr>
+        <td>
+          <code
+            >[len(word) for word in [&quot;hi&quot;, &quot;python&quot;]]</code
+          >
+        </td>
+        <td>Work out something about every value</td>
+        <td><code>[2, 6]</code></td>
+      </tr>
+      <tr>
+        <td><code>[s for s in [80, 95, 65] if s &gt;= 70]</code></td>
+        <td>Filter a list</td>
+        <td><code>[80, 95]</code></td>
+      </tr>
+    </table>
+  </div>
+
+  <h2 id="py-311-recap">13. Recap</h2>
+  <div class="py-311-wrap">
+    <table>
+      <tr>
+        <th>Idea</th>
+        <th>Remember</th>
+      </tr>
+      <tr>
+        <td>What it is</td>
+        <td>The recipe “empty list, loop, append” written on one line</td>
+      </tr>
+      <tr>
+        <td>Shape</td>
+        <td><code>[expression for value in source]</code></td>
+      </tr>
+      <tr>
+        <td>Filter</td>
+        <td>
+          <code>[expression for value in source if test]</code>, with the
+          <code>if</code> at the <b>end</b> and no <code>else</code>
+        </td>
+      </tr>
+      <tr>
+        <td>Choice</td>
+        <td>
+          <code>[a if test else b for value in source]</code>, with the
+          <code>if ... else</code> at the <b>front</b>
+        </td>
+      </tr>
+      <tr>
+        <td>Reading order</td>
+        <td>
+          <code>for</code> first, then <code>if</code>, then the expression
+        </td>
+      </tr>
+      <tr>
+        <td>It always</td>
+        <td>Builds a <b>new</b> list and leaves the source alone</td>
+      </tr>
+      <tr>
+        <td>Don’t use it for</td>
+        <td>
+          Printing, <code>break</code>/<code>continue</code>, or anything long
+          and complicated
+        </td>
+      </tr>
+    </table>
+  </div>
+  <div class="py-311-good">
+    <p>
+      <b>Remember:</b> a list comprehension is just the loop-and-append recipe,
+      squeezed into one line. If you can write the loop, you can write the
+      comprehension. And if it ever feels confusing, write the loop first and
+      then shrink it, exactly like in section 2.
+    </p>
+  </div>
+</div>
+<script>
+  (function () {
+    var re =
+      /(#.*$)|(f?"[^"\n]*"|f?'[^'\n]*')|\b(print|input|int|str|range|len|list|max|min|sum|sorted|type|enumerate|slice)\b|\b(if|elif|else|and|or|not|True|False|None|match|case|as|for|in|break|continue|del)\b/gm;
+    document
+      .querySelectorAll(".py-311-lesson pre.py-311-code")
+      .forEach(function (el) {
+        var t = el.textContent
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+        el.innerHTML = t.replace(re, function (m, c, s, b, k) {
+          return c
+            ? '<span class="py-311-c">' + c + "</span>"
+            : s
+              ? '<span class="py-311-s">' + s + "</span>"
+              : b
+                ? '<span class="py-311-b">' + b + "</span>"
+                : '<span class="py-311-k">' + k + "</span>";
+        });
+      });
+  })();
+</script>
+<script>
+  (function () {
+    var root = document.querySelector(".py-311-play");
+    if (!root || root.getAttribute("data-ready")) return;
+    root.setAttribute("data-ready", "1");
+    var q = function (s) {
+      return root.querySelector(s);
+    };
+    var exprs = [
+      {
+        t: "n",
+        f: function (n) {
+          return n;
+        },
+      },
+      {
+        t: "n * 2",
+        f: function (n) {
+          return n * 2;
+        },
+      },
+      {
+        t: "n * n",
+        f: function (n) {
+          return n * n;
+        },
+      },
+      {
+        t: "n + 10",
+        f: function (n) {
+          return n + 10;
+        },
+      },
+    ];
+    var filters = [
+      {
+        t: "",
+        f: function (n) {
+          return true;
+        },
+      },
+      {
+        t: "n % 2 == 0",
+        f: function (n) {
+          return n % 2 === 0;
+        },
+      },
+      {
+        t: "n % 2 == 1",
+        f: function (n) {
+          return n % 2 === 1;
+        },
+      },
+      {
+        t: "n > 4",
+        f: function (n) {
+          return n > 4;
+        },
+      },
+    ];
+    var se = q(".py-311-sel-expr"),
+      sf = q(".py-311-sel-filter");
+    function render() {
+      var e = exprs[+se.value],
+        f = filters[+sf.value],
+        i,
+        n,
+        src = "",
+        res = [],
+        kept = [];
+      q(".py-311-expr").textContent =
+        "[" + e.t + " for n in range(1, 9)" + (f.t ? " if " + f.t : "") + "]";
+      src =
+        '<div class="py-311-cap">Source: range(1, 9)</div><div class="py-311-list">';
+      for (n = 1; n <= 8; n++) {
+        var ok = f.f(n);
+        src +=
+          '<span class="py-311-item' +
+          (ok ? " py-311-hl" : " py-311-skip") +
+          '">' +
+          n +
+          "</span>";
+        if (ok) res.push(e.f(n));
+      }
+      src += "</div>";
+      var out = '<div class="py-311-cap">Result</div><div class="py-311-list">';
+      if (res.length === 0) {
+        out += '<span class="py-311-item py-311-empty">empty</span>';
+      } else {
+        for (i = 0; i < res.length; i++)
+          out += '<span class="py-311-item">' + res[i] + "</span>";
+      }
+      out += "</div>";
+      q(".py-311-board").innerHTML = src + out;
+      q(".py-311-result").textContent =
+        "Result: [" +
+        res.join(", ") +
+        "]  (" +
+        res.length +
+        " value" +
+        (res.length === 1 ? "" : "s") +
+        ")";
+    }
+    se.addEventListener("change", render);
+    sf.addEventListener("change", render);
+    render();
+  })();
+</script>

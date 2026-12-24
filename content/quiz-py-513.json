@@ -1,0 +1,372 @@
+{
+  "title": "List Comprehension Quiz",
+  "questions": [
+    {
+      "id": "e1",
+      "level": "easy",
+      "q": "What is a list comprehension?",
+      "options": [
+        "A short way to build a new list, usually in one line",
+        "A way to sort a list",
+        "A method that deletes values",
+        "A loop that never ends"
+      ],
+      "answer": 0,
+      "explain": "It is the “empty list, loop, append” recipe written in one line."
+    },
+    {
+      "id": "e2",
+      "level": "easy",
+      "q": "In [n * 2 for n in range(1, 4)], what do the square brackets mean?",
+      "options": [
+        "Nothing, they are optional",
+        "The loop runs twice",
+        "The numbers are indexes",
+        "The result is a new list"
+      ],
+      "answer": 3,
+      "explain": "The brackets mean “build a list from this”. Without them you would not get a list."
+    },
+    {
+      "id": "e3",
+      "level": "easy",
+      "q": "What does this code print?",
+      "code": "print([n * 2 for n in range(1, 4)])",
+      "options": ["[1, 2, 3]", "[2, 4, 6, 8]", "[2, 4, 6]", "[1, 4, 9]"],
+      "answer": 2,
+      "explain": "The loop gives 1, 2 and 3, and each one is doubled."
+    },
+    {
+      "id": "e4",
+      "level": "easy",
+      "q": "In [n * n for n in range(1, 6)], which part is the expression (what goes into the list)?",
+      "options": ["for n", "n * n", "range(1, 6)", "the square brackets"],
+      "answer": 1,
+      "explain": "The expression is written first. It says what to put in the new list for each value."
+    },
+    {
+      "id": "e5",
+      "level": "easy",
+      "q": "What does this code print?",
+      "code": "print([n * 10 for n in range(1, 4)])",
+      "options": [
+        "[0, 10, 20]",
+        "[1, 2, 3]",
+        "[10, 20, 30, 40]",
+        "[10, 20, 30]"
+      ],
+      "answer": 3,
+      "explain": "range(1, 4) gives 1, 2 and 3, and each is multiplied by 10."
+    },
+    {
+      "id": "e6",
+      "level": "easy",
+      "q": "What does an if at the end of a comprehension do?",
+      "options": [
+        "Filters: it keeps only the values that pass the test",
+        "Changes every value",
+        "Stops the loop",
+        "Adds a second list"
+      ],
+      "answer": 0,
+      "explain": "An if at the end is a filter. Values that fail the test are left out."
+    },
+    {
+      "id": "e7",
+      "level": "easy",
+      "q": "What does this code print?",
+      "code": "print([name.upper() for name in [\"ana\", \"ben\"]])",
+      "options": [
+        "['ana', 'ben']",
+        "['ANA', 'BEN']",
+        "['Ana', 'Ben']",
+        "['A', 'B']"
+      ],
+      "answer": 1,
+      "explain": "The expression name.upper() makes each name upper case, and the results go into a new list."
+    },
+    {
+      "id": "e8",
+      "level": "easy",
+      "q": "Does a comprehension change the list it reads from?",
+      "options": [
+        "Yes, it changes it in place",
+        "Only when there is an if",
+        "No, it builds a new list and leaves the source alone",
+        "Only when it uses range"
+      ],
+      "answer": 2,
+      "explain": "A comprehension always creates a new list. The source list stays as it was."
+    },
+    {
+      "id": "e9",
+      "level": "easy",
+      "q": "Which words make up the loop part of a comprehension?",
+      "options": ["for ... in", "while ... do", "loop ... of", "each ... as"],
+      "answer": 0,
+      "explain": "It is the same for ... in line that you already use in a for loop."
+    },
+    {
+      "id": "e10",
+      "level": "easy",
+      "q": "squares = [n * n for n in range(1, 6)] does the same job as which recipe?",
+      "options": [
+        "Deleting every value",
+        "A while loop that never ends",
+        "Sorting the numbers",
+        "An empty list, a for loop, and append(n * n) inside it"
+      ],
+      "answer": 3,
+      "explain": "A comprehension is a short form of: make an empty list, loop, and append each result."
+    },
+    {
+      "id": "m1",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "print([n for n in range(1, 11) if n % 2 == 0])",
+      "options": [
+        "[1, 3, 5, 7, 9]",
+        "[1, 2, 3, 4, 5]",
+        "[2, 4, 6, 8, 10]",
+        "[2, 4, 6, 8]"
+      ],
+      "answer": 2,
+      "explain": "The if keeps only the numbers with a remainder of 0 when divided by 2."
+    },
+    {
+      "id": "m2",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "print([score for score in [80, 95, 65, 100, 70] if score >= 70])",
+      "options": [
+        "[80, 95, 65, 100, 70]",
+        "[80, 95, 100, 70]",
+        "[65]",
+        "[80, 95, 100]"
+      ],
+      "answer": 1,
+      "explain": "Only scores of 70 or more pass the filter, so the 65 is left out."
+    },
+    {
+      "id": "m3",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "print([n * n for n in range(1, 9) if n % 2 == 0])",
+      "options": [
+        "[4, 8, 12, 16]",
+        "[1, 4, 9, 16, 25, 36, 49, 64]",
+        "[2, 4, 6, 8]",
+        "[4, 16, 36, 64]"
+      ],
+      "answer": 3,
+      "explain": "The filter keeps 2, 4, 6 and 8. Only those reach the expression, which squares them."
+    },
+    {
+      "id": "m4",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "print([\"pass\" if s >= 70 else \"fail\" for s in [80, 65]])",
+      "options": [
+        "['pass', 'fail']",
+        "['fail', 'pass']",
+        "['pass']",
+        "[80, 65]"
+      ],
+      "answer": 0,
+      "explain": "The if ... else at the front chooses a label for each value. 80 passes and 65 fails."
+    },
+    {
+      "id": "m5",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "print([\"even\" if n % 2 == 0 else \"odd\" for n in range(1, 5)])",
+      "options": [
+        "['even', 'odd', 'even', 'odd']",
+        "['odd', 'even', 'odd', 'even']",
+        "['odd', 'odd', 'even', 'even']",
+        "['even', 'even', 'even', 'even']"
+      ],
+      "answer": 1,
+      "explain": "1 is odd, 2 is even, 3 is odd and 4 is even."
+    },
+    {
+      "id": "m6",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "print([n for n in range(1, 6) if n > 10])",
+      "options": ["[1, 2, 3, 4, 5]", "None", "[]", "An error"],
+      "answer": 2,
+      "explain": "No number from 1 to 5 is bigger than 10, so every value is filtered out. The result is an empty list."
+    },
+    {
+      "id": "m7",
+      "level": "medium",
+      "q": "Which statement is correct?",
+      "options": [
+        "An if at the end filters, and an if ... else at the front chooses between two values",
+        "Both place the if at the end",
+        "An if at the front filters, and an else is never allowed",
+        "Filtering always needs an else"
+      ],
+      "answer": 0,
+      "explain": "An if at the end leaves values out (no else). An if ... else at the front changes each value and keeps all of them."
+    },
+    {
+      "id": "m8",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "names = [\"Ana\", \"Benjamin\", \"Cy\"]\nprint([len(name) for name in names])",
+      "options": [
+        "[1, 1, 1]",
+        "['Ana', 'Benjamin', 'Cy']",
+        "[3, 7, 2]",
+        "[3, 8, 2]"
+      ],
+      "answer": 3,
+      "explain": "len() works out the number of letters in each name."
+    },
+    {
+      "id": "m9",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "names = [\"Ana\", \"Ben\"]\nscores = [80, 95]\nprint([names[i] + \" scored \" + str(scores[i]) for i in range(len(names))])",
+      "options": [
+        "['80', '95']",
+        "['Ana', 'Ben']",
+        "['Ana scored 80', 'Ben scored 95']",
+        "[80, 95]"
+      ],
+      "answer": 2,
+      "explain": "The same position is used for both lists, and str() turns each number into text so + can join it."
+    },
+    {
+      "id": "m10",
+      "level": "medium",
+      "q": "In which order does Python work through [n * n for n in range(1, 9) if n % 2 == 0]?",
+      "options": [
+        "The expression first, then the for part, then the if",
+        "The for part first, then the if, then the expression",
+        "The if first, then the expression, then the for part",
+        "All three at once"
+      ],
+      "answer": 1,
+      "explain": "For each value, Python takes it from the for part, checks the if, and only then works out the expression."
+    },
+    {
+      "id": "h1",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "n = 100\nsquares = [n * n for n in range(1, 4)]\nprint(n)",
+      "options": ["3", "1", "9", "100"],
+      "answer": 3,
+      "explain": "The n inside a comprehension is separate. It doesn't change the n outside."
+    },
+    {
+      "id": "h2",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "nums = [1, 2, 3]\n[n * 2 for n in nums]\nprint(nums)",
+      "options": ["[1, 2, 3]", "[2, 4, 6]", "[]", "None"],
+      "answer": 0,
+      "explain": "The comprehension on its own line builds a new list and throws it away. nums is unchanged."
+    },
+    {
+      "id": "h3",
+      "level": "hard",
+      "q": "What does this code print? (A / means a new line.)",
+      "code": "x = [print(n) for n in range(2)]\nprint(x)",
+      "options": [
+        "0 / 1 / [0, 1]",
+        "0 / 1 / [None, None]",
+        "[0, 1]",
+        "[None, None]"
+      ],
+      "answer": 1,
+      "explain": "The comprehension prints each number as it runs, and print() gives back None, so the list is full of None. A normal loop is the right tool for printing."
+    },
+    {
+      "id": "h4",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "print([\"big\" if n > 5 else \"small\" for n in range(1, 9) if n % 2 == 0])",
+      "options": [
+        "['small', 'small', 'small', 'big', 'big', 'big', 'big', 'big']",
+        "['small', 'big', 'small', 'big']",
+        "['small', 'small', 'big', 'big']",
+        "['big', 'big', 'small', 'small']"
+      ],
+      "answer": 2,
+      "explain": "The filter at the end keeps 2, 4, 6 and 8. Then each one is labelled small (5 or less) or big."
+    },
+    {
+      "id": "h5",
+      "level": "hard",
+      "q": "What does this code print? (It has two for parts.)",
+      "code": "print([a * b for a in range(1, 3) for b in range(1, 3)])",
+      "options": ["[1, 2, 2, 4]", "[1, 4]", "[2, 4]", "[1, 2, 3, 4]"],
+      "answer": 0,
+      "explain": "The first for is the outer loop. For a = 1, b goes 1, 2, giving 1 and 2. Then for a = 2, b goes 1, 2, giving 2 and 4."
+    },
+    {
+      "id": "h6",
+      "level": "hard",
+      "q": "Which one is a SyntaxError?",
+      "options": [
+        "[n * 2 for n in nums]",
+        "[n for n in nums if n > 2]",
+        "[n if n > 2 else 0 for n in nums]",
+        "[n for n in nums if n > 2 else 0]"
+      ],
+      "answer": 3,
+      "explain": "A filter at the end can't have an else. For a choice, put the if ... else at the front, like [n if n > 2 else 0 for n in nums]."
+    },
+    {
+      "id": "h7",
+      "level": "hard",
+      "q": "Which job is better done with a normal for loop than with a comprehension?",
+      "options": [
+        "Doubling every price into a new list",
+        "Making a list of the lengths of some words",
+        "Printing each name on its own line",
+        "Keeping only the scores of 70 or more"
+      ],
+      "answer": 2,
+      "explain": "A comprehension is for building a new list. Printing is an action, so use a normal loop."
+    },
+    {
+      "id": "h8",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "print([n if n > 2 else 0 for n in [1, 2, 3, 4]])",
+      "options": ["[3, 4]", "[0, 0, 3, 4]", "[1, 2, 3, 4]", "[0, 0]"],
+      "answer": 1,
+      "explain": "The if ... else at the front changes the values that fail the test to 0, and keeps all four values."
+    },
+    {
+      "id": "h9",
+      "level": "hard",
+      "q": "nums = [1, 2, 3, 4]. Which comprehension is guaranteed to keep all four values (a list of length 4)?",
+      "options": [
+        "[n for n in nums if n > 2]",
+        "[n for n in nums if n % 2 == 0]",
+        "[n for n in nums if n > 4]",
+        "[n if n > 2 else 0 for n in nums]"
+      ],
+      "answer": 3,
+      "explain": "A filter at the end can leave values out. A choice at the front (if ... else) changes values but always keeps every one."
+    },
+    {
+      "id": "h10",
+      "level": "hard",
+      "q": "Which statement is TRUE?",
+      "options": [
+        "In a comprehension with a filter, the expression is worked out only for values that pass the filter",
+        "A comprehension changes the list it reads from",
+        "A comprehension must always have an if",
+        "The square brackets are optional"
+      ],
+      "answer": 0,
+      "explain": "Each value goes through the filter first, and only the ones that pass reach the expression. A comprehension builds a new list, the if is optional, and the square brackets are required."
+    }
+  ]
+}
