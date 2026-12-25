@@ -1,0 +1,922 @@
+<style>
+  .py-311-practice-container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 1rem 0 4rem;
+    font-family:
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      sans-serif;
+    color: #e2e8f0;
+  }
+  .py-311-practice-header {
+    background: linear-gradient(
+      135deg,
+      rgba(56, 189, 248, 0.12),
+      rgba(16, 185, 129, 0.08)
+    );
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 16px;
+    padding: 1.75rem 2rem;
+    margin-bottom: 2.25rem;
+  }
+  .py-311-practice-header h1 {
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: #f8fafc;
+    margin: 0 0 0.75rem 0;
+    letter-spacing: -0.02em;
+  }
+  .py-311-practice-rule {
+    background: rgba(245, 158, 11, 0.12);
+    border-left: 4px solid #f59e0b;
+    padding: 0.85rem 1.15rem;
+    border-radius: 0 10px 10px 0;
+    font-size: 1.05rem;
+    color: #fef3c7;
+    margin: 0;
+  }
+  .py-311-practice-rule code {
+    background: rgba(0, 0, 0, 0.35);
+    padding: 0.15rem 0.45rem;
+    border-radius: 6px;
+    color: #fcd34d;
+    font-weight: 600;
+  }
+  .py-311-question-card {
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    border-left: 5px solid #38bdf8;
+    border-radius: 14px;
+    padding: 1.75rem 2rem;
+    margin-bottom: 1.75rem;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+    transition:
+      transform 0.18s ease,
+      border-color 0.18s ease,
+      box-shadow 0.18s ease;
+  }
+  .py-311-question-card:hover {
+    border-color: #334155;
+    border-left-color: #7dd3fc;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px -5px rgba(0, 0, 0, 0.55);
+  }
+  .py-311-q-top {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 0.9rem;
+  }
+  .py-311-q-badge {
+    background: rgba(56, 189, 248, 0.16);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    font-size: 0.85rem;
+    font-weight: 800;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .py-311-q-topic {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #94a3b8;
+  }
+  .py-311-q-prompt {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.6;
+    color: #f8fafc;
+    margin: 0 0 1.15rem 0;
+  }
+  .py-311-q-prompt code {
+    background: #1e293b;
+    color: #7dd3fc;
+    padding: 0.2rem 0.5rem;
+    border-radius: 6px;
+    font-size: 1.1rem;
+    border: 1px solid #334155;
+  }
+  .py-311-prompt-code {
+    background: #020617;
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+    padding: 0.9rem 1.1rem;
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: #f8fafc;
+    overflow-x: auto;
+    margin: 0.85rem 0 0 0;
+  }
+  .py-311-expected-box {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    background: #020617;
+    border: 1px dashed #334155;
+    border-radius: 10px;
+    padding: 0.85rem 1.15rem;
+    margin-bottom: 1.35rem;
+  }
+  .py-311-expected-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #64748b;
+  }
+  .py-311-expected-output {
+    font-family:
+      ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #34d399;
+    background: rgba(16, 185, 129, 0.1);
+    padding: 0.25rem 0.65rem;
+    border-radius: 6px;
+  }
+  .py-311-help-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  details.py-311-clue-box,
+  details.py-311-answer-box {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #1e293b;
+    background: rgba(15, 23, 42, 0.6);
+  }
+  details.py-311-clue-box summary,
+  details.py-311-answer-box summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.8rem 1.1rem;
+    font-size: 0.98rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+    transition: background 0.15s ease;
+  }
+  details.py-311-clue-box summary::-webkit-details-marker,
+  details.py-311-answer-box summary::-webkit-details-marker {
+    display: none;
+  }
+  details.py-311-clue-box summary {
+    color: #fbbf24;
+    background: rgba(245, 158, 11, 0.08);
+  }
+  details.py-311-clue-box summary:hover {
+    background: rgba(245, 158, 11, 0.15);
+  }
+  details.py-311-answer-box summary {
+    color: #34d399;
+    background: rgba(16, 185, 129, 0.08);
+  }
+  details.py-311-answer-box summary:hover {
+    background: rgba(16, 185, 129, 0.15);
+  }
+  details.py-311-clue-box summary::after,
+  details.py-311-answer-box summary::after {
+    content: "Click to reveal";
+    font-size: 0.8rem;
+    font-weight: 500;
+    opacity: 0.75;
+  }
+  details.py-311-clue-box[open] summary::after,
+  details.py-311-answer-box[open] summary::after {
+    content: "Hide";
+  }
+  .py-311-drawer-content {
+    padding: 1.1rem 1.25rem;
+    border-top: 1px solid #1e293b;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #cbd5e1;
+    background: #090d16;
+  }
+  .py-311-drawer-content pre {
+    background: #020617;
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+    padding: 0.9rem 1.1rem;
+    font-size: 1.05rem;
+    color: #f8fafc;
+    overflow-x: auto;
+    margin: 0 0 0.85rem 0;
+  }
+  .py-311-drawer-content code {
+    background: #1e293b;
+    color: #e2e8f0;
+    padding: 0.15rem 0.4rem;
+    border-radius: 5px;
+    font-size: 0.95rem;
+  }
+  .py-311-lesson-ref {
+    display: inline-block;
+    margin-top: 0.35rem;
+    font-size: 0.9rem;
+    color: #93c5fd;
+    background: rgba(59, 130, 246, 0.12);
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    padding: 0.3rem 0.7rem;
+    border-radius: 6px;
+  }
+</style>
+<main class="py-311-practice-container">
+  <header class="py-311-practice-header">
+    <h1>Practice: List Comprehensions</h1>
+    <p class="py-311-practice-rule">
+      <span
+        ><strong>Rule:</strong> Build each new list with a
+        <strong>list comprehension</strong>, using <code>range()</code>, lists,
+        <code>if</code> / <code>if ... else</code>, <code>len()</code>,
+        <code>str()</code>, <code>enumerate()</code> and <code>print()</code>.
+        No <code>input()</code>. You <strong>MUST</strong> print
+        <strong>EXACTLY</strong> what each question asks for. If you get stuck,
+        write the loop first, and then shrink it, just like in the lesson.</span
+      >
+    </p>
+  </header>
+
+  <!-- Q1 -->
+  <article class="py-311-question-card">
+    <div class="py-311-q-top">
+      <span class="py-311-q-badge">Question 01</span
+      ><span class="py-311-q-topic">Double them</span>
+    </div>
+    <p class="py-311-q-prompt">
+      Use a <strong>list comprehension</strong> to build a list of the numbers
+      <code>1</code> to <code>5</code>, each <strong>doubled</strong>. Print the
+      list.
+    </p>
+    <div class="py-311-expected-box">
+      <span class="py-311-expected-label">Expected Output</span
+      ><span class="py-311-expected-output">[2, 4, 6, 8, 10]</span>
+    </div>
+    <div class="py-311-help-actions">
+      <details class="py-311-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-311-drawer-content">
+          The shape is <code>[expression for value in source]</code>. The source
+          is <code>range(1, 6)</code>, and the expression is the loop variable
+          times 2.
+        </div>
+      </details>
+      <details class="py-311-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-311-drawer-content">
+          <pre>print([n * 2 for n in range(1, 6)])</pre>
+          <p>
+            The loop gives 1 to 5, and the expression <code>n * 2</code> goes
+            into the new list for each one.
+          </p>
+          <span class="py-311-lesson-ref"
+            >📖 Review in lesson: Section 2 (From loop to comprehension) &amp;
+            Section 3 (The three parts)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q2 -->
+  <article class="py-311-question-card">
+    <div class="py-311-q-top">
+      <span class="py-311-q-badge">Question 02</span
+      ><span class="py-311-q-topic">Price rise</span>
+    </div>
+    <p class="py-311-q-prompt">
+      Create <code>prices = [5, 10, 15]</code>. Use a list comprehension to
+      build a new list called <code>higher</code> where every price has
+      <strong>10 added</strong>. Print <code>higher</code>.
+    </p>
+    <div class="py-311-expected-box">
+      <span class="py-311-expected-label">Expected Output</span
+      ><span class="py-311-expected-output">[15, 20, 25]</span>
+    </div>
+    <div class="py-311-help-actions">
+      <details class="py-311-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-311-drawer-content">
+          This time the values come from a <strong>list</strong>, not from
+          <code>range</code>. Loop over <code>prices</code>, and put
+          <code>price + 10</code> in front.
+        </div>
+      </details>
+      <details class="py-311-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-311-drawer-content">
+          <pre>
+prices = [5, 10, 15]
+higher = [price + 10 for price in prices]
+print(higher)</pre
+          >
+          <p>
+            The source list <code>prices</code> is only read, and
+            <code>higher</code> is a brand new list.
+          </p>
+          <span class="py-311-lesson-ref"
+            >📖 Review in lesson: Section 4 (Examples)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q3 -->
+  <article class="py-311-question-card">
+    <div class="py-311-q-top">
+      <span class="py-311-q-badge">Question 03</span
+      ><span class="py-311-q-topic">Shout the names</span>
+    </div>
+    <p class="py-311-q-prompt">
+      Create <code>names = ["ana", "ben", "cy"]</code>. Use a list comprehension
+      to build a list of the names in <strong>capital letters</strong>, and
+      print it.
+    </p>
+    <div class="py-311-expected-box">
+      <span class="py-311-expected-label">Expected Output</span
+      ><span class="py-311-expected-output">['ANA', 'BEN', 'CY']</span>
+    </div>
+    <div class="py-311-help-actions">
+      <details class="py-311-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-311-drawer-content">
+          The expression doesn’t have to be maths. A string method that makes
+          text upper case works on each name.
+        </div>
+      </details>
+      <details class="py-311-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-311-drawer-content">
+          <pre>
+names = ["ana", "ben", "cy"]
+print([name.upper() for name in names])</pre
+          >
+          <p>
+            The expression <code>name.upper()</code> is worked out for each
+            name, and the results go into the new list.
+          </p>
+          <span class="py-311-lesson-ref"
+            >📖 Review in lesson: Section 4 (Examples)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q4 -->
+  <article class="py-311-question-card">
+    <div class="py-311-q-top">
+      <span class="py-311-q-badge">Question 04</span
+      ><span class="py-311-q-topic">How long is each word?</span>
+    </div>
+    <p class="py-311-q-prompt">
+      Create <code>words = ["hi", "python", "code"]</code>. Use a list
+      comprehension to build a list holding the <strong>length</strong> of each
+      word, and print it.
+    </p>
+    <div class="py-311-expected-box">
+      <span class="py-311-expected-label">Expected Output</span
+      ><span class="py-311-expected-output">[2, 6, 4]</span>
+    </div>
+    <div class="py-311-help-actions">
+      <details class="py-311-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-311-drawer-content">
+          A built-in function tells you how many characters a word has. Use it
+          as the expression.
+        </div>
+      </details>
+      <details class="py-311-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-311-drawer-content">
+          <pre>
+words = ["hi", "python", "code"]
+print([len(word) for word in words])</pre
+          >
+          <p>
+            <code>len(word)</code> is worked out for each word, so the list
+            holds 2, 6 and 4.
+          </p>
+          <span class="py-311-lesson-ref"
+            >📖 Review in lesson: Section 4 (Examples)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q5 -->
+  <article class="py-311-question-card">
+    <div class="py-311-q-top">
+      <span class="py-311-q-badge">Question 05</span
+      ><span class="py-311-q-topic">Shrink the loop</span>
+    </div>
+    <div class="py-311-q-prompt">
+      This loop builds a list. Rewrite it as <strong>one line</strong> using a
+      list comprehension, and print the same result.
+      <pre class="py-311-prompt-code">
+tens = []
+for n in range(1, 5):
+    tens.append(n * 10)
+print(tens)</pre
+      >
+    </div>
+    <div class="py-311-expected-box">
+      <span class="py-311-expected-label">Expected Output</span
+      ><span class="py-311-expected-output">[10, 20, 30, 40]</span>
+    </div>
+    <div class="py-311-help-actions">
+      <details class="py-311-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-311-drawer-content">
+          Follow the three moves from the lesson: take the value you
+          <code>append</code> and move it to the front, keep the
+          <code>for</code> line after it, and wrap everything in square
+          brackets.
+        </div>
+      </details>
+      <details class="py-311-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-311-drawer-content">
+          <pre>
+tens = [n * 10 for n in range(1, 5)]
+print(tens)</pre
+          >
+          <p>
+            <code>n * 10</code> (what was appended) goes first, then
+            <code>for n in range(1, 5)</code>, all inside brackets. The empty
+            list and the <code>append</code> are no longer needed.
+          </p>
+          <span class="py-311-lesson-ref"
+            >📖 Review in lesson: Section 2 (From loop to comprehension, step by
+            step)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q6 -->
+  <article class="py-311-question-card">
+    <div class="py-311-q-top">
+      <span class="py-311-q-badge">Question 06</span
+      ><span class="py-311-q-topic">Only the evens</span>
+    </div>
+    <p class="py-311-q-prompt">
+      Use a list comprehension to build a list of the
+      <strong>even numbers</strong> from <code>1</code> to <code>10</code>, and
+      print it. The expression should just be the number itself.
+    </p>
+    <div class="py-311-expected-box">
+      <span class="py-311-expected-label">Expected Output</span
+      ><span class="py-311-expected-output">[2, 4, 6, 8, 10]</span>
+    </div>
+    <div class="py-311-help-actions">
+      <details class="py-311-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-311-drawer-content">
+          Add an <code>if</code> at the <strong>end</strong> to keep only some
+          numbers. A number is even when its remainder after dividing by 2 is 0.
+        </div>
+      </details>
+      <details class="py-311-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-311-drawer-content">
+          <pre>print([n for n in range(1, 11) if n % 2 == 0])</pre>
+          <p>
+            The <code>if</code> at the end is a filter. Odd numbers fail the
+            test and never reach the list.
+          </p>
+          <span class="py-311-lesson-ref"
+            >📖 Review in lesson: Section 5 (Filtering: add an if at the
+            end)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q7 -->
+  <article class="py-311-question-card">
+    <div class="py-311-q-top">
+      <span class="py-311-q-badge">Question 07</span
+      ><span class="py-311-q-topic">Who passed?</span>
+    </div>
+    <p class="py-311-q-prompt">
+      Create <code>scores = [80, 95, 65, 100, 70]</code>. Use a list
+      comprehension to build a list of only the scores that are
+      <strong>70 or more</strong>, and print it.
+    </p>
+    <div class="py-311-expected-box">
+      <span class="py-311-expected-label">Expected Output</span
+      ><span class="py-311-expected-output">[80, 95, 100, 70]</span>
+    </div>
+    <div class="py-311-help-actions">
+      <details class="py-311-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-311-drawer-content">
+          The loop variable can be put straight into the list as the expression.
+          Add a filter at the end.
+        </div>
+      </details>
+      <details class="py-311-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-311-drawer-content">
+          <pre>
+scores = [80, 95, 65, 100, 70]
+print([score for score in scores if score &gt;= 70])</pre
+          >
+          <p>
+            Only the 65 fails the test, so it is left out. The other four are
+            kept in their original order.
+          </p>
+          <span class="py-311-lesson-ref"
+            >📖 Review in lesson: Section 5 (Filtering: add an if at the
+            end)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q8 -->
+  <article class="py-311-question-card">
+    <div class="py-311-q-top">
+      <span class="py-311-q-badge">Question 08</span
+      ><span class="py-311-q-topic">Square the big ones</span>
+    </div>
+    <p class="py-311-q-prompt">
+      Use a list comprehension to build a list of the
+      <strong>squares</strong> of the numbers from <code>1</code> to
+      <code>7</code>, but <strong>only for numbers bigger than 3</strong>. Print
+      it.
+    </p>
+    <div class="py-311-expected-box">
+      <span class="py-311-expected-label">Expected Output</span
+      ><span class="py-311-expected-output">[16, 25, 36, 49]</span>
+    </div>
+    <div class="py-311-help-actions">
+      <details class="py-311-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-311-drawer-content">
+          You need <strong>both</strong> a changing expression (<code
+            >n * n</code
+          >) and a filter at the end. Python checks the filter first, and only
+          the survivors are squared.
+        </div>
+      </details>
+      <details class="py-311-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-311-drawer-content">
+          <pre>print([n * n for n in range(1, 8) if n &gt; 3])</pre>
+          <p>The filter keeps 4, 5, 6 and 7, and then each one is squared.</p>
+          <span class="py-311-lesson-ref"
+            >📖 Review in lesson: Section 5 (Filtering) &amp; Section 3 (The
+            three parts)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q9 -->
+  <article class="py-311-question-card">
+    <div class="py-311-q-top">
+      <span class="py-311-q-badge">Question 09</span
+      ><span class="py-311-q-topic">Pass or fail</span>
+    </div>
+    <p class="py-311-q-prompt">
+      Using <code>scores = [80, 95, 65, 100, 70]</code>, build a list that has a
+      label for <strong>every</strong> score: <code>"pass"</code> for 70 or
+      more, and <code>"fail"</code> for the rest. Print it.
+    </p>
+    <div class="py-311-expected-box">
+      <span class="py-311-expected-label">Expected Output</span
+      ><span class="py-311-expected-output"
+        >['pass', 'pass', 'fail', 'pass', 'pass']</span
+      >
+    </div>
+    <div class="py-311-help-actions">
+      <details class="py-311-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-311-drawer-content">
+          This time <strong>no value should be left out</strong>, so it isn’t a
+          filter. Put an <code>if ... else</code> at the <strong>front</strong>,
+          inside the expression.
+        </div>
+      </details>
+      <details class="py-311-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-311-drawer-content">
+          <pre>
+scores = [80, 95, 65, 100, 70]
+print(["pass" if score &gt;= 70 else "fail" for score in scores])</pre
+          >
+          <p>
+            Five scores go in and five labels come out. An
+            <code>if ... else</code> at the front <em>chooses</em> between two
+            values for each item.
+          </p>
+          <span class="py-311-lesson-ref"
+            >📖 Review in lesson: Section 6 (A different if: choosing between
+            two things)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q10 -->
+  <article class="py-311-question-card">
+    <div class="py-311-q-top">
+      <span class="py-311-q-badge">Question 10</span
+      ><span class="py-311-q-topic">Shrink the loop with an if</span>
+    </div>
+    <div class="py-311-q-prompt">
+      This loop collects some numbers. Rewrite it as
+      <strong>one line</strong> using a list comprehension, and print the same
+      result.
+      <pre class="py-311-prompt-code">
+found = []
+for n in range(1, 13):
+    if n % 3 == 0:
+        found.append(n)
+print(found)</pre
+      >
+    </div>
+    <div class="py-311-expected-box">
+      <span class="py-311-expected-label">Expected Output</span
+      ><span class="py-311-expected-output">[3, 6, 9, 12]</span>
+    </div>
+    <div class="py-311-help-actions">
+      <details class="py-311-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-311-drawer-content">
+          The <code>if</code> inside the loop becomes a
+          <strong>filter at the end</strong> of the comprehension. The value you
+          <code>append</code> goes at the front.
+        </div>
+      </details>
+      <details class="py-311-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-311-drawer-content">
+          <pre>
+found = [n for n in range(1, 13) if n % 3 == 0]
+print(found)</pre
+          >
+          <p>
+            <code>n</code> (what was appended) goes first, the
+            <code>for</code> line comes next, and the loop’s
+            <code>if</code> becomes the filter at the end.
+          </p>
+          <span class="py-311-lesson-ref"
+            >📖 Review in lesson: Section 2 (From loop to comprehension) &amp;
+            Section 5 (Filtering)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q11 -->
+  <article class="py-311-question-card">
+    <div class="py-311-q-top">
+      <span class="py-311-q-badge">Question 11</span
+      ><span class="py-311-q-topic">A numbered list</span>
+    </div>
+    <p class="py-311-q-prompt">
+      Create <code>names = ["Ana", "Ben", "Cara"]</code>. Use a list
+      comprehension and <code>enumerate</code> to build a list where each item
+      looks like <code>1. Ana</code>, numbered from 1. Print it.
+    </p>
+    <div class="py-311-expected-box">
+      <span class="py-311-expected-label">Expected Output</span
+      ><span class="py-311-expected-output"
+        >['1. Ana', '2. Ben', '3. Cara']</span
+      >
+    </div>
+    <div class="py-311-help-actions">
+      <details class="py-311-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-311-drawer-content">
+          <code>enumerate(names, 1)</code> hands out pairs, so the
+          <code>for</code> part needs two names, like <code>i, name</code>. Turn
+          the number into text with <code>str()</code> so you can join it with
+          <code>+</code>.
+        </div>
+      </details>
+      <details class="py-311-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-311-drawer-content">
+          <pre>
+names = ["Ana", "Ben", "Cara"]
+print([str(i) + ". " + name for i, name in enumerate(names, 1)])</pre
+          >
+          <p>
+            For each pair, the expression joins the position (as text), a dot
+            and a space, and the name.
+          </p>
+          <span class="py-311-lesson-ref"
+            >📖 Review in lesson: Section 7 (Using the position, or two lists at
+            once)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q12 -->
+  <article class="py-311-question-card">
+    <div class="py-311-q-top">
+      <span class="py-311-q-badge">Question 12</span
+      ><span class="py-311-q-topic">Two lists, one list</span>
+    </div>
+    <p class="py-311-q-prompt">
+      Create <code>names = ["Ana", "Ben", "Cara"]</code> and
+      <code>scores = [80, 95, 65]</code>. Use a list comprehension to build a
+      list of labels like <code>Ana scored 80</code>, and print it.
+    </p>
+    <div class="py-311-expected-box">
+      <span class="py-311-expected-label">Expected Output</span
+      ><span class="py-311-expected-output"
+        >['Ana scored 80', 'Ben scored 95', 'Cara scored 65']</span
+      >
+    </div>
+    <div class="py-311-help-actions">
+      <details class="py-311-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-311-drawer-content">
+          The two lists line up by <strong>position</strong>, so loop over
+          <code>range(len(names))</code>. Remember <code>str()</code> for the
+          number.
+        </div>
+      </details>
+      <details class="py-311-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-311-drawer-content">
+          <pre>
+names = ["Ana", "Ben", "Cara"]
+scores = [80, 95, 65]
+print([names[i] + " scored " + str(scores[i]) for i in range(len(names))])</pre
+          >
+          <p>
+            The same position <code>i</code> picks a name and a score.
+            <code>str(scores[i])</code> turns the number into text so
+            <code>+</code> can join it.
+          </p>
+          <span class="py-311-lesson-ref"
+            >📖 Review in lesson: Section 7 (Using the position, or two lists at
+            once)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q13 -->
+  <article class="py-311-question-card">
+    <div class="py-311-q-top">
+      <span class="py-311-q-badge">Question 13</span
+      ><span class="py-311-q-topic">The misplaced else</span>
+    </div>
+    <div class="py-311-q-prompt">
+      This code stops with a <code>SyntaxError</code>. It should keep
+      <strong>all four</strong> numbers and print <code>[0, 0, 3, 4]</code>:
+      numbers bigger than 2 stay as they are, and the others become 0. Fix it.
+      <pre class="py-311-prompt-code">
+nums = [1, 2, 3, 4]
+print([n for n in nums if n &gt; 2 else 0])</pre
+      >
+    </div>
+    <div class="py-311-expected-box">
+      <span class="py-311-expected-label">Expected Output</span
+      ><span class="py-311-expected-output">[0, 0, 3, 4]</span>
+    </div>
+    <div class="py-311-help-actions">
+      <details class="py-311-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-311-drawer-content">
+          A filter at the end can’t have an <code>else</code>. And here you
+          don’t want to leave anything out, you want to <em>choose</em>. Where
+          does an <code>if ... else</code> belong?
+        </div>
+      </details>
+      <details class="py-311-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-311-drawer-content">
+          <pre>
+nums = [1, 2, 3, 4]
+print([n if n &gt; 2 else 0 for n in nums])</pre
+          >
+          <p>
+            An <code>if ... else</code> at the <strong>front</strong> chooses a
+            value for each item and keeps them all. The <code>for</code> part
+            comes after it.
+          </p>
+          <span class="py-311-lesson-ref"
+            >📖 Review in lesson: Section 6 (A different if) &amp; Section 11
+            (Common mistakes)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q14 -->
+  <article class="py-311-question-card">
+    <div class="py-311-q-top">
+      <span class="py-311-q-badge">Question 14</span
+      ><span class="py-311-q-topic">The list that vanished</span>
+    </div>
+    <div class="py-311-q-prompt">
+      This code should print <code>[2, 4, 6]</code>, but it prints the original
+      list. Fix it so the output is as shown.
+      <pre class="py-311-prompt-code">
+nums = [1, 2, 3]
+[n * 2 for n in nums]
+print(nums)</pre
+      >
+    </div>
+    <div class="py-311-expected-box">
+      <span class="py-311-expected-label">Expected Output</span
+      ><span class="py-311-expected-output">[2, 4, 6]</span>
+    </div>
+    <div class="py-311-help-actions">
+      <details class="py-311-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-311-drawer-content">
+          A comprehension builds a <strong>new</strong> list. What happens to it
+          when you write it on a line by itself?
+        </div>
+      </details>
+      <details class="py-311-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-311-drawer-content">
+          <pre>
+nums = [1, 2, 3]
+doubled = [n * 2 for n in nums]
+print(doubled)</pre
+          >
+          <p>
+            The comprehension has to be <em>saved</em> into a variable, and that
+            new variable is what you print. The original <code>nums</code> is
+            never changed.
+          </p>
+          <span class="py-311-lesson-ref"
+            >📖 Review in lesson: Section 9 (Some small details)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q15 -->
+  <article class="py-311-question-card">
+    <div class="py-311-q-top">
+      <span class="py-311-q-badge">Question 15</span
+      ><span class="py-311-q-topic">Filter and label</span>
+    </div>
+    <p class="py-311-q-prompt">
+      For the numbers <code>1</code> to <code>10</code>, build
+      <strong>one</strong> list in <strong>one comprehension</strong>: keep only
+      the <strong>even</strong> numbers, and label each one
+      <code>"small"</code> if it is 5 or less, and <code>"big"</code> otherwise.
+      Print the list on the first line, and how many items it has on the second
+      line.
+    </p>
+    <div class="py-311-expected-box">
+      <span class="py-311-expected-label">Expected Output</span
+      ><span class="py-311-expected-output"
+        >['small', 'small', 'big', 'big', 'big']<br />5</span
+      >
+    </div>
+    <div class="py-311-help-actions">
+      <details class="py-311-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-311-drawer-content">
+          You need <strong>both</strong> kinds of <code>if</code>: a
+          <strong>filter at the end</strong> (to keep only the evens) and an
+          <strong>if ... else at the front</strong> (to choose the label). Save
+          the list in a variable first, so you can print it and its length.
+        </div>
+      </details>
+      <details class="py-311-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-311-drawer-content">
+          <pre>
+result = ["small" if n &lt;= 5 else "big" for n in range(1, 11) if n % 2 == 0]
+print(result)
+print(len(result))</pre
+          >
+          <p>
+            The filter keeps 2, 4, 6, 8 and 10. Then each one is labelled: 2 and
+            4 are small, and 6, 8 and 10 are big.
+            <code>len(result)</code> counts the five labels.
+          </p>
+          <span class="py-311-lesson-ref"
+            >📖 Review in lesson: Section 6 (A different if) — using both
+            together</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+</main>
