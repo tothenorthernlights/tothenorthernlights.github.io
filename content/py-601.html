@@ -1,0 +1,1885 @@
+<style>
+  .py-312-lesson {
+    --p-ink: #1d2333;
+    --p-muted: #5a6479;
+    --p-accent: #2f4fd8;
+    --p-line: #d9ddea;
+    --p-code: #ebeef7;
+    --p-str: #1b7a4b;
+    --p-com: #7a8499;
+    --p-kw: #b0307a;
+    --p-out: #1b2133;
+    --p-outink: #dbe4ff;
+    --p-errbg: #fdeeee;
+    --p-err: #a11d1d;
+    --p-okbg: #e8f6ee;
+    --p-ok: #17653d;
+    --p-notebg: #eef1ff;
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 1rem;
+    color: var(--p-ink);
+    font:
+      18px/1.65 system-ui,
+      -apple-system,
+      "Segoe UI",
+      Roboto,
+      sans-serif;
+    box-sizing: border-box;
+  }
+  @media (prefers-color-scheme: dark) {
+    .py-312-lesson {
+      --p-ink: #e6e9f4;
+      --p-muted: #9aa3b8;
+      --p-accent: #8ea2ff;
+      --p-line: #2b3144;
+      --p-code: #1b2030;
+      --p-str: #6fd6a1;
+      --p-com: #7f8aa3;
+      --p-kw: #f08ccb;
+      --p-out: #0a0d16;
+      --p-outink: #cfd9ff;
+      --p-errbg: #2a1719;
+      --p-err: #ff9d9d;
+      --p-okbg: #142a1e;
+      --p-ok: #8fe3b4;
+      --p-notebg: #1a2040;
+    }
+  }
+  .py-312-lesson * {
+    box-sizing: border-box;
+  }
+  .py-312-lesson h1 {
+    font-size: 2.2rem;
+    line-height: 1.15;
+    margin: 0 0 0.6rem;
+  }
+  .py-312-lesson h2 {
+    font-size: 1.5rem;
+    line-height: 1.25;
+    margin: 3rem 0 0.6rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--p-line);
+  }
+  .py-312-lesson .py-312-sub {
+    margin-top: 2rem;
+  }
+  .py-312-lesson p {
+    margin: 0.7rem 0;
+    max-width: 40rem;
+  }
+  .py-312-lesson .py-312-lead {
+    color: var(--p-muted);
+    font-size: 1.1rem;
+  }
+  .py-312-lesson code,
+  .py-312-lesson pre {
+    font-family: ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  .py-312-lesson p code,
+  .py-312-lesson li code,
+  .py-312-lesson td code,
+  .py-312-lesson th code {
+    background: var(--p-code);
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+    font-size: 0.88em;
+  }
+  .py-312-lesson pre {
+    margin: 0.9rem 0;
+    padding: 0.9rem 1rem;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    max-width: 100%;
+  }
+  .py-312-lesson .py-312-code {
+    background: var(--p-code);
+    border-left: 4px solid var(--p-accent);
+  }
+  .py-312-lesson .py-312-out {
+    background: var(--p-out);
+    color: var(--p-outink);
+    margin-top: -0.4rem;
+    border-radius: 0 0 8px 8px;
+  }
+  .py-312-lesson .py-312-out::before {
+    content: "Output";
+    display: block;
+    color: #8b97c4;
+    font-size: 0.75rem;
+    margin-bottom: 0.3rem;
+  }
+  .py-312-lesson .py-312-s {
+    color: var(--p-str);
+  }
+  .py-312-lesson .py-312-c {
+    color: var(--p-com);
+    font-style: italic;
+  }
+  .py-312-lesson .py-312-b {
+    color: var(--p-accent);
+    font-weight: 600;
+  }
+  .py-312-lesson .py-312-k {
+    color: var(--p-kw);
+    font-weight: 600;
+  }
+  .py-312-lesson .py-312-note,
+  .py-312-lesson .py-312-good,
+  .py-312-lesson .py-312-warn {
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    margin: 1rem 0;
+  }
+  .py-312-lesson .py-312-note {
+    background: var(--p-notebg);
+  }
+  .py-312-lesson .py-312-good {
+    background: var(--p-okbg);
+    color: var(--p-ok);
+  }
+  .py-312-lesson .py-312-warn {
+    background: var(--p-errbg);
+    color: var(--p-err);
+  }
+  .py-312-lesson .py-312-note p,
+  .py-312-lesson .py-312-good p,
+  .py-312-lesson .py-312-warn p {
+    margin: 0.2rem 0;
+  }
+  .py-312-lesson .py-312-wrap {
+    overflow-x: auto;
+    margin: 1rem 0;
+  }
+  .py-312-lesson table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.95rem;
+  }
+  .py-312-lesson th,
+  .py-312-lesson td {
+    border-bottom: 1px solid var(--p-line);
+    padding: 0.5rem 0.6rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  .py-312-lesson .py-312-nav {
+    margin: 1.2rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    font-size: 0.95rem;
+  }
+  .py-312-lesson .py-312-nav a {
+    color: var(--p-accent);
+  }
+  .py-312-lesson ul,
+  .py-312-lesson ol {
+    padding-left: 1.3rem;
+  }
+  .py-312-lesson li {
+    margin: 0.3rem 0;
+  }
+
+  .py-312-lesson {
+    --p-on: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    .py-312-lesson {
+      --p-on: #0b1020;
+    }
+  }
+  .py-312-lesson .py-312-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 1rem 0 1.6rem;
+    padding-bottom: 1.1rem;
+  }
+  .py-312-lesson .py-312-cell {
+    position: relative;
+    min-width: 2.5rem;
+    height: 2.5rem;
+    padding: 0 0.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    border: 2px solid var(--p-line);
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-weight: 600;
+    background: var(--p-code);
+    color: var(--p-muted);
+  }
+  .py-312-lesson .py-312-on {
+    background: var(--p-accent);
+    border-color: var(--p-accent);
+    color: var(--p-on);
+  }
+  .py-312-lesson .py-312-wall {
+    background: transparent;
+    border: 2px dashed var(--p-err);
+    color: var(--p-err);
+  }
+  .py-312-lesson .py-312-cell[data-tag]::after {
+    content: attr(data-tag);
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 3px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    white-space: nowrap;
+    color: var(--p-muted);
+  }
+  .py-312-lesson .py-312-wall[data-tag]::after {
+    color: var(--p-err);
+  }
+  .py-312-lesson .py-312-chip {
+    display: inline-block;
+    border: 1px solid var(--p-line);
+    border-radius: 10px;
+    padding: 0.35rem 0.7rem;
+    background: var(--p-notebg);
+    margin: 0.2rem 0.3rem 0.2rem 0;
+    font-size: 0.95rem;
+  }
+  .py-312-lesson .py-312-hid {
+    opacity: 0.6;
+    border-style: dashed;
+    font-style: italic;
+  }
+  .py-312-lesson .py-312-dim {
+    opacity: 0.55;
+    font-style: italic;
+  }
+  .py-312-lesson .py-312-legend {
+    font-size: 0.9rem;
+    color: var(--p-muted);
+    margin: -0.8rem 0 1rem;
+  }
+  .py-312-lesson .py-312-play {
+    border: 1px solid var(--p-line);
+    border-radius: 12px;
+    padding: 1rem;
+    margin: 1rem 0;
+    background: var(--p-notebg);
+  }
+  .py-312-lesson .py-312-modes label {
+    display: block;
+    margin: 0.2rem 0;
+    cursor: pointer;
+  }
+  .py-312-lesson .py-312-ctl {
+    display: grid;
+    grid-template-columns: minmax(6rem, auto) 1fr 2.2rem;
+    gap: 0.4rem 0.8rem;
+    align-items: center;
+    margin: 0.8rem 0;
+  }
+  .py-312-lesson .py-312-ctl input[type="range"] {
+    width: 100%;
+  }
+  .py-312-lesson .py-312-ctl input:disabled {
+    opacity: 0.4;
+  }
+  .py-312-lesson .py-312-call {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 0.4rem 0;
+  }
+  .py-312-lesson .py-312-result {
+    min-height: 1.6em;
+  }
+  .py-312-lesson details {
+    margin: 0.5rem 0;
+    border: 1px solid var(--p-line);
+    border-radius: 8px;
+    padding: 0.5rem 0.8rem;
+  }
+  .py-312-lesson summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--p-accent);
+  }
+
+  .py-312-lesson .py-312-alt {
+    background: #f59e0b;
+    border-color: #f59e0b;
+    color: #1a1200;
+    font-weight: 700;
+  }
+  .py-312-lesson .py-312-cap {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--p-muted);
+    margin: 0.9rem 0 -0.7rem;
+  }
+
+  .py-312-lesson .py-312-list {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 1.8rem 0 2rem;
+  }
+  .py-312-lesson .py-312-item {
+    position: relative;
+    min-width: 4rem;
+    padding: 0.55rem 0.8rem;
+    border: 2px solid var(--p-accent);
+    margin-left: -2px;
+    text-align: center;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    background: var(--p-code);
+  }
+  .py-312-lesson .py-312-item:first-child {
+    border-radius: 8px 0 0 8px;
+    margin-left: 0;
+  }
+  .py-312-lesson .py-312-item:last-child {
+    border-radius: 0 8px 8px 0;
+  }
+  .py-312-lesson .py-312-item[data-pos]::after {
+    content: attr(data-pos);
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 3px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--p-accent);
+  }
+  .py-312-lesson .py-312-item[data-neg]::before {
+    content: attr(data-neg);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-bottom: 3px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--p-err);
+  }
+  .py-312-lesson .py-312-hl {
+    background: var(--p-accent);
+    color: var(--p-on);
+  }
+  .py-312-lesson .py-312-alias {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    margin: 1rem 0;
+  }
+  .py-312-lesson .py-312-names {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .py-312-lesson .py-312-arrow {
+    font-size: 1.6rem;
+    color: var(--p-accent);
+  }
+  .py-312-lesson .py-312-use {
+    border-left: 4px solid var(--p-accent);
+    background: var(--p-notebg);
+    padding: 0.6rem 0.9rem;
+    border-radius: 0 8px 8px 0;
+    margin: 1rem 0;
+  }
+  .py-312-lesson .py-312-use p {
+    margin: 0.2rem 0;
+  }
+
+  .py-312-lesson .py-312-flow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.8rem 1.2rem;
+    margin: 1.2rem 0 1.4rem;
+  }
+  .py-312-lesson .py-312-flow .py-312-list {
+    margin: 0.4rem 0;
+  }
+  .py-312-lesson .py-312-cap {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--p-muted);
+    margin-bottom: 0.2rem;
+  }
+  .py-312-lesson .py-312-arrowbox {
+    text-align: center;
+  }
+  .py-312-lesson .py-312-skip {
+    opacity: 0.4;
+    text-decoration: line-through;
+  }
+  .py-312-lesson .py-312-empty {
+    border-style: dashed;
+    color: var(--p-muted);
+    font-style: italic;
+  }
+  .py-312-lesson .py-312-word {
+    border-left: 4px solid var(--p-accent);
+    padding: 0.1rem 0 0.1rem 0.8rem;
+    margin: 0.7rem 0;
+  }
+
+  .py-312-lesson .py-312-item[data-n]::before {
+    content: attr(data-n);
+    position: absolute;
+    top: -0.7rem;
+    right: -0.5rem;
+    width: 1.35rem;
+    height: 1.35rem;
+    border-radius: 50%;
+    background: var(--p-ink);
+    color: var(--p-bg, #fff);
+    font-size: 0.72rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .py-312-lesson .py-312-fence {
+    border-style: dashed;
+    border-color: var(--p-err);
+    color: var(--p-err);
+  }
+  .py-312-lesson .py-312-miniwrap {
+    margin: 0.2rem 0 0.6rem;
+  }
+  .py-312-lesson .py-312-miniwrap .py-312-list {
+    margin: 0.5rem 0 1.9rem;
+  }
+  .py-312-lesson .py-312-play {
+    border: 1px solid var(--p-line);
+    border-radius: 12px;
+    padding: 1rem;
+    margin: 1rem 0;
+    background: var(--p-notebg);
+  }
+  .py-312-lesson .py-312-ctl {
+    display: grid;
+    grid-template-columns: minmax(6.5rem, auto) 1fr 2.4rem;
+    gap: 0.4rem 0.8rem;
+    align-items: center;
+    margin: 0.6rem 0;
+  }
+  .py-312-lesson .py-312-ctl input[type="range"] {
+    width: 100%;
+  }
+  .py-312-lesson .py-312-ctl input:disabled {
+    opacity: 0.4;
+  }
+  .py-312-lesson .py-312-expr {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 0.6rem 0 0.2rem;
+  }
+  .py-312-lesson .py-312-result {
+    min-height: 1.6em;
+    font-weight: 700;
+  }
+  .py-312-lesson .py-312-read {
+    color: var(--p-muted);
+    font-size: 0.92rem;
+    margin: 0.2rem 0;
+  }
+  .py-312-lesson .py-312-ctl label {
+    cursor: pointer;
+  }
+
+  .py-312-lesson .py-312-compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1rem 0;
+  }
+  @media (max-width: 640px) {
+    .py-312-lesson .py-312-compare {
+      grid-template-columns: 1fr;
+    }
+  }
+  .py-312-lesson .py-312-compare pre {
+    margin: 0.3rem 0;
+  }
+  .py-312-lesson .py-312-parts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin: 1.2rem 0;
+  }
+  .py-312-lesson .py-312-bracket {
+    font-size: 2.4rem;
+    line-height: 1;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    color: var(--p-muted);
+  }
+  .py-312-lesson .py-312-part {
+    border-radius: 10px;
+    padding: 0.5rem 0.8rem;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-weight: 700;
+    border: 2px solid;
+  }
+  .py-312-lesson .py-312-part small {
+    display: block;
+    font-family: system-ui, sans-serif;
+    font-weight: 400;
+    font-size: 0.78rem;
+    margin-top: 0.2rem;
+    white-space: normal;
+    max-width: 12rem;
+  }
+  .py-312-lesson .py-312-p1 {
+    border-color: var(--p-accent);
+    background: var(--p-notebg);
+  }
+  .py-312-lesson .py-312-p2 {
+    border-color: #d97706;
+    background: rgba(245, 158, 11, 0.15);
+  }
+  .py-312-lesson .py-312-p3 {
+    border-color: var(--p-str);
+    background: rgba(34, 160, 100, 0.14);
+    border-style: dashed;
+  }
+  .py-312-lesson .py-312-play {
+    border: 1px solid var(--p-line);
+    border-radius: 12px;
+    padding: 1rem;
+    margin: 1rem 0;
+    background: var(--p-notebg);
+  }
+  .py-312-lesson .py-312-play label {
+    display: block;
+    margin: 0.4rem 0;
+    font-weight: 700;
+  }
+  .py-312-lesson .py-312-play select {
+    font: inherit;
+    margin-left: 0.5rem;
+    padding: 0.25rem 0.4rem;
+    border-radius: 6px;
+  }
+  .py-312-lesson .py-312-expr {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 0.8rem 0 0.3rem;
+    word-break: break-word;
+  }
+  .py-312-lesson .py-312-board .py-312-list {
+    margin: 0.6rem 0 1.4rem;
+  }
+  .py-312-lesson .py-312-result {
+    font-weight: 700;
+    min-height: 1.6em;
+  }
+
+  .py-312-lesson .py-312-kv {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin: 1rem 0 1.4rem;
+  }
+  .py-312-lesson .py-312-kvrow {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .py-312-lesson .py-312-key {
+    min-width: 5rem;
+    padding: 0.4rem 0.7rem;
+    border: 2px solid #d97706;
+    background: rgba(245, 158, 11, 0.15);
+    border-radius: 8px;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    text-align: center;
+  }
+  .py-312-lesson .py-312-val {
+    min-width: 5rem;
+    padding: 0.4rem 0.7rem;
+    border: 2px solid var(--p-accent);
+    background: var(--p-notebg);
+    border-radius: 8px;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    text-align: center;
+  }
+  .py-312-lesson .py-312-kvarrow {
+    color: var(--p-muted);
+    font-size: 1.2rem;
+  }
+  .py-312-lesson .py-312-two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin: 1rem 0;
+  }
+  @media (max-width: 640px) {
+    .py-312-lesson .py-312-two {
+      grid-template-columns: 1fr;
+    }
+  }
+  .py-312-lesson .py-312-lab {
+    border: 1px solid var(--p-line);
+    border-radius: 12px;
+    padding: 1rem;
+    margin: 1rem 0;
+    background: var(--p-notebg);
+  }
+  .py-312-lesson .py-312-lab label {
+    display: block;
+    margin: 0.3rem 0;
+    font-weight: 700;
+  }
+  .py-312-lesson .py-312-lab select {
+    font: inherit;
+    max-width: 100%;
+    margin-top: 0.3rem;
+    padding: 0.3rem 0.4rem;
+    border-radius: 6px;
+    display: block;
+  }
+  .py-312-lesson .py-312-lab button {
+    font: inherit;
+    font-weight: 700;
+    padding: 0.4rem 1rem;
+    margin: 0.6rem 0.5rem 0.3rem 0;
+    border-radius: 8px;
+    border: 2px solid var(--p-accent);
+    background: var(--p-accent);
+    color: var(--p-on);
+    cursor: pointer;
+  }
+  .py-312-lesson .py-312-lab button.py-312-reset {
+    background: transparent;
+    color: var(--p-accent);
+  }
+  .py-312-lesson .py-312-state {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    margin: 0.5rem 0;
+    word-break: break-word;
+  }
+  .py-312-lesson .py-312-ret {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-weight: 700;
+    margin: 0.4rem 0;
+    word-break: break-word;
+  }
+  .py-312-lesson .py-312-err {
+    color: var(--p-err);
+  }
+</style>
+<div class="py-312-lesson">
+  <h1>Dictionaries: finding things by name</h1>
+  <p class="py-312-lead">
+    Lists are great, but they have one weakness: you find things by
+    <b>position</b>. “What is item number 2?” is easy. “What is
+    <em>Ben’s</em> age?” is awkward. A <b>dictionary</b> lets you look things up
+    by a <b>name</b> (called a key) instead of a number. In this lesson you will
+    learn what dictionaries are, the problems they solve, and
+    <b>every dictionary method</b>. We won’t use <code>if</code> or loops here,
+    because those come in later lessons.
+  </p>
+  <nav class="py-312-nav">
+    <a href="#py-312-why">1. Why?</a><a href="#py-312-create">2. Creating</a
+    ><a href="#py-312-get">3. Getting values</a
+    ><a href="#py-312-add">4. Adding and changing</a
+    ><a href="#py-312-remove">5. Removing</a
+    ><a href="#py-312-check">6. Checking</a
+    ><a href="#py-312-views">7. keys, values, items</a
+    ><a href="#py-312-setdefault">8. setdefault</a
+    ><a href="#py-312-update">9. update</a
+    ><a href="#py-312-copy">10. copy and fromkeys</a
+    ><a href="#py-312-lab">11. Method lab</a
+    ><a href="#py-312-merge">12. Merging</a
+    ><a href="#py-312-nested">13. Nested</a
+    ><a href="#py-312-vs">14. List or dict?</a
+    ><a href="#py-312-cheat">15. Cheat sheet</a
+    ><a href="#py-312-mistakes">16. Mistakes</a
+    ><a href="#py-312-recap">17. Recap</a>
+  </nav>
+
+  <h2 id="py-312-why">1. What problem does a dictionary solve?</h2>
+  <p>
+    Imagine you store three visitors and their ages. With lists, you need
+    <b>two lists that line up by position</b>:
+  </p>
+  <pre class="py-312-code">
+names = ["Ana", "Ben", "Cara"]
+ages = [8, 25, 11]
+print(ages[names.index("Ben")])</pre
+  >
+  <pre class="py-312-out">25</pre>
+  <p>
+    To find Ben’s age, we first had to find Ben’s <em>position</em> in one list,
+    and then use that position in the other list. And if someone is added or
+    removed from one list but not the other, everything gets out of step. A
+    dictionary stores each name <b>together with</b> its age:
+  </p>
+  <pre class="py-312-code">
+ages = {"Ana": 8, "Ben": 25, "Cara": 11}
+print(ages["Ben"])</pre
+  >
+  <pre class="py-312-out">25</pre>
+  <div class="py-312-two">
+    <div>
+      <div class="py-312-cap">A list: find things by <b>position</b></div>
+      <div class="py-312-list">
+        <span class="py-312-item" data-pos="0">8</span
+        ><span class="py-312-item" data-pos="1">25</span
+        ><span class="py-312-item" data-pos="2">11</span>
+      </div>
+    </div>
+    <div>
+      <div class="py-312-cap">A dictionary: find things by <b>key</b></div>
+      <div class="py-312-kv">
+        <div class="py-312-kvrow">
+          <span class="py-312-key">&#x27;Ana&#x27;</span
+          ><span class="py-312-kvarrow">→</span
+          ><span class="py-312-val">8</span>
+        </div>
+        <div class="py-312-kvrow">
+          <span class="py-312-key">&#x27;Ben&#x27;</span
+          ><span class="py-312-kvarrow">→</span
+          ><span class="py-312-val">25</span>
+        </div>
+        <div class="py-312-kvrow">
+          <span class="py-312-key">&#x27;Cara&#x27;</span
+          ><span class="py-312-kvarrow">→</span
+          ><span class="py-312-val">11</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  <p class="py-312-legend">
+    A list is looked up by position (0, 1, 2…). A dictionary is looked up by
+    key.
+  </p>
+  <p>
+    A dictionary is a collection of <b>key → value</b> pairs. Think of a real
+    dictionary or a phone book: you look up a <b>word</b> (the key) and get its
+    <b>meaning</b> (the value). Dictionaries solve these problems:
+  </p>
+  <ul>
+    <li>
+      <b>No more matching lists.</b> Each key and its value stay together.
+    </li>
+    <li>
+      <b>Meaningful lookups.</b> <code>ages["Ben"]</code> says what you mean,
+      instead of <code>ages[1]</code>.
+    </li>
+    <li>
+      <b>Easy updating.</b> Adding, changing and removing a pair is one short
+      step.
+    </li>
+    <li>
+      <b>Describing one thing.</b> A person, with a name, an age and scores,
+      fits naturally in one dictionary.
+    </li>
+  </ul>
+
+  <h2 id="py-312-create">2. Creating dictionaries</h2>
+  <p>
+    Write <b>curly braces</b> <code>{ }</code>, with each pair written as
+    <code>key: value</code>, separated by commas:
+  </p>
+  <pre class="py-312-code">
+ages = {"Ana": 8, "Ben": 25, "Cara": 11}
+print(ages)
+print(len(ages))
+print(type(ages))</pre
+  >
+  <pre class="py-312-out">
+{'Ana': 8, 'Ben': 25, 'Cara': 11}
+3
+&lt;class 'dict'&gt;</pre
+  >
+  <div class="py-312-kv">
+    <div class="py-312-kvrow">
+      <span class="py-312-key">&#x27;Ana&#x27;</span
+      ><span class="py-312-kvarrow">→</span><span class="py-312-val">8</span>
+    </div>
+    <div class="py-312-kvrow">
+      <span class="py-312-key">&#x27;Ben&#x27;</span
+      ><span class="py-312-kvarrow">→</span><span class="py-312-val">25</span>
+    </div>
+    <div class="py-312-kvrow">
+      <span class="py-312-key">&#x27;Cara&#x27;</span
+      ><span class="py-312-kvarrow">→</span><span class="py-312-val">11</span>
+    </div>
+  </div>
+  <p class="py-312-legend">Keys (orange) point to values (blue).</p>
+  <p>
+    <code>len()</code> counts the <b>pairs</b>. An empty dictionary is
+    <code>{}</code>, and it’s a good starting point when you will add pairs
+    later. Values can be <b>anything</b>, even lists:
+  </p>
+  <pre class="py-312-code">
+empty = {}
+print(empty, len(empty))
+person = {"name": "Ana", "age": 8, "scores": [80, 95], "member": True}
+print(person)</pre
+  >
+  <pre class="py-312-out">
+{} 0
+{'name': 'Ana', 'age': 8, 'scores': [80, 95], 'member': True}</pre
+  >
+  <p>There are a few rules about <b>keys</b>:</p>
+  <ul>
+    <li>
+      <b>Keys must be unique.</b> If you repeat one, the <b>last</b> value wins.
+    </li>
+    <li>
+      <b>Keys must be a type that can’t change</b>: text, numbers and
+      <code>True</code>/<code>False</code> are fine. A
+      <b>list can’t be a key</b>.
+    </li>
+    <li><b>Values can repeat</b> and can be any type.</li>
+    <li>A dictionary <b>remembers the order</b> in which pairs were added.</li>
+  </ul>
+  <pre class="py-312-code">
+print({"a": 1, "a": 2})
+print({1: "one", 2: "two"})</pre
+  >
+  <pre class="py-312-out">
+{'a': 2}
+{1: 'one', 2: 'two'}</pre
+  >
+  <pre class="py-312-code">print({[1, 2]: "x"})</pre>
+  <pre class="py-312-out">TypeError: unhashable type: 'list'</pre>
+  <p>
+    There is also the <code>dict()</code> function. With it, you write keys as
+    plain words (no quotes), using <code>=</code>:
+  </p>
+  <pre class="py-312-code">print(dict(name="Ana", age=8))</pre>
+  <pre class="py-312-out">{'name': 'Ana', 'age': 8}</pre>
+
+  <h2 id="py-312-get">3. Getting values</h2>
+  <p>
+    Put the <b>key</b> in square brackets. If the key doesn’t exist, Python
+    stops with a <code>KeyError</code>:
+  </p>
+  <pre class="py-312-code">
+ages = {"Ana": 8, "Ben": 25, "Cara": 11}
+print(ages["Ben"])
+print(ages["Zed"])</pre
+  >
+  <pre class="py-312-out">
+25
+KeyError: 'Zed'</pre
+  >
+  <p>
+    Remember that a dictionary is <b>not</b> looked up by position, so
+    <code>ages[0]</code> looks for a <em>key</em> called 0, and fails:
+  </p>
+  <pre class="py-312-code">
+ages = {"Ana": 8, "Ben": 25, "Cara": 11}
+print(ages[0])</pre
+  >
+  <pre class="py-312-out">KeyError: 0</pre>
+  <p>
+    When a key might be missing, use <b><code>get()</code></b
+    >. It never crashes. It gives <code>None</code> if the key is missing, or a
+    <b>default</b> that you choose:
+  </p>
+  <pre class="py-312-code">
+ages = {"Ana": 8, "Ben": 25, "Cara": 11}
+print(ages.get("Ben"))
+print(ages.get("Zed"))
+print(ages.get("Zed", 0))</pre
+  >
+  <pre class="py-312-out">
+25
+None
+0</pre
+  >
+  <div class="py-312-use">
+    <p>
+      <b>Where you’ll use it:</b> <code>d["key"]</code> when the key must exist,
+      <code>d.get("key", default)</code> when it might not (a missing score, an
+      unknown name).
+    </p>
+  </div>
+
+  <h2 id="py-312-add">4. Adding and changing pairs</h2>
+  <p>
+    Assigning to a key does <b>two jobs with the same line</b>. If the key is
+    new, it adds the pair. If the key exists, it changes the value:
+  </p>
+  <pre class="py-312-code">
+ages = {"Ana": 8, "Ben": 25, "Cara": 11}
+ages["Dan"] = 40
+ages["Ana"] = 9
+print(ages)</pre
+  >
+  <pre class="py-312-out">{'Ana': 9, 'Ben': 25, 'Cara': 11, 'Dan': 40}</pre>
+  <p>
+    Dan was new, so he was added at the end. Ana already existed, so her age was
+    changed. Be careful with typing: a typo in a key quietly creates a
+    <b>new</b> pair instead of changing the old one.
+  </p>
+
+  <h2 id="py-312-remove">5. Removing pairs: pop, popitem, del, clear</h2>
+  <p>
+    <b><code>pop(key)</code></b> removes a pair and <b>hands back its value</b>.
+    Add a default to avoid an error when the key is missing:
+  </p>
+  <pre class="py-312-code">
+ages = {"Ana": 8, "Ben": 25, "Cara": 11}
+age = ages.pop("Ben")
+print(age)
+print(ages)
+print(ages.pop("Zed", "not here"))</pre
+  >
+  <pre class="py-312-out">
+25
+{'Ana': 8, 'Cara': 11}
+not here</pre
+  >
+  <pre class="py-312-code">
+ages = {"Ana": 8, "Ben": 25}
+ages.pop("Zed")</pre
+  >
+  <pre class="py-312-out">KeyError: 'Zed'</pre>
+  <p>
+    <b><code>popitem()</code></b> removes the <b>last pair that was added</b>,
+    and gives it back as a <b>pair</b> in parentheses. It takes no key. It fails
+    on an empty dictionary:
+  </p>
+  <pre class="py-312-code">
+ages = {"Ana": 8, "Ben": 25, "Cara": 11}
+print(ages.popitem())
+print(ages)</pre
+  >
+  <pre class="py-312-out">
+('Cara', 11)
+{'Ana': 8, 'Ben': 25}</pre
+  >
+  <pre class="py-312-code">{}.popitem()</pre>
+  <pre class="py-312-out">KeyError: 'popitem(): dictionary is empty'</pre>
+  <p>
+    <b><code>del</code></b> removes a pair and gives nothing back.
+    <b><code>clear()</code></b> empties the whole dictionary:
+  </p>
+  <pre class="py-312-code">
+ages = {"Ana": 8, "Ben": 25, "Cara": 11}
+del ages["Ana"]
+print(ages)
+ages.clear()
+print(ages)</pre
+  >
+  <pre class="py-312-out">
+{'Ben': 25, 'Cara': 11}
+{}</pre
+  >
+  <div class="py-312-wrap">
+    <table>
+      <tr>
+        <th>I want to…</th>
+        <th>Use</th>
+        <th>Gives back the value?</th>
+      </tr>
+      <tr>
+        <td>Remove a key, and keep its value</td>
+        <td><code>pop(key)</code></td>
+        <td>Yes</td>
+      </tr>
+      <tr>
+        <td>Remove a key, with no error if it’s missing</td>
+        <td><code>pop(key, default)</code></td>
+        <td>Yes (or the default)</td>
+      </tr>
+      <tr>
+        <td>Remove the most recently added pair</td>
+        <td><code>popitem()</code></td>
+        <td>Yes, as a pair</td>
+      </tr>
+      <tr>
+        <td>Remove a key and ignore its value</td>
+        <td><code>del d[key]</code></td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Empty everything</td>
+        <td><code>clear()</code></td>
+        <td>No</td>
+      </tr>
+    </table>
+  </div>
+
+  <h2 id="py-312-check">6. Checking: in and len</h2>
+  <p>
+    The word <code>in</code> asks whether something is a <b>key</b>, and answers
+    <code>True</code> or <code>False</code>. It does <b>not</b> look at the
+    values:
+  </p>
+  <pre class="py-312-code">
+ages = {"Ana": 8, "Ben": 25, "Cara": 11}
+print("Ana" in ages)
+print("Zed" in ages)
+print("Zed" not in ages)
+print(8 in ages)
+print(8 in ages.values())
+print(len(ages))</pre
+  >
+  <pre class="py-312-out">
+True
+False
+True
+False
+True
+3</pre
+  >
+  <p>
+    <code>8 in ages</code> is <code>False</code> because 8 is a value, not a
+    key. To search the values, use <code>in ages.values()</code> (next section).
+  </p>
+
+  <h2 id="py-312-views">7. keys(), values() and items()</h2>
+  <p>
+    These three methods give you the <b>keys</b>, the <b>values</b>, or both, as
+    a <b>pair</b> each:
+  </p>
+  <pre class="py-312-code">
+ages = {"Ana": 8, "Ben": 25, "Cara": 11}
+print(ages.keys())
+print(ages.values())
+print(ages.items())</pre
+  >
+  <pre class="py-312-out">
+dict_keys(['Ana', 'Ben', 'Cara'])
+dict_values([8, 25, 11])
+dict_items([('Ana', 8), ('Ben', 25), ('Cara', 11)])</pre
+  >
+  <p>
+    They don’t return plain lists, but special <b>views</b> (that’s what the
+    <code>dict_keys</code> label means). Wrap them in <code>list()</code> to get
+    an ordinary list:
+  </p>
+  <pre class="py-312-code">
+ages = {"Ana": 8, "Ben": 25, "Cara": 11}
+print(list(ages.keys()))
+print(list(ages.values()))
+print(list(ages.items()))</pre
+  >
+  <pre class="py-312-out">
+['Ana', 'Ben', 'Cara']
+[8, 25, 11]
+[('Ana', 8), ('Ben', 25), ('Cara', 11)]</pre
+  >
+  <p>
+    Each item in the last list is a <b>pair in parentheses</b>: the key and its
+    value together. (These pairs are called <i>tuples</i>. They work like lists
+    that can’t be changed, and you will meet them properly later.) Two details:
+  </p>
+  <ul>
+    <li><b>Views are live.</b> They update when the dictionary changes.</li>
+    <li>
+      <b>Views can’t be indexed.</b> <code>ages.keys()[0]</code> fails, but
+      <code>list(ages.keys())[0]</code> works.
+    </li>
+  </ul>
+  <pre class="py-312-code">
+ages = {"Ana": 8, "Ben": 25}
+keys = ages.keys()
+ages["Cara"] = 11
+print(keys)
+print(list(keys)[0])
+print(keys[0])</pre
+  >
+  <pre class="py-312-out">
+dict_keys(['Ana', 'Ben', 'Cara'])
+Ana
+TypeError: 'dict_keys' object is not subscriptable</pre
+  >
+  <p>
+    You can already do plenty with <code>values()</code> and the functions you
+    know, with no loop at all:
+  </p>
+  <pre class="py-312-code">
+scores = {"Ana": 80, "Ben": 95, "Cara": 65}
+print(sum(scores.values()))
+print(max(scores.values()))
+print(min(scores.values()))
+print(sum(scores.values()) / len(scores))
+print(sorted(scores))
+print(sorted(scores.values(), reverse=True))</pre
+  >
+  <pre class="py-312-out">
+240
+95
+65
+80.0
+['Ana', 'Ben', 'Cara']
+[95, 80, 65]</pre
+  >
+  <p>
+    <code>sorted(scores)</code> sorts the <b>keys</b>. In a later lesson, loops
+    will let you walk through the keys, values and items one by one.
+  </p>
+
+  <h2 id="py-312-setdefault">8. setdefault(): get it, or add it</h2>
+  <p>
+    <code>setdefault(key, default)</code> gives back the value of
+    <code>key</code>. If the key is <b>missing</b>, it <b>adds</b> it with the
+    default first:
+  </p>
+  <pre class="py-312-code">
+stock = {"apples": 5}
+print(stock.setdefault("apples", 0))
+print(stock.setdefault("pears", 0))
+print(stock)</pre
+  >
+  <pre class="py-312-out">
+5
+0
+{'apples': 5, 'pears': 0}</pre
+  >
+  <p>
+    The existing key kept its value. The missing key was added. Compare with
+    <code>get()</code>, which gives the same answers but never adds anything.
+  </p>
+  <div class="py-312-use">
+    <p>
+      <b>Where you’ll use it:</b> making sure a key exists before you use it,
+      like giving every new visitor a starting score of 0.
+    </p>
+  </div>
+
+  <h2 id="py-312-update">9. update(): add or change several pairs</h2>
+  <p>
+    <code>update()</code> takes another dictionary and <b>adds its pairs</b>. If
+    a key already exists, its value is <b>replaced</b>. It returns
+    <code>None</code>:
+  </p>
+  <pre class="py-312-code">
+ages = {"Ana": 8, "Ben": 25}
+ages.update({"Dan": 40, "Ana": 9})
+print(ages)
+ages.update(Eve=22)
+print(ages)</pre
+  >
+  <pre class="py-312-out">
+{'Ana': 9, 'Ben': 25, 'Dan': 40}
+{'Ana': 9, 'Ben': 25, 'Dan': 40, 'Eve': 22}</pre
+  >
+
+  <h2 id="py-312-copy">10. copy() and fromkeys()</h2>
+  <p>
+    Just like lists, <code>b = a</code> doesn’t copy a dictionary. It gives it a
+    second name. <code>copy()</code> makes an independent copy:
+  </p>
+  <pre class="py-312-code">
+a = {"x": 1}
+b = a
+b["y"] = 2
+print(a)
+c = a.copy()
+c["z"] = 3
+print(a)
+print(c)</pre
+  >
+  <pre class="py-312-out">
+{'x': 1, 'y': 2}
+{'x': 1, 'y': 2}
+{'x': 1, 'y': 2, 'z': 3}</pre
+  >
+  <p>
+    And <code>copy()</code> is a <b>shallow</b> copy. A list stored
+    <em>inside</em> is still shared:
+  </p>
+  <pre class="py-312-code">
+d = {"scores": [1, 2]}
+e = d.copy()
+e["scores"].append(3)
+print(d)</pre
+  >
+  <pre class="py-312-out">{'scores': [1, 2, 3]}</pre>
+  <p>
+    <code>dict.fromkeys(keys, value)</code> builds a dictionary where
+    <b>every key gets the same starting value</b>. Without a value, it uses
+    <code>None</code>:
+  </p>
+  <pre class="py-312-code">
+print(dict.fromkeys(["a", "b", "c"], 0))
+print(dict.fromkeys(["a", "b"]))</pre
+  >
+  <pre class="py-312-out">
+{'a': 0, 'b': 0, 'c': 0}
+{'a': None, 'b': None}</pre
+  >
+  <p>
+    One trap: if the value is a list, <b>all the keys share the same list</b>:
+  </p>
+  <pre class="py-312-code">
+x = dict.fromkeys(["a", "b"], [])
+x["a"].append(1)
+print(x)</pre
+  >
+  <pre class="py-312-out">{'a': [1], 'b': [1]}</pre>
+  <div class="py-312-use">
+    <p>
+      <b>Where you’ll use it:</b> <code>copy()</code> before experimenting;
+      <code>fromkeys(names, 0)</code> to start everyone on a score of 0.
+    </p>
+  </div>
+
+  <h2 id="py-312-lab">11. Method lab: try them all</h2>
+  <p>
+    Pick a method, press <b>Run</b>, and see <b>what it returns</b> and
+    <b>what the dictionary looks like afterwards</b>. The changes carry over, so
+    you can run several in a row. Press <b>Reset</b> to start again:
+  </p>
+  <div class="py-312-lab">
+    <div class="py-312-cap">Start: {'Ana': 80, 'Ben': 95}</div>
+    <label for="py-312-op">Choose an operation:</label>
+    <select id="py-312-op" class="py-312-op"></select>
+    <button type="button" class="py-312-run">Run</button
+    ><button type="button" class="py-312-reset">Reset</button>
+    <div class="py-312-ret" aria-live="polite"></div>
+    <div class="py-312-state"></div>
+  </div>
+  <p>
+    Things to try: run <code>d.pop("Ben")</code> twice and see what happens the
+    second time. Compare <code>d.get("Zed")</code> with
+    <code>d.setdefault("Zed", 0)</code>, and check the dictionary after each.
+    Run <code>d.popitem()</code> a few times until the dictionary is empty.
+  </p>
+
+  <h2 id="py-312-merge">12. Merging with |</h2>
+  <p>
+    Since Python 3.9, the <code>|</code> sign merges two dictionaries into a
+    <b>new</b> one. When a key is in both, the <b>right-hand</b> one wins. The
+    <code>|=</code> version works like <code>update()</code>:
+  </p>
+  <pre class="py-312-code">
+d1 = {"a": 1, "b": 2}
+d2 = {"b": 20, "c": 3}
+print(d1 | d2)
+print(d1)
+d1 |= d2
+print(d1)</pre
+  >
+  <pre class="py-312-out">
+{'a': 1, 'b': 20, 'c': 3}
+{'a': 1, 'b': 2}
+{'a': 1, 'b': 20, 'c': 3}</pre
+  >
+
+  <h2 id="py-312-nested">
+    13. Dictionaries with lists and dictionaries inside
+  </h2>
+  <p>
+    Values can be lists or even other dictionaries, so one dictionary can
+    describe a whole person. Use one pair of brackets per level, and everything
+    you know about lists still works on the list inside:
+  </p>
+  <pre class="py-312-code">
+person = {"name": "Ana", "scores": [80, 95], "address": {"city": "Paris", "zip": "75001"}}
+print(person["scores"][0])
+print(person["address"]["city"])
+person["scores"].append(70)
+print(person["scores"])
+person["address"]["city"] = "Rome"
+print(person["address"])</pre
+  >
+  <pre class="py-312-out">
+80
+Paris
+[80, 95, 70]
+{'city': 'Rome', 'zip': '75001'}</pre
+  >
+
+  <h2 id="py-312-vs">14. List or dictionary?</h2>
+  <div class="py-312-wrap">
+    <table>
+      <tr>
+        <th></th>
+        <th>List</th>
+        <th>Dictionary</th>
+      </tr>
+      <tr>
+        <td>Written with</td>
+        <td><code>[ ]</code></td>
+        <td><code>{ }</code> with <code>key: value</code></td>
+      </tr>
+      <tr>
+        <td>Find things by</td>
+        <td>Position (0, 1, 2…)</td>
+        <td>Key (a name, an id…)</td>
+      </tr>
+      <tr>
+        <td>Slicing</td>
+        <td>Yes</td>
+        <td>No</td>
+      </tr>
+      <tr>
+        <td>Duplicates</td>
+        <td>Values can repeat</td>
+        <td>Keys are unique, values can repeat</td>
+      </tr>
+      <tr>
+        <td>Best for</td>
+        <td>A sequence of similar things</td>
+        <td>Facts about things, lookups by name</td>
+      </tr>
+    </table>
+  </div>
+
+  <h2 id="py-312-cheat">15. The method cheat sheet</h2>
+  <div class="py-312-wrap">
+    <table>
+      <tr>
+        <th>Call (on <code>d = {"Ana": 80, "Ben": 95}</code>)</th>
+        <th>What it does</th>
+        <th>Returns</th>
+      </tr>
+      <tr>
+        <td><code>d[&quot;Ben&quot;]</code></td>
+        <td>Get a value (KeyError if missing)</td>
+        <td><code>95</code></td>
+      </tr>
+      <tr>
+        <td><code>d.get(&quot;Ben&quot;)</code></td>
+        <td>Get a value, or None if missing</td>
+        <td><code>95</code></td>
+      </tr>
+      <tr>
+        <td><code>d.get(&quot;Zed&quot;, 0)</code></td>
+        <td>Get a value, or your default</td>
+        <td><code>0</code></td>
+      </tr>
+      <tr>
+        <td><code>d.pop(&quot;Ben&quot;)</code></td>
+        <td>Remove a key and return its value</td>
+        <td><code>95</code></td>
+      </tr>
+      <tr>
+        <td><code>d.pop(&quot;Zed&quot;, None)</code></td>
+        <td>Same, but no error if missing</td>
+        <td><code>None</code></td>
+      </tr>
+      <tr>
+        <td><code>d.popitem()</code></td>
+        <td>Remove and return the last pair</td>
+        <td><code>(&#x27;Ben&#x27;, 95)</code></td>
+      </tr>
+      <tr>
+        <td><code>d.setdefault(&quot;Zed&quot;, 0)</code></td>
+        <td>Get the value, adding the key if missing</td>
+        <td><code>0</code></td>
+      </tr>
+      <tr>
+        <td><code>d.update({&quot;Cy&quot;: 70})</code></td>
+        <td>Add or change several pairs (returns None)</td>
+        <td><code>None</code></td>
+      </tr>
+      <tr>
+        <td><code>d.copy()</code></td>
+        <td>Make an independent copy</td>
+        <td><code>{&#x27;Ana&#x27;: 80, &#x27;Ben&#x27;: 95}</code></td>
+      </tr>
+      <tr>
+        <td><code>d.keys()</code></td>
+        <td>A view of all the keys</td>
+        <td><code>dict_keys([&#x27;Ana&#x27;, &#x27;Ben&#x27;])</code></td>
+      </tr>
+      <tr>
+        <td><code>d.values()</code></td>
+        <td>A view of all the values</td>
+        <td><code>dict_values([80, 95])</code></td>
+      </tr>
+      <tr>
+        <td><code>d.items()</code></td>
+        <td>A view of all the (key, value) pairs</td>
+        <td>
+          <code
+            >dict_items([(&#x27;Ana&#x27;, 80), (&#x27;Ben&#x27;, 95)])</code
+          >
+        </td>
+      </tr>
+      <tr>
+        <td><code>&quot;Ana&quot; in d</code></td>
+        <td>Is this a key?</td>
+        <td><code>True</code></td>
+      </tr>
+      <tr>
+        <td><code>len(d)</code></td>
+        <td>How many pairs?</td>
+        <td><code>2</code></td>
+      </tr>
+    </table>
+  </div>
+  <div class="py-312-wrap">
+    <table>
+      <tr>
+        <th>Method</th>
+        <th>Changes the dictionary?</th>
+        <th>Returns</th>
+      </tr>
+      <tr>
+        <td>
+          <code>get</code>, <code>keys</code>, <code>values</code>,
+          <code>items</code>, <code>copy</code>
+        </td>
+        <td>No</td>
+        <td>A value, a view, or a new dictionary</td>
+      </tr>
+      <tr>
+        <td><code>pop</code>, <code>popitem</code></td>
+        <td>Yes</td>
+        <td>The removed value (or pair)</td>
+      </tr>
+      <tr>
+        <td><code>setdefault</code></td>
+        <td>Only if the key was missing</td>
+        <td>The value</td>
+      </tr>
+      <tr>
+        <td><code>update</code>, <code>clear</code></td>
+        <td>Yes</td>
+        <td><code>None</code></td>
+      </tr>
+      <tr>
+        <td><code>dict.fromkeys</code></td>
+        <td>(builds a new one)</td>
+        <td>A new dictionary</td>
+      </tr>
+    </table>
+  </div>
+
+  <h2 id="py-312-mistakes">16. Common mistakes</h2>
+  <div class="py-312-wrap">
+    <table>
+      <tr>
+        <th>Mistake</th>
+        <th>What happens</th>
+        <th>Fix</th>
+      </tr>
+      <tr>
+        <td><code>d["missing"]</code></td>
+        <td><code>KeyError</code></td>
+        <td>Use <code>d.get("missing", default)</code></td>
+      </tr>
+      <tr>
+        <td><code>d[0]</code> to get the first pair</td>
+        <td><code>KeyError</code>, since 0 is treated as a key</td>
+        <td>Use <code>list(d.items())[0]</code></td>
+      </tr>
+      <tr>
+        <td>Writing a text key without quotes</td>
+        <td><code>NameError</code>. Python thinks it’s a variable</td>
+        <td><code>d["Ben"]</code></td>
+      </tr>
+      <tr>
+        <td>A list as a key</td>
+        <td><code>TypeError: unhashable type</code></td>
+        <td>Use text, a number…</td>
+      </tr>
+      <tr>
+        <td><code>8 in d</code> to search the values</td>
+        <td><code>in</code> only checks keys</td>
+        <td><code>8 in d.values()</code></td>
+      </tr>
+      <tr>
+        <td>A typo when assigning</td>
+        <td>A new key is silently added</td>
+        <td>Check the spelling</td>
+      </tr>
+      <tr>
+        <td><code>d.keys()[0]</code></td>
+        <td><code>TypeError</code>. Views can’t be indexed</td>
+        <td><code>list(d.keys())[0]</code></td>
+      </tr>
+      <tr>
+        <td><code>b = a</code> to copy</td>
+        <td>One dictionary, two names</td>
+        <td><code>a.copy()</code></td>
+      </tr>
+      <tr>
+        <td><code>pop(key)</code> for a missing key</td>
+        <td><code>KeyError</code></td>
+        <td><code>pop(key, default)</code></td>
+      </tr>
+      <tr>
+        <td>Repeating a key when creating</td>
+        <td>Only the last value is kept</td>
+        <td>Keep keys unique</td>
+      </tr>
+    </table>
+  </div>
+
+  <h2 id="py-312-recap">17. Recap</h2>
+  <div class="py-312-wrap">
+    <table>
+      <tr>
+        <th>I want to…</th>
+        <th>Use</th>
+      </tr>
+      <tr>
+        <td>Store facts by name</td>
+        <td><code>{"key": value}</code></td>
+      </tr>
+      <tr>
+        <td>Get a value</td>
+        <td><code>d[key]</code> or <code>d.get(key, default)</code></td>
+      </tr>
+      <tr>
+        <td>Add or change a pair</td>
+        <td><code>d[key] = value</code> or <code>d.update(...)</code></td>
+      </tr>
+      <tr>
+        <td>Remove</td>
+        <td>
+          <code>pop</code>, <code>popitem</code>, <code>del</code>,
+          <code>clear</code>
+        </td>
+      </tr>
+      <tr>
+        <td>Check a key / count the pairs</td>
+        <td><code>key in d</code> / <code>len(d)</code></td>
+      </tr>
+      <tr>
+        <td>See everything</td>
+        <td>
+          <code>keys()</code>, <code>values()</code>, <code>items()</code> (wrap
+          in <code>list()</code>)
+        </td>
+      </tr>
+      <tr>
+        <td>Make sure a key exists</td>
+        <td><code>setdefault(key, default)</code></td>
+      </tr>
+      <tr>
+        <td>Copy, or start everyone at the same value</td>
+        <td><code>copy()</code>, <code>dict.fromkeys(keys, value)</code></td>
+      </tr>
+    </table>
+  </div>
+  <div class="py-312-good">
+    <p>
+      <b>Remember:</b> a dictionary finds things by <b>key</b>, not by position.
+      A missing key with <code>[ ]</code> is a <code>KeyError</code>,
+      <code>get()</code> is the safe way, and <code>b = a</code> never makes a
+      copy. Coming next: <code>if</code> and loops will let you check and walk
+      through every pair.
+    </p>
+  </div>
+</div>
+<script>
+  (function () {
+    var re =
+      /(#.*$)|(f?"[^"\n]*"|f?'[^'\n]*')|\b(print|input|int|str|range|len|list|max|min|sum|sorted|type|enumerate|slice|dict)\b|\b(if|elif|else|and|or|not|True|False|None|match|case|as|for|in|break|continue|del)\b/gm;
+    document
+      .querySelectorAll(".py-312-lesson pre.py-312-code")
+      .forEach(function (el) {
+        var t = el.textContent
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+        el.innerHTML = t.replace(re, function (m, c, s, b, k) {
+          return c
+            ? '<span class="py-312-c">' + c + "</span>"
+            : s
+              ? '<span class="py-312-s">' + s + "</span>"
+              : b
+                ? '<span class="py-312-b">' + b + "</span>"
+                : '<span class="py-312-k">' + k + "</span>";
+        });
+      });
+  })();
+</script>
+<script>
+  (function () {
+    var root = document.querySelector(".py-312-lab");
+    if (!root || root.getAttribute("data-ready")) return;
+    root.setAttribute("data-ready", "1");
+    var q = function (s) {
+      return root.querySelector(s);
+    };
+    function rp(v) {
+      if (v === null) return "None";
+      if (typeof v === "string") return "'" + v + "'";
+      if (Array.isArray(v))
+        return "(" + v.map(rp).join(", ") + (v.length === 1 ? "," : "") + ")";
+      return String(v);
+    }
+    function dr(st) {
+      return (
+        "{" +
+        st
+          .map(function (p) {
+            return rp(p[0]) + ": " + rp(p[1]);
+          })
+          .join(", ") +
+        "}"
+      );
+    }
+    function find(st, k) {
+      for (var i = 0; i < st.length; i++) if (st[i][0] === k) return i;
+      return -1;
+    }
+    function put(st, k, v) {
+      var i = find(st, k);
+      if (i >= 0) st[i][1] = v;
+      else st.push([k, v]);
+    }
+    var ops = [
+      {
+        l: 'd["Ben"]',
+        f: function (s) {
+          var i = find(s, "Ben");
+          if (i < 0) throw "KeyError: 'Ben'";
+          return rp(s[i][1]);
+        },
+      },
+      {
+        l: 'd["Zed"]',
+        f: function (s) {
+          var i = find(s, "Zed");
+          if (i < 0) throw "KeyError: 'Zed'";
+          return rp(s[i][1]);
+        },
+      },
+      {
+        l: 'd.get("Ben")',
+        f: function (s) {
+          var i = find(s, "Ben");
+          return i < 0 ? "None" : rp(s[i][1]);
+        },
+      },
+      {
+        l: 'd.get("Zed")',
+        f: function (s) {
+          var i = find(s, "Zed");
+          return i < 0 ? "None" : rp(s[i][1]);
+        },
+      },
+      {
+        l: 'd.get("Zed", 0)',
+        f: function (s) {
+          var i = find(s, "Zed");
+          return i < 0 ? "0" : rp(s[i][1]);
+        },
+      },
+      {
+        l: 'd["Cy"] = 70',
+        f: function (s) {
+          put(s, "Cy", 70);
+          return "(a statement: it returns nothing)";
+        },
+      },
+      {
+        l: 'd["Ana"] = 99',
+        f: function (s) {
+          put(s, "Ana", 99);
+          return "(a statement: it returns nothing)";
+        },
+      },
+      {
+        l: 'd.update({"Cy": 70, "Ana": 99})',
+        f: function (s) {
+          put(s, "Cy", 70);
+          put(s, "Ana", 99);
+          return "None";
+        },
+      },
+      {
+        l: 'd.pop("Ben")',
+        f: function (s) {
+          var i = find(s, "Ben");
+          if (i < 0) throw "KeyError: 'Ben'";
+          var v = s[i][1];
+          s.splice(i, 1);
+          return rp(v);
+        },
+      },
+      {
+        l: 'd.pop("Zed", None)',
+        f: function (s) {
+          var i = find(s, "Zed");
+          if (i < 0) return "None";
+          var v = s[i][1];
+          s.splice(i, 1);
+          return rp(v);
+        },
+      },
+      {
+        l: "d.popitem()",
+        f: function (s) {
+          if (!s.length) throw "KeyError: 'popitem(): dictionary is empty'";
+          var p = s.pop();
+          return rp([p[0], p[1]]);
+        },
+      },
+      {
+        l: 'd.setdefault("Zed", 0)',
+        f: function (s) {
+          var i = find(s, "Zed");
+          if (i < 0) {
+            s.push(["Zed", 0]);
+            return "0";
+          }
+          return rp(s[i][1]);
+        },
+      },
+      {
+        l: 'd.setdefault("Ana", 0)',
+        f: function (s) {
+          var i = find(s, "Ana");
+          if (i < 0) {
+            s.push(["Ana", 0]);
+            return "0";
+          }
+          return rp(s[i][1]);
+        },
+      },
+      {
+        l: "d.keys()",
+        f: function (s) {
+          return (
+            "dict_keys([" +
+            s
+              .map(function (p) {
+                return rp(p[0]);
+              })
+              .join(", ") +
+            "])"
+          );
+        },
+      },
+      {
+        l: "d.values()",
+        f: function (s) {
+          return (
+            "dict_values([" +
+            s
+              .map(function (p) {
+                return rp(p[1]);
+              })
+              .join(", ") +
+            "])"
+          );
+        },
+      },
+      {
+        l: "d.items()",
+        f: function (s) {
+          return (
+            "dict_items([" +
+            s
+              .map(function (p) {
+                return rp([p[0], p[1]]);
+              })
+              .join(", ") +
+            "])"
+          );
+        },
+      },
+      {
+        l: "d.copy()",
+        f: function (s) {
+          return dr(s);
+        },
+      },
+      {
+        l: 'del d["Ana"]',
+        f: function (s) {
+          var i = find(s, "Ana");
+          if (i < 0) throw "KeyError: 'Ana'";
+          s.splice(i, 1);
+          return "(a statement: it returns nothing)";
+        },
+      },
+      {
+        l: "d.clear()",
+        f: function (s) {
+          s.length = 0;
+          return "None";
+        },
+      },
+      {
+        l: '"Ana" in d',
+        f: function (s) {
+          return find(s, "Ana") >= 0 ? "True" : "False";
+        },
+      },
+      {
+        l: "80 in d",
+        f: function (s) {
+          return "False";
+        },
+      },
+      {
+        l: "80 in d.values()",
+        f: function (s) {
+          return s.some(function (p) {
+            return p[1] === 80;
+          })
+            ? "True"
+            : "False";
+        },
+      },
+      {
+        l: "len(d)",
+        f: function (s) {
+          return String(s.length);
+        },
+      },
+      {
+        l: "sum(d.values())",
+        f: function (s) {
+          return String(
+            s.reduce(function (a, p) {
+              return a + p[1];
+            }, 0),
+          );
+        },
+      },
+    ];
+    var sel = q(".py-312-op"),
+      st;
+    ops.forEach(function (o, i) {
+      var op = document.createElement ? document.createElement("option") : null;
+      if (op) {
+        op.value = String(i);
+        op.textContent = o.l;
+        sel.appendChild(op);
+      }
+    });
+    function reset() {
+      st = [
+        ["Ana", 80],
+        ["Ben", 95],
+      ];
+      q(".py-312-ret").textContent = "Press Run to try the chosen operation.";
+      q(".py-312-ret").className = "py-312-ret";
+      q(".py-312-state").textContent = "d = " + dr(st);
+    }
+    function run() {
+      var o = ops[+sel.value],
+        r;
+      try {
+        r = o.f(st);
+        q(".py-312-ret").className = "py-312-ret";
+        q(".py-312-ret").textContent = o.l + "   returns   " + r;
+      } catch (e) {
+        q(".py-312-ret").className = "py-312-ret py-312-err";
+        q(".py-312-ret").textContent = o.l + "   fails with   " + e;
+      }
+      q(".py-312-state").textContent = "d is now " + dr(st);
+    }
+    q(".py-312-run").addEventListener("click", run);
+    q(".py-312-reset").addEventListener("click", reset);
+    reset();
+  })();
+</script>

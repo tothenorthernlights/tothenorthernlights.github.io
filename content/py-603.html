@@ -1,0 +1,961 @@
+<style>
+  .py-312-practice-container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 1rem 0 4rem;
+    font-family:
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      sans-serif;
+    color: #e2e8f0;
+  }
+  .py-312-practice-header {
+    background: linear-gradient(
+      135deg,
+      rgba(56, 189, 248, 0.12),
+      rgba(16, 185, 129, 0.08)
+    );
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 16px;
+    padding: 1.75rem 2rem;
+    margin-bottom: 2.25rem;
+  }
+  .py-312-practice-header h1 {
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: #f8fafc;
+    margin: 0 0 0.75rem 0;
+    letter-spacing: -0.02em;
+  }
+  .py-312-practice-rule {
+    background: rgba(245, 158, 11, 0.12);
+    border-left: 4px solid #f59e0b;
+    padding: 0.85rem 1.15rem;
+    border-radius: 0 10px 10px 0;
+    font-size: 1.05rem;
+    color: #fef3c7;
+    margin: 0;
+  }
+  .py-312-practice-rule code {
+    background: rgba(0, 0, 0, 0.35);
+    padding: 0.15rem 0.45rem;
+    border-radius: 6px;
+    color: #fcd34d;
+    font-weight: 600;
+  }
+  .py-312-question-card {
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    border-left: 5px solid #38bdf8;
+    border-radius: 14px;
+    padding: 1.75rem 2rem;
+    margin-bottom: 1.75rem;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+    transition:
+      transform 0.18s ease,
+      border-color 0.18s ease,
+      box-shadow 0.18s ease;
+  }
+  .py-312-question-card:hover {
+    border-color: #334155;
+    border-left-color: #7dd3fc;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px -5px rgba(0, 0, 0, 0.55);
+  }
+  .py-312-q-top {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 0.9rem;
+  }
+  .py-312-q-badge {
+    background: rgba(56, 189, 248, 0.16);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    font-size: 0.85rem;
+    font-weight: 800;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .py-312-q-topic {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #94a3b8;
+  }
+  .py-312-q-prompt {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.6;
+    color: #f8fafc;
+    margin: 0 0 1.15rem 0;
+  }
+  .py-312-q-prompt code {
+    background: #1e293b;
+    color: #7dd3fc;
+    padding: 0.2rem 0.5rem;
+    border-radius: 6px;
+    font-size: 1.1rem;
+    border: 1px solid #334155;
+  }
+  .py-312-prompt-code {
+    background: #020617;
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+    padding: 0.9rem 1.1rem;
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: #f8fafc;
+    overflow-x: auto;
+    margin: 0.85rem 0 0 0;
+  }
+  .py-312-expected-box {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    background: #020617;
+    border: 1px dashed #334155;
+    border-radius: 10px;
+    padding: 0.85rem 1.15rem;
+    margin-bottom: 1.35rem;
+  }
+  .py-312-expected-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #64748b;
+  }
+  .py-312-expected-output {
+    font-family:
+      ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #34d399;
+    background: rgba(16, 185, 129, 0.1);
+    padding: 0.25rem 0.65rem;
+    border-radius: 6px;
+  }
+  .py-312-help-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  details.py-312-clue-box,
+  details.py-312-answer-box {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #1e293b;
+    background: rgba(15, 23, 42, 0.6);
+  }
+  details.py-312-clue-box summary,
+  details.py-312-answer-box summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.8rem 1.1rem;
+    font-size: 0.98rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+    transition: background 0.15s ease;
+  }
+  details.py-312-clue-box summary::-webkit-details-marker,
+  details.py-312-answer-box summary::-webkit-details-marker {
+    display: none;
+  }
+  details.py-312-clue-box summary {
+    color: #fbbf24;
+    background: rgba(245, 158, 11, 0.08);
+  }
+  details.py-312-clue-box summary:hover {
+    background: rgba(245, 158, 11, 0.15);
+  }
+  details.py-312-answer-box summary {
+    color: #34d399;
+    background: rgba(16, 185, 129, 0.08);
+  }
+  details.py-312-answer-box summary:hover {
+    background: rgba(16, 185, 129, 0.15);
+  }
+  details.py-312-clue-box summary::after,
+  details.py-312-answer-box summary::after {
+    content: "Click to reveal";
+    font-size: 0.8rem;
+    font-weight: 500;
+    opacity: 0.75;
+  }
+  details.py-312-clue-box[open] summary::after,
+  details.py-312-answer-box[open] summary::after {
+    content: "Hide";
+  }
+  .py-312-drawer-content {
+    padding: 1.1rem 1.25rem;
+    border-top: 1px solid #1e293b;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #cbd5e1;
+    background: #090d16;
+  }
+  .py-312-drawer-content pre {
+    background: #020617;
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+    padding: 0.9rem 1.1rem;
+    font-size: 1.05rem;
+    color: #f8fafc;
+    overflow-x: auto;
+    margin: 0 0 0.85rem 0;
+  }
+  .py-312-drawer-content code {
+    background: #1e293b;
+    color: #e2e8f0;
+    padding: 0.15rem 0.4rem;
+    border-radius: 5px;
+    font-size: 0.95rem;
+  }
+  .py-312-lesson-ref {
+    display: inline-block;
+    margin-top: 0.35rem;
+    font-size: 0.9rem;
+    color: #93c5fd;
+    background: rgba(59, 130, 246, 0.12);
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    padding: 0.3rem 0.7rem;
+    border-radius: 6px;
+  }
+</style>
+<main class="py-312-practice-container">
+  <header class="py-312-practice-header">
+    <h1>Practice: Dictionaries</h1>
+    <p class="py-312-practice-rule">
+      <span
+        ><strong>Rule:</strong> Use only dictionaries, their methods,
+        <code>len()</code>, <code>sum()</code>, <code>max()</code>,
+        <code>min()</code>, <code>sorted()</code>, <code>list()</code>,
+        <code>in</code> and <code>print()</code>. No loops, no
+        <code>if / else</code> and no <code>input()</code>. You
+        <strong>MUST</strong> print <strong>EXACTLY</strong> what each question
+        asks for. Ask yourself first: do I need a <strong>key</strong>, a
+        <strong>value</strong>, or both?</span
+      >
+    </p>
+  </header>
+
+  <!-- Q1 -->
+  <article class="py-312-question-card">
+    <div class="py-312-q-top">
+      <span class="py-312-q-badge">Question 01</span
+      ><span class="py-312-q-topic">Your first dictionary</span>
+    </div>
+    <p class="py-312-q-prompt">
+      Create <code>ages = {"Ana": 8, "Ben": 25, "Cara": 11}</code>. On the first
+      line, print <strong>Ben’s age</strong>. On the second line, print
+      <strong>how many pairs</strong> the dictionary holds.
+    </p>
+    <div class="py-312-expected-box">
+      <span class="py-312-expected-label">Expected Output</span
+      ><span class="py-312-expected-output">25<br />3</span>
+    </div>
+    <div class="py-312-help-actions">
+      <details class="py-312-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-312-drawer-content">
+          Put the <strong>key</strong> in square brackets to get its value. A
+          function you already know counts the pairs.
+        </div>
+      </details>
+      <details class="py-312-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-312-drawer-content">
+          <pre>
+ages = {"Ana": 8, "Ben": 25, "Cara": 11}
+print(ages["Ben"])
+print(len(ages))</pre
+          >
+          <p>
+            <code>ages["Ben"]</code> looks up the key and gives its value.
+            <code>len(ages)</code> counts the pairs, not the values’ digits.
+          </p>
+          <span class="py-312-lesson-ref"
+            >📖 Review in lesson: Section 2 (Creating dictionaries) &amp;
+            Section 3 (Getting values)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q2 -->
+  <article class="py-312-question-card">
+    <div class="py-312-q-top">
+      <span class="py-312-q-badge">Question 02</span
+      ><span class="py-312-q-topic">A safe lookup</span>
+    </div>
+    <p class="py-312-q-prompt">
+      Using the same <code>ages</code> dictionary, print Ana’s age on the first
+      line. On the second line, print the age of <code>"Zed"</code>, who is
+      <strong>not</strong> in the dictionary, but show <code>0</code> instead of
+      crashing.
+    </p>
+    <div class="py-312-expected-box">
+      <span class="py-312-expected-label">Expected Output</span
+      ><span class="py-312-expected-output">8<br />0</span>
+    </div>
+    <div class="py-312-help-actions">
+      <details class="py-312-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-312-drawer-content">
+          Square brackets crash on a missing key. Which method lets you give a
+          <strong>default</strong> value instead?
+        </div>
+      </details>
+      <details class="py-312-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-312-drawer-content">
+          <pre>
+ages = {"Ana": 8, "Ben": 25, "Cara": 11}
+print(ages.get("Ana"))
+print(ages.get("Zed", 0))</pre
+          >
+          <p>
+            <code>get()</code> never crashes. Its second value is used when the
+            key is missing.
+          </p>
+          <span class="py-312-lesson-ref"
+            >📖 Review in lesson: Section 3 (Getting values)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q3 -->
+  <article class="py-312-question-card">
+    <div class="py-312-q-top">
+      <span class="py-312-q-badge">Question 03</span
+      ><span class="py-312-q-topic">Add and change</span>
+    </div>
+    <p class="py-312-q-prompt">
+      Create <code>ages = {"Ana": 8, "Ben": 25}</code>. Add
+      <code>"Cara"</code> with the age <code>11</code>, and change Ana’s age to
+      <code>9</code>. Print the dictionary.
+    </p>
+    <div class="py-312-expected-box">
+      <span class="py-312-expected-label">Expected Output</span
+      ><span class="py-312-expected-output"
+        >{'Ana': 9, 'Ben': 25, 'Cara': 11}</span
+      >
+    </div>
+    <div class="py-312-help-actions">
+      <details class="py-312-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-312-drawer-content">
+          The same kind of line does both jobs: assigning to a
+          <strong>new</strong> key adds a pair, and assigning to an
+          <strong>existing</strong> key changes it.
+        </div>
+      </details>
+      <details class="py-312-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-312-drawer-content">
+          <pre>
+ages = {"Ana": 8, "Ben": 25}
+ages["Cara"] = 11
+ages["Ana"] = 9
+print(ages)</pre
+          >
+          <p>
+            Cara was new, so a pair was added at the end. Ana already existed,
+            so her value was replaced.
+          </p>
+          <span class="py-312-lesson-ref"
+            >📖 Review in lesson: Section 4 (Adding and changing pairs)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q4 -->
+  <article class="py-312-question-card">
+    <div class="py-312-q-top">
+      <span class="py-312-q-badge">Question 04</span
+      ><span class="py-312-q-topic">Keys and values</span>
+    </div>
+    <p class="py-312-q-prompt">
+      Using the same three-person <code>ages</code> dictionary, print three
+      lines: whether <code>"Ben"</code> is a <strong>key</strong>, whether
+      <code>25</code> is a <strong>key</strong>, and whether <code>25</code> is
+      one of the <strong>values</strong>.
+    </p>
+    <div class="py-312-expected-box">
+      <span class="py-312-expected-label">Expected Output</span
+      ><span class="py-312-expected-output">True<br />False<br />True</span>
+    </div>
+    <div class="py-312-help-actions">
+      <details class="py-312-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-312-drawer-content">
+          The word <code>in</code> only checks <strong>keys</strong>. To search
+          the values, check against <code>ages.values()</code>.
+        </div>
+      </details>
+      <details class="py-312-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-312-drawer-content">
+          <pre>
+ages = {"Ana": 8, "Ben": 25, "Cara": 11}
+print("Ben" in ages)
+print(25 in ages)
+print(25 in ages.values())</pre
+          >
+          <p>
+            25 is a value, not a key, so <code>25 in ages</code> is
+            <code>False</code>. Searching <code>ages.values()</code> finds it.
+          </p>
+          <span class="py-312-lesson-ref"
+            >📖 Review in lesson: Section 6 (Checking: in and len)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q5 -->
+  <article class="py-312-question-card">
+    <div class="py-312-q-top">
+      <span class="py-312-q-badge">Question 05</span
+      ><span class="py-312-q-topic">Remove a pair</span>
+    </div>
+    <p class="py-312-q-prompt">
+      Using the same three-person <code>ages</code> dictionary,
+      <strong>remove Ben</strong> and print the age that was removed on the
+      first line. On the second line, print what is left in the dictionary.
+    </p>
+    <div class="py-312-expected-box">
+      <span class="py-312-expected-label">Expected Output</span
+      ><span class="py-312-expected-output"
+        >25<br />{'Ana': 8, 'Cara': 11}</span
+      >
+    </div>
+    <div class="py-312-help-actions">
+      <details class="py-312-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-312-drawer-content">
+          One method removes a pair <strong>and hands back its value</strong>,
+          so you can print it. You don’t need to save it first.
+        </div>
+      </details>
+      <details class="py-312-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-312-drawer-content">
+          <pre>
+ages = {"Ana": 8, "Ben": 25, "Cara": 11}
+print(ages.pop("Ben"))
+print(ages)</pre
+          >
+          <p>
+            <code>pop("Ben")</code> removes the pair and returns 25. The
+            dictionary keeps the other two pairs.
+          </p>
+          <span class="py-312-lesson-ref"
+            >📖 Review in lesson: Section 5 (Removing pairs)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q6 -->
+  <article class="py-312-question-card">
+    <div class="py-312-q-top">
+      <span class="py-312-q-badge">Question 06</span
+      ><span class="py-312-q-topic">Lists of keys and values</span>
+    </div>
+    <p class="py-312-q-prompt">
+      Using the same three-person <code>ages</code> dictionary, print the
+      <strong>keys</strong> as an ordinary list on the first line, and the
+      <strong>values</strong> as an ordinary list on the second line.
+    </p>
+    <div class="py-312-expected-box">
+      <span class="py-312-expected-label">Expected Output</span
+      ><span class="py-312-expected-output"
+        >['Ana', 'Ben', 'Cara']<br />[8, 25, 11]</span
+      >
+    </div>
+    <div class="py-312-help-actions">
+      <details class="py-312-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-312-drawer-content">
+          <code>keys()</code> and <code>values()</code> give <em>views</em>,
+          which print with a label. Wrap each one in <code>list()</code> to get
+          a plain list.
+        </div>
+      </details>
+      <details class="py-312-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-312-drawer-content">
+          <pre>
+ages = {"Ana": 8, "Ben": 25, "Cara": 11}
+print(list(ages.keys()))
+print(list(ages.values()))</pre
+          >
+          <p>
+            <code>list()</code> turns the view into an ordinary list, so the
+            output has no <code>dict_keys</code> label.
+          </p>
+          <span class="py-312-lesson-ref"
+            >📖 Review in lesson: Section 7 (keys(), values() and items())</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q7 -->
+  <article class="py-312-question-card">
+    <div class="py-312-q-top">
+      <span class="py-312-q-badge">Question 07</span
+      ><span class="py-312-q-topic">Score statistics</span>
+    </div>
+    <p class="py-312-q-prompt">
+      Create <code>scores = {"Ana": 80, "Ben": 95, "Cara": 65}</code>. On the
+      first line, print the <strong>highest</strong>, the
+      <strong>lowest</strong> and the <strong>total</strong> of the scores,
+      separated by spaces. On the second line, print the
+      <strong>average</strong>.
+    </p>
+    <div class="py-312-expected-box">
+      <span class="py-312-expected-label">Expected Output</span
+      ><span class="py-312-expected-output">95 65 240<br />80.0</span>
+    </div>
+    <div class="py-312-help-actions">
+      <details class="py-312-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-312-drawer-content">
+          The scores are the <strong>values</strong>, so use
+          <code>scores.values()</code> with the functions you know for lists.
+          The average is the total divided by the number of pairs.
+        </div>
+      </details>
+      <details class="py-312-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-312-drawer-content">
+          <pre>
+scores = {"Ana": 80, "Ben": 95, "Cara": 65}
+print(max(scores.values()), min(scores.values()), sum(scores.values()))
+print(sum(scores.values()) / len(scores))</pre
+          >
+          <p>
+            <code>max</code>, <code>min</code> and <code>sum</code> work on the
+            values view, with no loop. <code>len(scores)</code> counts the
+            pairs.
+          </p>
+          <span class="py-312-lesson-ref"
+            >📖 Review in lesson: Section 7 (keys(), values() and items())</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q8 -->
+  <article class="py-312-question-card">
+    <div class="py-312-q-top">
+      <span class="py-312-q-badge">Question 08</span
+      ><span class="py-312-q-topic">Remove safely</span>
+    </div>
+    <p class="py-312-q-prompt">
+      Using the same three-person <code>ages</code> dictionary, try to remove
+      <code>"Zed"</code> (who isn’t there) <strong>without an error</strong>,
+      and print what you get back, which should be <code>no such person</code>.
+      Then print the dictionary to show nothing changed.
+    </p>
+    <div class="py-312-expected-box">
+      <span class="py-312-expected-label">Expected Output</span
+      ><span class="py-312-expected-output"
+        >no such person<br />{'Ana': 8, 'Ben': 25, 'Cara': 11}</span
+      >
+    </div>
+    <div class="py-312-help-actions">
+      <details class="py-312-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-312-drawer-content">
+          A plain <code>pop(key)</code> crashes for a missing key. Give
+          <code>pop</code> a <strong>second value</strong> to return instead.
+        </div>
+      </details>
+      <details class="py-312-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-312-drawer-content">
+          <pre>
+ages = {"Ana": 8, "Ben": 25, "Cara": 11}
+print(ages.pop("Zed", "no such person"))
+print(ages)</pre
+          >
+          <p>
+            With a default, <code>pop</code> returns that default when the key
+            is missing, and the dictionary stays the same.
+          </p>
+          <span class="py-312-lesson-ref"
+            >📖 Review in lesson: Section 5 (Removing pairs)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q9 -->
+  <article class="py-312-question-card">
+    <div class="py-312-q-top">
+      <span class="py-312-q-badge">Question 09</span
+      ><span class="py-312-q-topic">Make sure it exists</span>
+    </div>
+    <p class="py-312-q-prompt">
+      Create <code>stock = {"apples": 5}</code>. Use <code>setdefault</code> to
+      <strong
+        >make sure both <code>"apples"</code> and
+        <code>"pears"</code> exist</strong
+      >, with a starting amount of <code>0</code> for anything that is missing.
+      Print the dictionary.
+    </p>
+    <div class="py-312-expected-box">
+      <span class="py-312-expected-label">Expected Output</span
+      ><span class="py-312-expected-output">{'apples': 5, 'pears': 0}</span>
+    </div>
+    <div class="py-312-help-actions">
+      <details class="py-312-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-312-drawer-content">
+          <code>setdefault(key, default)</code> adds the key only if it is
+          <strong>missing</strong>. Call it once for each key.
+        </div>
+      </details>
+      <details class="py-312-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-312-drawer-content">
+          <pre>
+stock = {"apples": 5}
+stock.setdefault("apples", 0)
+stock.setdefault("pears", 0)
+print(stock)</pre
+          >
+          <p>
+            Apples already existed, so it kept its 5. Pears was missing, so it
+            was added with 0.
+          </p>
+          <span class="py-312-lesson-ref"
+            >📖 Review in lesson: Section 8 (setdefault())</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q10 -->
+  <article class="py-312-question-card">
+    <div class="py-312-q-top">
+      <span class="py-312-q-badge">Question 10</span
+      ><span class="py-312-q-topic">Merge two dictionaries</span>
+    </div>
+    <p class="py-312-q-prompt">
+      Create <code>d1 = {"a": 1, "b": 2}</code> and
+      <code>d2 = {"b": 20, "c": 3}</code>. On the first line, print the two
+      <strong>merged</strong> with the <code>|</code> sign. On the second line,
+      print <code>d1</code> to show it was <strong>not changed</strong>.
+    </p>
+    <div class="py-312-expected-box">
+      <span class="py-312-expected-label">Expected Output</span
+      ><span class="py-312-expected-output"
+        >{'a': 1, 'b': 20, 'c': 3}<br />{'a': 1, 'b': 2}</span
+      >
+    </div>
+    <div class="py-312-help-actions">
+      <details class="py-312-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-312-drawer-content">
+          The <code>|</code> sign makes a <strong>new</strong> dictionary. When
+          a key is in both, the <strong>right-hand</strong> one wins.
+        </div>
+      </details>
+      <details class="py-312-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-312-drawer-content">
+          <pre>
+d1 = {"a": 1, "b": 2}
+d2 = {"b": 20, "c": 3}
+print(d1 | d2)
+print(d1)</pre
+          >
+          <p>
+            <code>b</code> is in both, so d2’s value 20 wins. Because
+            <code>|</code> builds a new dictionary, <code>d1</code> stays as it
+            was.
+          </p>
+          <span class="py-312-lesson-ref"
+            >📖 Review in lesson: Section 12 (Merging with |)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q11 -->
+  <article class="py-312-question-card">
+    <div class="py-312-q-top">
+      <span class="py-312-q-badge">Question 11</span
+      ><span class="py-312-q-topic">Two names, one dictionary</span>
+    </div>
+    <div class="py-312-q-prompt">
+      This code should leave <code>a</code> as <code>{'x': 1}</code> and only
+      give <code>b</code> the extra key. But both lines print the extra key. Fix
+      it by changing <strong>one line</strong>, so the output is as shown.
+      <pre class="py-312-prompt-code">
+a = {"x": 1}
+b = a
+b["y"] = 2
+print(a)
+print(b)</pre
+      >
+    </div>
+    <div class="py-312-expected-box">
+      <span class="py-312-expected-label">Expected Output</span
+      ><span class="py-312-expected-output"
+        >{'x': 1}<br />{'x': 1, 'y': 2}</span
+      >
+    </div>
+    <div class="py-312-help-actions">
+      <details class="py-312-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-312-drawer-content">
+          <code>b = a</code> doesn’t make a new dictionary. It gives the
+          <em>same</em> one a second name. Which method makes an independent
+          copy?
+        </div>
+      </details>
+      <details class="py-312-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-312-drawer-content">
+          <pre>
+a = {"x": 1}
+b = a.copy()
+b["y"] = 2
+print(a)
+print(b)</pre
+          >
+          <p>
+            <code>a.copy()</code> builds a separate dictionary, so adding a key
+            to <code>b</code> leaves <code>a</code> alone.
+          </p>
+          <span class="py-312-lesson-ref"
+            >📖 Review in lesson: Section 10 (copy() and fromkeys())</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q12 -->
+  <article class="py-312-question-card">
+    <div class="py-312-q-top">
+      <span class="py-312-q-badge">Question 12</span
+      ><span class="py-312-q-topic">The missing key</span>
+    </div>
+    <div class="py-312-q-prompt">
+      This code should print <code>8</code>: Ana’s age plus <code>0</code> for
+      Zed, who isn’t in the dictionary. But it stops with a
+      <code>KeyError</code>. Fix it by changing
+      <strong>only the part about Zed</strong>.
+      <pre class="py-312-prompt-code">
+ages = {"Ana": 8, "Ben": 25}
+total = ages["Ana"] + ages["Zed"]
+print(total)</pre
+      >
+    </div>
+    <div class="py-312-expected-box">
+      <span class="py-312-expected-label">Expected Output</span
+      ><span class="py-312-expected-output">8</span>
+    </div>
+    <div class="py-312-help-actions">
+      <details class="py-312-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-312-drawer-content">
+          Square brackets crash on a missing key. What did you use in an earlier
+          question to get a value <em>or a default</em>?
+        </div>
+      </details>
+      <details class="py-312-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-312-drawer-content">
+          <pre>
+ages = {"Ana": 8, "Ben": 25}
+total = ages["Ana"] + ages.get("Zed", 0)
+print(total)</pre
+          >
+          <p>
+            <code>ages.get("Zed", 0)</code> gives 0 for the missing key instead
+            of crashing, so the sum is 8 + 0.
+          </p>
+          <span class="py-312-lesson-ref"
+            >📖 Review in lesson: Section 3 (Getting values) &amp; Section 16
+            (Common mistakes)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q13 -->
+  <article class="py-312-question-card">
+    <div class="py-312-q-top">
+      <span class="py-312-q-badge">Question 13</span
+      ><span class="py-312-q-topic">Everyone starts at zero</span>
+    </div>
+    <p class="py-312-q-prompt">
+      Create <code>names = ["Ana", "Ben", "Cara"]</code>. Build a dictionary
+      called <code>points</code> in <strong>one step</strong> where every name
+      starts with <code>0</code> points. Then give Ben <code>5</code> points,
+      and print the dictionary.
+    </p>
+    <div class="py-312-expected-box">
+      <span class="py-312-expected-label">Expected Output</span
+      ><span class="py-312-expected-output"
+        >{'Ana': 0, 'Ben': 5, 'Cara': 0}</span
+      >
+    </div>
+    <div class="py-312-help-actions">
+      <details class="py-312-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-312-drawer-content">
+          A dictionary method builds a dictionary from a list of keys, giving
+          every key the same starting value. It is called on
+          <code>dict</code> itself.
+        </div>
+      </details>
+      <details class="py-312-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-312-drawer-content">
+          <pre>
+names = ["Ana", "Ben", "Cara"]
+points = dict.fromkeys(names, 0)
+points["Ben"] = 5
+print(points)</pre
+          >
+          <p>
+            <code>dict.fromkeys(names, 0)</code> gives every key the value 0. A
+            number is safe to share between keys, but a list would not be.
+          </p>
+          <span class="py-312-lesson-ref"
+            >📖 Review in lesson: Section 10 (copy() and fromkeys())</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q14 -->
+  <article class="py-312-question-card">
+    <div class="py-312-q-top">
+      <span class="py-312-q-badge">Question 14</span
+      ><span class="py-312-q-topic">A profile with things inside</span>
+    </div>
+    <p class="py-312-q-prompt">
+      Create
+      <code
+        >person = {"name": "Ana", "scores": [80, 95], "address": {"city":
+        "Paris"}}</code
+      >. Add the score <code>70</code> to the <strong>list inside</strong> the
+      dictionary, and change the city to <code>"Rome"</code>. Print the scores
+      list on the first line and the city on the second line.
+    </p>
+    <div class="py-312-expected-box">
+      <span class="py-312-expected-label">Expected Output</span
+      ><span class="py-312-expected-output">[80, 95, 70]<br />Rome</span>
+    </div>
+    <div class="py-312-help-actions">
+      <details class="py-312-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-312-drawer-content">
+          Use one pair of brackets per level. A list inside a dictionary still
+          has all the list methods, and a dictionary inside a dictionary can be
+          assigned to.
+        </div>
+      </details>
+      <details class="py-312-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-312-drawer-content">
+          <pre>
+person = {"name": "Ana", "scores": [80, 95], "address": {"city": "Paris"}}
+person["scores"].append(70)
+person["address"]["city"] = "Rome"
+print(person["scores"])
+print(person["address"]["city"])</pre
+          >
+          <p>
+            <code>person["scores"]</code> is the list, so
+            <code>append</code> works on it.
+            <code>person["address"]["city"]</code> reaches the city inside the
+            inner dictionary.
+          </p>
+          <span class="py-312-lesson-ref"
+            >📖 Review in lesson: Section 13 (Dictionaries with lists and
+            dictionaries inside)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q15 -->
+  <article class="py-312-question-card">
+    <div class="py-312-q-top">
+      <span class="py-312-q-badge">Question 15</span
+      ><span class="py-312-q-topic">The report</span>
+    </div>
+    <p class="py-312-q-prompt">
+      Create <code>scores = {"Ana": 80, "Ben": 95, "Cara": 65}</code>. Do these
+      four things, printing as shown: <strong>add</strong>
+      <code>"Dan"</code> with the score <code>100</code> using
+      <code>update</code>; <strong>remove Cara</strong> and print
+      <code>Removed:</code> followed by her score; print
+      <code>Sorted names:</code> followed by the keys sorted; print
+      <code>Top score:</code> followed by the highest score; and print
+      <code>Count:</code> followed by the number of pairs.
+    </p>
+    <div class="py-312-expected-box">
+      <span class="py-312-expected-label">Expected Output</span
+      ><span class="py-312-expected-output"
+        >Removed: 65<br />Sorted names: ['Ana', 'Ben', 'Dan']<br />Top score:
+        100<br />Count: 3</span
+      >
+    </div>
+    <div class="py-312-help-actions">
+      <details class="py-312-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-312-drawer-content">
+          Do them in order. Removing and printing at the same time needs the
+          method that <em>returns</em> the value. <code>sorted()</code> on a
+          dictionary sorts its keys, and <code>max()</code> works on
+          <code>scores.values()</code>.
+        </div>
+      </details>
+      <details class="py-312-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-312-drawer-content">
+          <pre>
+scores = {"Ana": 80, "Ben": 95, "Cara": 65}
+scores.update({"Dan": 100})
+print("Removed:", scores.pop("Cara"))
+print("Sorted names:", sorted(scores))
+print("Top score:", max(scores.values()))
+print("Count:", len(scores))</pre
+          >
+          <p>
+            After the update and the pop, the dictionary holds Ana, Ben and Dan.
+            <code>sorted(scores)</code> sorts the keys,
+            <code>max(scores.values())</code> finds 100, and
+            <code>len(scores)</code> counts 3.
+          </p>
+          <span class="py-312-lesson-ref"
+            >📖 Review in lesson: Sections 4, 5, 7 &amp; 9 (adding, removing,
+            views, update)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+</main>

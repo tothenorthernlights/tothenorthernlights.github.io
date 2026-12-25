@@ -1,0 +1,354 @@
+{
+  "title": "Dictionaries Quiz",
+  "questions": [
+    {
+      "id": "e1",
+      "level": "easy",
+      "q": "Which brackets create a dictionary?",
+      "options": [
+        "Curly brackets { }",
+        "Round brackets ( )",
+        "Square brackets [ ]",
+        "Angle brackets < >"
+      ],
+      "answer": 0,
+      "explain": "A dictionary is written with curly braces, with each pair as key: value."
+    },
+    {
+      "id": "e2",
+      "level": "easy",
+      "q": "What does a dictionary store?",
+      "options": [
+        "Values only, in order",
+        "Only text",
+        "Only numbers",
+        "key → value pairs"
+      ],
+      "answer": 3,
+      "explain": "A dictionary stores pairs: a key, and the value it points to."
+    },
+    {
+      "id": "e3",
+      "level": "easy",
+      "q": "What does this code print?",
+      "code": "ages = {\"Ana\": 8, \"Ben\": 25, \"Cara\": 11}\nprint(ages[\"Ben\"])",
+      "options": ["8", "11", "25", "Ben"],
+      "answer": 2,
+      "explain": "The key \"Ben\" points to the value 25."
+    },
+    {
+      "id": "e4",
+      "level": "easy",
+      "q": "What does this code print?",
+      "code": "ages = {\"Ana\": 8, \"Ben\": 25, \"Cara\": 11}\nprint(len(ages))",
+      "options": ["1", "3", "25", "8"],
+      "answer": 1,
+      "explain": "len() counts the pairs, and there are three."
+    },
+    {
+      "id": "e5",
+      "level": "easy",
+      "q": "What does this code print?",
+      "code": "print({\"a\": 1, \"a\": 2})",
+      "options": ["{'a': 1}", "{'a': 2}", "{'a': 1, 'a': 2}", "An error"],
+      "answer": 1,
+      "explain": "Keys are unique. When a key is repeated, the last value wins."
+    },
+    {
+      "id": "e6",
+      "level": "easy",
+      "q": "Which line adds a new pair, \"Dan\": 40, to ages?",
+      "options": [
+        "ages.add(\"Dan\", 40)",
+        "ages(\"Dan\") = 40",
+        "ages.append(\"Dan\": 40)",
+        "ages[\"Dan\"] = 40"
+      ],
+      "answer": 3,
+      "explain": "Assigning to a new key adds a pair. Dictionaries don't have append."
+    },
+    {
+      "id": "e7",
+      "level": "easy",
+      "q": "What does this code print?",
+      "code": "ages = {\"Ana\": 8, \"Ben\": 25, \"Cara\": 11}\nprint(ages.get(\"Zed\"))",
+      "options": ["None", "0", "An error", "\"Zed\""],
+      "answer": 0,
+      "explain": "get() never crashes. A missing key gives None."
+    },
+    {
+      "id": "e8",
+      "level": "easy",
+      "q": "What does this code print?",
+      "code": "ages = {\"Ana\": 8, \"Ben\": 25, \"Cara\": 11}\nprint(\"Ana\" in ages)",
+      "options": ["False", "True", "8", "Ana"],
+      "answer": 1,
+      "explain": "The word in checks the keys, and \"Ana\" is a key."
+    },
+    {
+      "id": "e9",
+      "level": "easy",
+      "q": "Which of these can NOT be a dictionary key?",
+      "options": [
+        "A text like \"Ana\"",
+        "A number like 7",
+        "A list like [1, 2]",
+        "The value True"
+      ],
+      "answer": 2,
+      "explain": "Keys must be types that can't change. A list can change, so it isn't allowed."
+    },
+    {
+      "id": "e10",
+      "level": "easy",
+      "q": "How do you write an empty dictionary?",
+      "options": ["{}", "[]", "()", "dict[]"],
+      "answer": 0,
+      "explain": "An empty dictionary is a pair of curly braces. [] is an empty list."
+    },
+    {
+      "id": "m1",
+      "level": "medium",
+      "q": "What happens when this code runs?",
+      "code": "ages = {\"Ana\": 8, \"Ben\": 25, \"Cara\": 11}\nprint(ages[\"Zed\"])",
+      "options": [
+        "It prints None",
+        "It prints 0",
+        "It adds the key Zed",
+        "A KeyError stops the program"
+      ],
+      "answer": 3,
+      "explain": "Square brackets on a missing key raise a KeyError. Use get() to avoid it."
+    },
+    {
+      "id": "m2",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "ages = {\"Ana\": 8, \"Ben\": 25, \"Cara\": 11}\nprint(ages.get(\"Zed\", 0))",
+      "options": ["None", "Zed", "0", "An error"],
+      "answer": 2,
+      "explain": "get() with a second value uses it as the default when the key is missing."
+    },
+    {
+      "id": "m3",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "ages = {\"Ana\": 8, \"Ben\": 25}\nages[\"Ana\"] = 9\nprint(ages)",
+      "options": [
+        "{'Ana': 8, 'Ben': 25, 'Ana': 9}",
+        "{'Ana': 9, 'Ben': 25}",
+        "{'Ana': 8, 'Ben': 25}",
+        "{'Ben': 25}"
+      ],
+      "answer": 1,
+      "explain": "Assigning to an existing key changes its value. It doesn't add a second pair."
+    },
+    {
+      "id": "m4",
+      "level": "medium",
+      "q": "What does this code print on the first line?",
+      "code": "ages = {\"Ana\": 8, \"Ben\": 25, \"Cara\": 11}\nprint(ages.pop(\"Ben\"))",
+      "options": ["Ben", "{'Ben': 25}", "None", "25"],
+      "answer": 3,
+      "explain": "pop() removes the key and hands back its value."
+    },
+    {
+      "id": "m5",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "ages = {\"Ana\": 8, \"Ben\": 25, \"Cara\": 11}\nprint(ages.popitem())",
+      "options": ["('Cara', 11)", "('Ana', 8)", "11", "Cara"],
+      "answer": 0,
+      "explain": "popitem() removes the last pair that was added, and gives it back as a pair."
+    },
+    {
+      "id": "m6",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "ages = {\"Ana\": 8, \"Ben\": 25, \"Cara\": 11}\nprint(8 in ages)",
+      "options": ["True", "False", "8", "An error"],
+      "answer": 1,
+      "explain": "The word in only checks keys. 8 is a value, so it isn't found."
+    },
+    {
+      "id": "m7",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "ages = {\"Ana\": 8, \"Ben\": 25, \"Cara\": 11}\nprint(list(ages.keys()))",
+      "options": [
+        "dict_keys(['Ana', 'Ben', 'Cara'])",
+        "[8, 25, 11]",
+        "['Ana', 'Ben', 'Cara']",
+        "{'Ana', 'Ben', 'Cara'}"
+      ],
+      "answer": 2,
+      "explain": "keys() gives a view of the keys, and list() turns it into an ordinary list."
+    },
+    {
+      "id": "m8",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "ages = {\"Ana\": 8, \"Ben\": 25, \"Cara\": 11}\nprint(ages.values())",
+      "options": [
+        "dict_values([8, 25, 11])",
+        "[8, 25, 11]",
+        "(8, 25, 11)",
+        "{8, 25, 11}"
+      ],
+      "answer": 0,
+      "explain": "values() returns a view, and printing it shows the dict_values label."
+    },
+    {
+      "id": "m9",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "scores = {\"Ana\": 80, \"Ben\": 95, \"Cara\": 65}\nprint(sum(scores.values()))",
+      "options": ["80", "95", "3", "240"],
+      "answer": 3,
+      "explain": "sum() adds up all the values: 80 + 95 + 65."
+    },
+    {
+      "id": "m10",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "stock = {\"apples\": 5}\nprint(stock.setdefault(\"pears\", 0), stock)",
+      "options": [
+        "0 {'apples': 5}",
+        "5 {'apples': 5, 'pears': 0}",
+        "0 {'apples': 5, 'pears': 0}",
+        "None {'apples': 5}"
+      ],
+      "answer": 2,
+      "explain": "setdefault() adds the missing key with the default, and returns that default value."
+    },
+    {
+      "id": "h1",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "ages = {\"Ana\": 8, \"Ben\": 25}\nages.update({\"Dan\": 40, \"Ana\": 9})\nprint(ages)",
+      "options": [
+        "{'Ana': 8, 'Ben': 25, 'Dan': 40}",
+        "{'Ana': 9, 'Ben': 25, 'Dan': 40}",
+        "{'Ana': 9, 'Ben': 25}",
+        "{'Dan': 40, 'Ana': 9}"
+      ],
+      "answer": 1,
+      "explain": "update() adds new keys, and replaces the value of keys that already exist."
+    },
+    {
+      "id": "h2",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "a = {\"x\": 1}\nb = a\nb[\"y\"] = 2\nprint(a)",
+      "options": ["{'x': 1}", "An error", "{'y': 2}", "{'x': 1, 'y': 2}"],
+      "answer": 3,
+      "explain": "b = a doesn't copy. It gives the same dictionary a second name, so the change shows up in a too."
+    },
+    {
+      "id": "h3",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "d = {\"scores\": [1, 2]}\ne = d.copy()\ne[\"scores\"].append(3)\nprint(d)",
+      "options": [
+        "{'scores': [1, 2, 3]}",
+        "{'scores': [1, 2]}",
+        "{'scores': [3]}",
+        "{}"
+      ],
+      "answer": 0,
+      "explain": "copy() is shallow. The list inside is still shared by both dictionaries."
+    },
+    {
+      "id": "h4",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "x = dict.fromkeys([\"a\", \"b\"], [])\nx[\"a\"].append(1)\nprint(x)",
+      "options": [
+        "{'a': [1], 'b': []}",
+        "{'a': [1], 'b': [1]}",
+        "{'a': [], 'b': []}",
+        "{'a': 1, 'b': 1}"
+      ],
+      "answer": 1,
+      "explain": "fromkeys() gives every key the same single list, so changing it through one key changes it for both."
+    },
+    {
+      "id": "h5",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "ages = {\"Ana\": 8, \"Ben\": 25}\nkeys = ages.keys()\nages[\"Cara\"] = 11\nprint(keys)",
+      "options": [
+        "dict_keys(['Ana', 'Ben'])",
+        "['Ana', 'Ben', 'Cara']",
+        "dict_keys(['Ana', 'Ben', 'Cara'])",
+        "['Ana', 'Ben']"
+      ],
+      "answer": 2,
+      "explain": "A keys view is live. It reflects the dictionary as it is now, including the pair added after it was made."
+    },
+    {
+      "id": "h6",
+      "level": "hard",
+      "q": "What happens when this code runs?",
+      "code": "ages = {\"Ana\": 8, \"Ben\": 25}\nprint(ages.keys()[0])",
+      "options": [
+        "A TypeError, because a keys view can't be indexed",
+        "It prints 0",
+        "It prints Ana",
+        "A KeyError, because 0 is missing"
+      ],
+      "answer": 0,
+      "explain": "keys() returns a view, which can't be indexed. Use list(ages.keys())[0] instead."
+    },
+    {
+      "id": "h7",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "d1 = {\"a\": 1, \"b\": 2}\nd2 = {\"b\": 20, \"c\": 3}\nprint(d1 | d2)",
+      "options": [
+        "{'a': 1, 'b': 2}",
+        "{'a': 1, 'b': 2, 'c': 3}",
+        "{'b': 20, 'c': 3}",
+        "{'a': 1, 'b': 20, 'c': 3}"
+      ],
+      "answer": 3,
+      "explain": "With |, the right-hand dictionary wins when a key is in both."
+    },
+    {
+      "id": "h8",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "person = {\"name\": \"Ana\", \"address\": {\"city\": \"Paris\"}}\nprint(person[\"address\"][\"city\"])",
+      "options": ["city", "{'city': 'Paris'}", "Paris", "An error"],
+      "answer": 2,
+      "explain": "The first brackets pick the address dictionary, and the second pick the city inside it."
+    },
+    {
+      "id": "h9",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "scores = {\"Ana\": 80, \"Ben\": 95, \"Cara\": 65}\nprint(sorted(scores))",
+      "options": [
+        "[80, 95, 65]",
+        "['Ana', 'Ben', 'Cara']",
+        "[65, 80, 95]",
+        "{'Ana': 80}"
+      ],
+      "answer": 1,
+      "explain": "Sorting a dictionary sorts its keys. To sort the values, use sorted(scores.values())."
+    },
+    {
+      "id": "h10",
+      "level": "hard",
+      "q": "Which statement is TRUE?",
+      "options": [
+        "get() adds the key when it is missing",
+        "pop() returns None and removes the key",
+        "in checks the values of a dictionary",
+        "setdefault() adds the key when it is missing, but get() never changes the dictionary"
+      ],
+      "answer": 3,
+      "explain": "setdefault() adds a missing key, while get() only reads. The in operator checks keys, and pop() returns the removed value."
+    }
+  ]
+}
