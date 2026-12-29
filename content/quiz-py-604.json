@@ -1,0 +1,382 @@
+{
+  "title": "Looping Through Dictionaries Quiz",
+  "questions": [
+    {
+      "id": "e1",
+      "level": "easy",
+      "q": "If you loop directly over a dictionary, what does the loop variable hold?",
+      "options": [
+        "The keys",
+        "The values",
+        "Both the key and the value",
+        "The positions"
+      ],
+      "answer": 0,
+      "explain": "Looping over a dictionary itself gives its keys, one at a time."
+    },
+    {
+      "id": "e2",
+      "level": "easy",
+      "q": "What does this code print?",
+      "code": "scores = {\"Ana\": 80, \"Ben\": 95, \"Cara\": 65}\nfor name in scores:\n    print(name, end=\" \")",
+      "options": [
+        "scores scores scores",
+        "80 95 65",
+        "Ana 80 Ben 95 Cara 65",
+        "Ana Ben Cara"
+      ],
+      "answer": 3,
+      "explain": "The loop variable name holds each key in turn."
+    },
+    {
+      "id": "e3",
+      "level": "easy",
+      "q": "Which method lets you loop over only the values of a dictionary?",
+      "options": ["keys()", "items()", "values()", "get()"],
+      "answer": 2,
+      "explain": "values() hands out the values, one at a time."
+    },
+    {
+      "id": "e4",
+      "level": "easy",
+      "q": "Which method hands out a key and its value together, one pair per round?",
+      "options": ["keys()", "items()", "values()", "copy()"],
+      "answer": 1,
+      "explain": "items() gives pairs, so a loop can catch both the key and the value."
+    },
+    {
+      "id": "e5",
+      "level": "easy",
+      "q": "In for name, score in scores.items():, what does the first variable (name) hold?",
+      "options": ["The value", "The length", "The position", "The key"],
+      "answer": 3,
+      "explain": "With items(), the key always comes first and the value second."
+    },
+    {
+      "id": "e6",
+      "level": "easy",
+      "q": "What does this code print?",
+      "code": "scores = {\"Ana\": 80, \"Ben\": 95, \"Cara\": 65}\ntotal = 0\nfor score in scores.values():\n    total = total + score\nprint(total)",
+      "options": ["240", "3", "80", "65"],
+      "answer": 0,
+      "explain": "The loop adds each value to total: 80 + 95 + 65."
+    },
+    {
+      "id": "e7",
+      "level": "easy",
+      "q": "In which order does a loop visit the pairs of a dictionary?",
+      "options": [
+        "Alphabetical order",
+        "The order they were added",
+        "Largest value first",
+        "Random order"
+      ],
+      "answer": 1,
+      "explain": "A dictionary remembers the order the pairs were added, and loops follow that order."
+    },
+    {
+      "id": "e8",
+      "level": "easy",
+      "q": "Which loop gives you each value, but NOT the keys?",
+      "options": [
+        "for x in scores:",
+        "for x, y in scores:",
+        "for x in scores.values():",
+        "for x in scores.keys():"
+      ],
+      "answer": 2,
+      "explain": "Only values() hands out the values. The others give keys."
+    },
+    {
+      "id": "e9",
+      "level": "easy",
+      "q": "Where should total = 0 be written when adding up values in a loop?",
+      "options": [
+        "Before the loop",
+        "Inside the loop, on the first line",
+        "After the loop",
+        "Inside the if"
+      ],
+      "answer": 0,
+      "explain": "Set it once before the loop. If it is inside, it resets to 0 every round."
+    },
+    {
+      "id": "e10",
+      "level": "easy",
+      "q": "What does this code print?",
+      "code": "scores = {\"Ana\": 80, \"Ben\": 95, \"Cara\": 65}\nfor score in scores.values():\n    print(score, end=\" \")",
+      "options": ["240", "Ana Ben Cara", "65 95 80", "80 95 65"],
+      "answer": 3,
+      "explain": "values() hands out the values in the order they were added."
+    },
+    {
+      "id": "m1",
+      "level": "medium",
+      "q": "What does this code print? (A / means a new line.)",
+      "code": "scores = {\"Ana\": 80, \"Ben\": 95, \"Cara\": 65}\nfor name, score in scores.items():\n    print(name, \"scored\", score)",
+      "options": [
+        "Ana 80 / Ben 95 / Cara 65",
+        "80 scored Ana / 95 scored Ben / 65 scored Cara",
+        "Ana scored 80 / Ben scored 95 / Cara scored 65",
+        "scored scored scored"
+      ],
+      "answer": 2,
+      "explain": "The first loop variable catches the key (the name), and the second catches the value (the score)."
+    },
+    {
+      "id": "m2",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "scores = {\"Ana\": 80, \"Ben\": 95, \"Cara\": 65}\npassed = []\nfor name, score in scores.items():\n    if score >= 70:\n        passed.append(name)\nprint(passed)",
+      "options": [
+        "['Ana', 'Ben', 'Cara']",
+        "['Ana', 'Ben']",
+        "[80, 95]",
+        "['Cara']"
+      ],
+      "answer": 1,
+      "explain": "The if keeps the names whose score is 70 or more, and appends the name (the key)."
+    },
+    {
+      "id": "m3",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "scores = {\"Ana\": 80, \"Ben\": 95, \"Cara\": 65}\ncurved = {}\nfor name, score in scores.items():\n    curved[name] = score + 5\nprint(curved)",
+      "options": [
+        "[85, 100, 70]",
+        "{'Ana': 80, 'Ben': 95, 'Cara': 65}",
+        "{'Ana': 5, 'Ben': 5, 'Cara': 5}",
+        "{'Ana': 85, 'Ben': 100, 'Cara': 70}"
+      ],
+      "answer": 3,
+      "explain": "The loop builds a new dictionary with each score plus 5."
+    },
+    {
+      "id": "m4",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "scores = {\"Ana\": 80, \"Ben\": 95, \"Cara\": 65}\npassed = {}\nfor name, score in scores.items():\n    if score >= 70:\n        passed[name] = score\nprint(passed)",
+      "options": [
+        "{'Ana': 80, 'Ben': 95}",
+        "{'Cara': 65}",
+        "{'Ana': 80, 'Ben': 95, 'Cara': 65}",
+        "['Ana', 'Ben']"
+      ],
+      "answer": 0,
+      "explain": "Only pairs with a score of 70 or more are added to the new dictionary."
+    },
+    {
+      "id": "m5",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "stock = {\"pear\": 3, \"apple\": 5, \"fig\": 2}\nfor fruit in sorted(stock):\n    print(fruit, end=\" \")",
+      "options": [
+        "pear apple fig",
+        "apple fig pear",
+        "fig pear apple",
+        "apple pear fig"
+      ],
+      "answer": 1,
+      "explain": "sorted(stock) sorts the keys alphabetically."
+    },
+    {
+      "id": "m6",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "stock = {\"pear\": 3, \"apple\": 5, \"fig\": 2}\nfor fruit in sorted(stock, key=stock.get, reverse=True):\n    print(fruit, end=\" \")",
+      "options": [
+        "apple fig pear",
+        "fig pear apple",
+        "apple pear fig",
+        "pear apple fig"
+      ],
+      "answer": 2,
+      "explain": "key=stock.get makes sorted compare the amounts, and reverse=True puts the biggest amount first."
+    },
+    {
+      "id": "m7",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "scores = {\"Ana\": 80, \"Ben\": 95, \"Cara\": 65}\nprint(max(scores, key=scores.get))",
+      "options": ["Ben", "95", "Ana", "Cara"],
+      "answer": 0,
+      "explain": "max with key=scores.get finds the key that has the biggest value."
+    },
+    {
+      "id": "m8",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "counts = {}\nfor letter in \"banana\":\n    counts[letter] = counts.get(letter, 0) + 1\nprint(counts)",
+      "options": [
+        "{'b': 1, 'a': 2, 'n': 3}",
+        "{'b': 1, 'a': 1, 'n': 1}",
+        "{'a': 3, 'b': 1, 'n': 2}",
+        "{'b': 1, 'a': 3, 'n': 2}"
+      ],
+      "answer": 3,
+      "explain": "Each letter adds 1 to its own count. get(letter, 0) starts a new letter at 0."
+    },
+    {
+      "id": "m9",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "scores = {\"Ana\": 80, \"Ben\": 95, \"Cara\": 65}\nfor name, score in scores.items():\n    score = score + 5\nprint(scores)",
+      "options": [
+        "{'Ana': 85, 'Ben': 100, 'Cara': 70}",
+        "{'Ana': 5, 'Ben': 5, 'Cara': 5}",
+        "{'Ana': 80, 'Ben': 95, 'Cara': 65}",
+        "None"
+      ],
+      "answer": 2,
+      "explain": "The loop variable score is only a copy of each value, so the dictionary never changes."
+    },
+    {
+      "id": "m10",
+      "level": "medium",
+      "q": "What does this code print?",
+      "code": "scores = {\"Ana\": 80, \"Ben\": 95, \"Cara\": 65}\nfor name in scores:\n    scores[name] = scores[name] + 5\nprint(scores)",
+      "options": [
+        "{'Ana': 80, 'Ben': 95, 'Cara': 65}",
+        "{'Ana': 85, 'Ben': 100, 'Cara': 70}",
+        "{'Ana': 85}",
+        "An error"
+      ],
+      "answer": 1,
+      "explain": "Looping over the keys and assigning to scores[name] changes each value. The keys themselves don't change, so it is safe."
+    },
+    {
+      "id": "h1",
+      "level": "hard",
+      "q": "What happens when this code runs?",
+      "code": "for name, score in {\"Ana\": 80}:\n    print(name)",
+      "options": [
+        "It prints Ana",
+        "It prints 80",
+        "It prints nothing",
+        "A ValueError: a key can't be split into two names"
+      ],
+      "answer": 3,
+      "explain": "Looping over the dictionary only gives keys. Python can't unpack the text \"Ana\" into two names. You need scores.items()."
+    },
+    {
+      "id": "h2",
+      "level": "hard",
+      "q": "What happens when this code runs?",
+      "code": "scores = {\"Ana\": 80, \"Ben\": 95, \"Cara\": 65}\nfor name in scores:\n    if scores[name] < 70:\n        del scores[name]",
+      "options": [
+        "A RuntimeError, because the dictionary changed size while looping",
+        "It deletes Cara and prints nothing",
+        "A KeyError",
+        "It deletes everything"
+      ],
+      "answer": 0,
+      "explain": "You can't add or remove pairs from the dictionary you are looping over."
+    },
+    {
+      "id": "h3",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "scores = {\"Ana\": 80, \"Ben\": 95, \"Cara\": 65}\nfor name in list(scores):\n    if scores[name] < 70:\n        del scores[name]\nprint(scores)",
+      "options": [
+        "{'Cara': 65}",
+        "{'Ana': 80, 'Ben': 95}",
+        "{}",
+        "A RuntimeError"
+      ],
+      "answer": 1,
+      "explain": "Looping over list(scores) means the loop walks through a copy of the keys, so deleting from the real dictionary is safe."
+    },
+    {
+      "id": "h4",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "scores = {\"Ana\": 80, \"Ben\": 95, \"Cara\": 65}\nresult = {\"pass\": [], \"fail\": []}\nfor name, score in scores.items():\n    if score >= 70:\n        result[\"pass\"].append(name)\n    else:\n        result[\"fail\"].append(name)\nprint(result)",
+      "options": [
+        "{'pass': [80, 95], 'fail': [65]}",
+        "{'pass': ['Cara'], 'fail': ['Ana', 'Ben']}",
+        "{'pass': ['Ana', 'Ben'], 'fail': ['Cara']}",
+        "{'pass': 2, 'fail': 1}"
+      ],
+      "answer": 2,
+      "explain": "Each name is appended to the list for its group. The names are in the order they were added."
+    },
+    {
+      "id": "h5",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "scores = {\"Ana\": 80, \"Ben\": 95, \"Cara\": 65}\nfor name, score in scores.items():\n    if score == 95:\n        print(\"Found\", name)\n        break",
+      "options": ["Found Ben", "Found Ana", "Found Cara", "Found 95"],
+      "answer": 0,
+      "explain": "The loop reaches Ben, whose score is 95. It prints the key, and break stops the loop."
+    },
+    {
+      "id": "h6",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "scores = {\"Ana\": 80, \"Ben\": 95, \"Cara\": 65}\nfor number, name in enumerate(scores, 1):\n    print(number, name, end=\" \")",
+      "options": [
+        "Ana 1 Ben 2 Cara 3",
+        "0 Ana 1 Ben 2 Cara",
+        "1 80 2 95 3 65",
+        "1 Ana 2 Ben 3 Cara"
+      ],
+      "answer": 3,
+      "explain": "enumerate counts the keys, starting from 1."
+    },
+    {
+      "id": "h7",
+      "level": "hard",
+      "q": "What does this code print? (A / means a new line.)",
+      "code": "marks = {\"Ana\": [80, 90], \"Ben\": [60, 90, 75]}\nfor name, results in marks.items():\n    print(name, sum(results) / len(results))",
+      "options": [
+        "Ana 85.0 / Ben 85.0",
+        "Ana 170 / Ben 225",
+        "Ana 85.0 / Ben 75.0",
+        "85.0 / 75.0"
+      ],
+      "answer": 2,
+      "explain": "Each value is a list. sum() adds its numbers and len() counts them, giving the average."
+    },
+    {
+      "id": "h8",
+      "level": "hard",
+      "q": "What happens when this code runs?",
+      "code": "counts = {}\ncounts[\"a\"] = counts[\"a\"] + 1",
+      "options": [
+        "counts becomes {'a': 1}",
+        "A KeyError, because 'a' isn't in counts yet",
+        "counts becomes {'a': 0}",
+        "It prints None"
+      ],
+      "answer": 1,
+      "explain": "counts[\"a\"] fails when the key doesn't exist. Use counts.get(\"a\", 0) + 1 for the first time."
+    },
+    {
+      "id": "h9",
+      "level": "hard",
+      "q": "What does this code print?",
+      "code": "scores = {\"Ana\": 80, \"Ben\": 95, \"Cara\": 65}\nprint({name: score + 5 for name, score in scores.items()})",
+      "options": [
+        "A SyntaxError",
+        "[85, 100, 70]",
+        "{'Ana': 80, 'Ben': 95, 'Cara': 65}",
+        "{'Ana': 85, 'Ben': 100, 'Cara': 70}"
+      ],
+      "answer": 3,
+      "explain": "This dictionary comprehension builds a new dictionary in one line, with each score plus 5."
+    },
+    {
+      "id": "h10",
+      "level": "hard",
+      "q": "Which statement is TRUE?",
+      "options": [
+        "items() hands out the key first and the value second",
+        "for x in d: gives the values of d",
+        "You may delete pairs from a dictionary while looping directly over it",
+        "The loop variable of for name, score in d.items() changes the dictionary if you assign to it"
+      ],
+      "answer": 0,
+      "explain": "items() gives pairs as (key, value). A loop over d gives keys, deleting while looping raises a RuntimeError, and the loop variable is only a copy."
+    }
+  ]
+}
