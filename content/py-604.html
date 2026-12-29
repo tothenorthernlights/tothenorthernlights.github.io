@@ -1,0 +1,1467 @@
+<style>
+  .py-313-lesson {
+    --p-ink: #1d2333;
+    --p-muted: #5a6479;
+    --p-accent: #2f4fd8;
+    --p-line: #d9ddea;
+    --p-code: #ebeef7;
+    --p-str: #1b7a4b;
+    --p-com: #7a8499;
+    --p-kw: #b0307a;
+    --p-out: #1b2133;
+    --p-outink: #dbe4ff;
+    --p-errbg: #fdeeee;
+    --p-err: #a11d1d;
+    --p-okbg: #e8f6ee;
+    --p-ok: #17653d;
+    --p-notebg: #eef1ff;
+    max-width: 46rem;
+    margin: 0 auto;
+    padding: 1rem;
+    color: var(--p-ink);
+    font:
+      18px/1.65 system-ui,
+      -apple-system,
+      "Segoe UI",
+      Roboto,
+      sans-serif;
+    box-sizing: border-box;
+  }
+  @media (prefers-color-scheme: dark) {
+    .py-313-lesson {
+      --p-ink: #e6e9f4;
+      --p-muted: #9aa3b8;
+      --p-accent: #8ea2ff;
+      --p-line: #2b3144;
+      --p-code: #1b2030;
+      --p-str: #6fd6a1;
+      --p-com: #7f8aa3;
+      --p-kw: #f08ccb;
+      --p-out: #0a0d16;
+      --p-outink: #cfd9ff;
+      --p-errbg: #2a1719;
+      --p-err: #ff9d9d;
+      --p-okbg: #142a1e;
+      --p-ok: #8fe3b4;
+      --p-notebg: #1a2040;
+    }
+  }
+  .py-313-lesson * {
+    box-sizing: border-box;
+  }
+  .py-313-lesson h1 {
+    font-size: 2.2rem;
+    line-height: 1.15;
+    margin: 0 0 0.6rem;
+  }
+  .py-313-lesson h2 {
+    font-size: 1.5rem;
+    line-height: 1.25;
+    margin: 3rem 0 0.6rem;
+    padding-top: 1.4rem;
+    border-top: 1px solid var(--p-line);
+  }
+  .py-313-lesson .py-313-sub {
+    margin-top: 2rem;
+  }
+  .py-313-lesson p {
+    margin: 0.7rem 0;
+    max-width: 40rem;
+  }
+  .py-313-lesson .py-313-lead {
+    color: var(--p-muted);
+    font-size: 1.1rem;
+  }
+  .py-313-lesson code,
+  .py-313-lesson pre {
+    font-family: ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace;
+  }
+  .py-313-lesson p code,
+  .py-313-lesson li code,
+  .py-313-lesson td code,
+  .py-313-lesson th code {
+    background: var(--p-code);
+    padding: 0.1em 0.35em;
+    border-radius: 4px;
+    font-size: 0.88em;
+  }
+  .py-313-lesson pre {
+    margin: 0.9rem 0;
+    padding: 0.9rem 1rem;
+    border-radius: 8px;
+    overflow-x: auto;
+    font-size: 0.9rem;
+    line-height: 1.55;
+    max-width: 100%;
+  }
+  .py-313-lesson .py-313-code {
+    background: var(--p-code);
+    border-left: 4px solid var(--p-accent);
+  }
+  .py-313-lesson .py-313-out {
+    background: var(--p-out);
+    color: var(--p-outink);
+    margin-top: -0.4rem;
+    border-radius: 0 0 8px 8px;
+  }
+  .py-313-lesson .py-313-out::before {
+    content: "Output";
+    display: block;
+    color: #8b97c4;
+    font-size: 0.75rem;
+    margin-bottom: 0.3rem;
+  }
+  .py-313-lesson .py-313-s {
+    color: var(--p-str);
+  }
+  .py-313-lesson .py-313-c {
+    color: var(--p-com);
+    font-style: italic;
+  }
+  .py-313-lesson .py-313-b {
+    color: var(--p-accent);
+    font-weight: 600;
+  }
+  .py-313-lesson .py-313-k {
+    color: var(--p-kw);
+    font-weight: 600;
+  }
+  .py-313-lesson .py-313-note,
+  .py-313-lesson .py-313-good,
+  .py-313-lesson .py-313-warn {
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    margin: 1rem 0;
+  }
+  .py-313-lesson .py-313-note {
+    background: var(--p-notebg);
+  }
+  .py-313-lesson .py-313-good {
+    background: var(--p-okbg);
+    color: var(--p-ok);
+  }
+  .py-313-lesson .py-313-warn {
+    background: var(--p-errbg);
+    color: var(--p-err);
+  }
+  .py-313-lesson .py-313-note p,
+  .py-313-lesson .py-313-good p,
+  .py-313-lesson .py-313-warn p {
+    margin: 0.2rem 0;
+  }
+  .py-313-lesson .py-313-wrap {
+    overflow-x: auto;
+    margin: 1rem 0;
+  }
+  .py-313-lesson table {
+    border-collapse: collapse;
+    width: 100%;
+    font-size: 0.95rem;
+  }
+  .py-313-lesson th,
+  .py-313-lesson td {
+    border-bottom: 1px solid var(--p-line);
+    padding: 0.5rem 0.6rem;
+    text-align: left;
+    vertical-align: top;
+  }
+  .py-313-lesson .py-313-nav {
+    margin: 1.2rem 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1rem;
+    font-size: 0.95rem;
+  }
+  .py-313-lesson .py-313-nav a {
+    color: var(--p-accent);
+  }
+  .py-313-lesson ul,
+  .py-313-lesson ol {
+    padding-left: 1.3rem;
+  }
+  .py-313-lesson li {
+    margin: 0.3rem 0;
+  }
+
+  .py-313-lesson {
+    --p-on: #ffffff;
+  }
+  @media (prefers-color-scheme: dark) {
+    .py-313-lesson {
+      --p-on: #0b1020;
+    }
+  }
+  .py-313-lesson .py-313-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 1rem 0 1.6rem;
+    padding-bottom: 1.1rem;
+  }
+  .py-313-lesson .py-313-cell {
+    position: relative;
+    min-width: 2.5rem;
+    height: 2.5rem;
+    padding: 0 0.3rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    border: 2px solid var(--p-line);
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-weight: 600;
+    background: var(--p-code);
+    color: var(--p-muted);
+  }
+  .py-313-lesson .py-313-on {
+    background: var(--p-accent);
+    border-color: var(--p-accent);
+    color: var(--p-on);
+  }
+  .py-313-lesson .py-313-wall {
+    background: transparent;
+    border: 2px dashed var(--p-err);
+    color: var(--p-err);
+  }
+  .py-313-lesson .py-313-cell[data-tag]::after {
+    content: attr(data-tag);
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 3px;
+    font-size: 0.68rem;
+    font-weight: 700;
+    white-space: nowrap;
+    color: var(--p-muted);
+  }
+  .py-313-lesson .py-313-wall[data-tag]::after {
+    color: var(--p-err);
+  }
+  .py-313-lesson .py-313-chip {
+    display: inline-block;
+    border: 1px solid var(--p-line);
+    border-radius: 10px;
+    padding: 0.35rem 0.7rem;
+    background: var(--p-notebg);
+    margin: 0.2rem 0.3rem 0.2rem 0;
+    font-size: 0.95rem;
+  }
+  .py-313-lesson .py-313-hid {
+    opacity: 0.6;
+    border-style: dashed;
+    font-style: italic;
+  }
+  .py-313-lesson .py-313-dim {
+    opacity: 0.55;
+    font-style: italic;
+  }
+  .py-313-lesson .py-313-legend {
+    font-size: 0.9rem;
+    color: var(--p-muted);
+    margin: -0.8rem 0 1rem;
+  }
+  .py-313-lesson .py-313-play {
+    border: 1px solid var(--p-line);
+    border-radius: 12px;
+    padding: 1rem;
+    margin: 1rem 0;
+    background: var(--p-notebg);
+  }
+  .py-313-lesson .py-313-modes label {
+    display: block;
+    margin: 0.2rem 0;
+    cursor: pointer;
+  }
+  .py-313-lesson .py-313-ctl {
+    display: grid;
+    grid-template-columns: minmax(6rem, auto) 1fr 2.2rem;
+    gap: 0.4rem 0.8rem;
+    align-items: center;
+    margin: 0.8rem 0;
+  }
+  .py-313-lesson .py-313-ctl input[type="range"] {
+    width: 100%;
+  }
+  .py-313-lesson .py-313-ctl input:disabled {
+    opacity: 0.4;
+  }
+  .py-313-lesson .py-313-call {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 0.4rem 0;
+  }
+  .py-313-lesson .py-313-result {
+    min-height: 1.6em;
+  }
+  .py-313-lesson details {
+    margin: 0.5rem 0;
+    border: 1px solid var(--p-line);
+    border-radius: 8px;
+    padding: 0.5rem 0.8rem;
+  }
+  .py-313-lesson summary {
+    cursor: pointer;
+    font-weight: 700;
+    color: var(--p-accent);
+  }
+
+  .py-313-lesson .py-313-alt {
+    background: #f59e0b;
+    border-color: #f59e0b;
+    color: #1a1200;
+    font-weight: 700;
+  }
+  .py-313-lesson .py-313-cap {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--p-muted);
+    margin: 0.9rem 0 -0.7rem;
+  }
+
+  .py-313-lesson .py-313-list {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 1.8rem 0 2rem;
+  }
+  .py-313-lesson .py-313-item {
+    position: relative;
+    min-width: 4rem;
+    padding: 0.55rem 0.8rem;
+    border: 2px solid var(--p-accent);
+    margin-left: -2px;
+    text-align: center;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    background: var(--p-code);
+  }
+  .py-313-lesson .py-313-item:first-child {
+    border-radius: 8px 0 0 8px;
+    margin-left: 0;
+  }
+  .py-313-lesson .py-313-item:last-child {
+    border-radius: 0 8px 8px 0;
+  }
+  .py-313-lesson .py-313-item[data-pos]::after {
+    content: attr(data-pos);
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 3px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--p-accent);
+  }
+  .py-313-lesson .py-313-item[data-neg]::before {
+    content: attr(data-neg);
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    margin-bottom: 3px;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--p-err);
+  }
+  .py-313-lesson .py-313-hl {
+    background: var(--p-accent);
+    color: var(--p-on);
+  }
+  .py-313-lesson .py-313-alias {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    flex-wrap: wrap;
+    margin: 1rem 0;
+  }
+  .py-313-lesson .py-313-names {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+  .py-313-lesson .py-313-arrow {
+    font-size: 1.6rem;
+    color: var(--p-accent);
+  }
+  .py-313-lesson .py-313-use {
+    border-left: 4px solid var(--p-accent);
+    background: var(--p-notebg);
+    padding: 0.6rem 0.9rem;
+    border-radius: 0 8px 8px 0;
+    margin: 1rem 0;
+  }
+  .py-313-lesson .py-313-use p {
+    margin: 0.2rem 0;
+  }
+
+  .py-313-lesson .py-313-flow {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.8rem 1.2rem;
+    margin: 1.2rem 0 1.4rem;
+  }
+  .py-313-lesson .py-313-flow .py-313-list {
+    margin: 0.4rem 0;
+  }
+  .py-313-lesson .py-313-cap {
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: var(--p-muted);
+    margin-bottom: 0.2rem;
+  }
+  .py-313-lesson .py-313-arrowbox {
+    text-align: center;
+  }
+  .py-313-lesson .py-313-skip {
+    opacity: 0.4;
+    text-decoration: line-through;
+  }
+  .py-313-lesson .py-313-empty {
+    border-style: dashed;
+    color: var(--p-muted);
+    font-style: italic;
+  }
+  .py-313-lesson .py-313-word {
+    border-left: 4px solid var(--p-accent);
+    padding: 0.1rem 0 0.1rem 0.8rem;
+    margin: 0.7rem 0;
+  }
+
+  .py-313-lesson .py-313-item[data-n]::before {
+    content: attr(data-n);
+    position: absolute;
+    top: -0.7rem;
+    right: -0.5rem;
+    width: 1.35rem;
+    height: 1.35rem;
+    border-radius: 50%;
+    background: var(--p-ink);
+    color: var(--p-bg, #fff);
+    font-size: 0.72rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .py-313-lesson .py-313-fence {
+    border-style: dashed;
+    border-color: var(--p-err);
+    color: var(--p-err);
+  }
+  .py-313-lesson .py-313-miniwrap {
+    margin: 0.2rem 0 0.6rem;
+  }
+  .py-313-lesson .py-313-miniwrap .py-313-list {
+    margin: 0.5rem 0 1.9rem;
+  }
+  .py-313-lesson .py-313-play {
+    border: 1px solid var(--p-line);
+    border-radius: 12px;
+    padding: 1rem;
+    margin: 1rem 0;
+    background: var(--p-notebg);
+  }
+  .py-313-lesson .py-313-ctl {
+    display: grid;
+    grid-template-columns: minmax(6.5rem, auto) 1fr 2.4rem;
+    gap: 0.4rem 0.8rem;
+    align-items: center;
+    margin: 0.6rem 0;
+  }
+  .py-313-lesson .py-313-ctl input[type="range"] {
+    width: 100%;
+  }
+  .py-313-lesson .py-313-ctl input:disabled {
+    opacity: 0.4;
+  }
+  .py-313-lesson .py-313-expr {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 0.6rem 0 0.2rem;
+  }
+  .py-313-lesson .py-313-result {
+    min-height: 1.6em;
+    font-weight: 700;
+  }
+  .py-313-lesson .py-313-read {
+    color: var(--p-muted);
+    font-size: 0.92rem;
+    margin: 0.2rem 0;
+  }
+  .py-313-lesson .py-313-ctl label {
+    cursor: pointer;
+  }
+
+  .py-313-lesson .py-313-compare {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+    margin: 1rem 0;
+  }
+  @media (max-width: 640px) {
+    .py-313-lesson .py-313-compare {
+      grid-template-columns: 1fr;
+    }
+  }
+  .py-313-lesson .py-313-compare pre {
+    margin: 0.3rem 0;
+  }
+  .py-313-lesson .py-313-parts {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: 0.5rem;
+    margin: 1.2rem 0;
+  }
+  .py-313-lesson .py-313-bracket {
+    font-size: 2.4rem;
+    line-height: 1;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    color: var(--p-muted);
+  }
+  .py-313-lesson .py-313-part {
+    border-radius: 10px;
+    padding: 0.5rem 0.8rem;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-weight: 700;
+    border: 2px solid;
+  }
+  .py-313-lesson .py-313-part small {
+    display: block;
+    font-family: system-ui, sans-serif;
+    font-weight: 400;
+    font-size: 0.78rem;
+    margin-top: 0.2rem;
+    white-space: normal;
+    max-width: 12rem;
+  }
+  .py-313-lesson .py-313-p1 {
+    border-color: var(--p-accent);
+    background: var(--p-notebg);
+  }
+  .py-313-lesson .py-313-p2 {
+    border-color: #d97706;
+    background: rgba(245, 158, 11, 0.15);
+  }
+  .py-313-lesson .py-313-p3 {
+    border-color: var(--p-str);
+    background: rgba(34, 160, 100, 0.14);
+    border-style: dashed;
+  }
+  .py-313-lesson .py-313-play {
+    border: 1px solid var(--p-line);
+    border-radius: 12px;
+    padding: 1rem;
+    margin: 1rem 0;
+    background: var(--p-notebg);
+  }
+  .py-313-lesson .py-313-play label {
+    display: block;
+    margin: 0.4rem 0;
+    font-weight: 700;
+  }
+  .py-313-lesson .py-313-play select {
+    font: inherit;
+    margin-left: 0.5rem;
+    padding: 0.25rem 0.4rem;
+    border-radius: 6px;
+  }
+  .py-313-lesson .py-313-expr {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 0.8rem 0 0.3rem;
+    word-break: break-word;
+  }
+  .py-313-lesson .py-313-board .py-313-list {
+    margin: 0.6rem 0 1.4rem;
+  }
+  .py-313-lesson .py-313-result {
+    font-weight: 700;
+    min-height: 1.6em;
+  }
+
+  .py-313-lesson .py-313-kv {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    margin: 1rem 0 1.4rem;
+  }
+  .py-313-lesson .py-313-kvrow {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .py-313-lesson .py-313-key {
+    min-width: 5rem;
+    padding: 0.4rem 0.7rem;
+    border: 2px solid #d97706;
+    background: rgba(245, 158, 11, 0.15);
+    border-radius: 8px;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    text-align: center;
+  }
+  .py-313-lesson .py-313-val {
+    min-width: 5rem;
+    padding: 0.4rem 0.7rem;
+    border: 2px solid var(--p-accent);
+    background: var(--p-notebg);
+    border-radius: 8px;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    text-align: center;
+  }
+  .py-313-lesson .py-313-kvarrow {
+    color: var(--p-muted);
+    font-size: 1.2rem;
+  }
+  .py-313-lesson .py-313-two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin: 1rem 0;
+  }
+  @media (max-width: 640px) {
+    .py-313-lesson .py-313-two {
+      grid-template-columns: 1fr;
+    }
+  }
+  .py-313-lesson .py-313-lab {
+    border: 1px solid var(--p-line);
+    border-radius: 12px;
+    padding: 1rem;
+    margin: 1rem 0;
+    background: var(--p-notebg);
+  }
+  .py-313-lesson .py-313-lab label {
+    display: block;
+    margin: 0.3rem 0;
+    font-weight: 700;
+  }
+  .py-313-lesson .py-313-lab select {
+    font: inherit;
+    max-width: 100%;
+    margin-top: 0.3rem;
+    padding: 0.3rem 0.4rem;
+    border-radius: 6px;
+    display: block;
+  }
+  .py-313-lesson .py-313-lab button {
+    font: inherit;
+    font-weight: 700;
+    padding: 0.4rem 1rem;
+    margin: 0.6rem 0.5rem 0.3rem 0;
+    border-radius: 8px;
+    border: 2px solid var(--p-accent);
+    background: var(--p-accent);
+    color: var(--p-on);
+    cursor: pointer;
+  }
+  .py-313-lesson .py-313-lab button.py-313-reset {
+    background: transparent;
+    color: var(--p-accent);
+  }
+  .py-313-lesson .py-313-state {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    margin: 0.5rem 0;
+    word-break: break-word;
+  }
+  .py-313-lesson .py-313-ret {
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-weight: 700;
+    margin: 0.4rem 0;
+    word-break: break-word;
+  }
+  .py-313-lesson .py-313-err {
+    color: var(--p-err);
+  }
+
+  .py-313-lesson .py-313-kvrow.py-313-now .py-313-key,
+  .py-313-lesson .py-313-kvrow.py-313-now .py-313-val {
+    box-shadow:
+      0 0 0 3px var(--p-notebg),
+      0 0 0 5px var(--p-accent);
+    font-weight: 700;
+  }
+  .py-313-lesson .py-313-kvrow.py-313-done .py-313-key,
+  .py-313-lesson .py-313-kvrow.py-313-done .py-313-val {
+    opacity: 0.5;
+  }
+  .py-313-lesson .py-313-lab pre.py-313-miniscode {
+    margin: 0.6rem 0;
+    padding: 0.6rem 0.9rem;
+    border-radius: 8px;
+    background: var(--p-code);
+    border-left: 4px solid var(--p-accent);
+    font-size: 0.9rem;
+  }
+  .py-313-lesson .py-313-lab pre.py-313-printed {
+    margin: 0.5rem 0 0;
+    padding: 0.6rem 0.9rem;
+    border-radius: 8px;
+    background: var(--p-out);
+    color: var(--p-outink);
+    min-height: 3.2em;
+    font-size: 0.9rem;
+  }
+</style>
+<div class="py-313-lesson">
+  <h1>Looping through dictionaries</h1>
+  <p class="py-313-lead">
+    You can already store pairs in a dictionary and use its methods. Now we make
+    Python <b>visit every pair by itself</b>. You will learn three ways to loop
+    through a dictionary, how to pick the right one, and the most useful things
+    you can do <em>while</em> looping: filtering, counting, adding up, finding
+    the best, and building new dictionaries. Everything uses things you already
+    know: <code>for</code>, <code>if</code>, lists and the dictionary methods.
+  </p>
+  <nav class="py-313-nav">
+    <a href="#py-313-why">1. Why?</a><a href="#py-313-keys">2. Keys</a
+    ><a href="#py-313-values">3. Values</a><a href="#py-313-items">4. Both</a
+    ><a href="#py-313-watch">5. Watch it</a
+    ><a href="#py-313-which">6. Which way?</a
+    ><a href="#py-313-order">7. Order and sorting</a
+    ><a href="#py-313-filter">8. Filtering</a
+    ><a href="#py-313-count">9. Totals and best</a
+    ><a href="#py-313-build">10. New dictionary</a
+    ><a href="#py-313-change">11. Changing</a
+    ><a href="#py-313-freq">12. Counting things</a
+    ><a href="#py-313-group">13. Grouping</a
+    ><a href="#py-313-search">14. Searching</a
+    ><a href="#py-313-nested">15. Nested values</a
+    ><a href="#py-313-comp">16. Shortcut</a
+    ><a href="#py-313-mistakes">17. Mistakes</a
+    ><a href="#py-313-recap">18. Recap</a>
+  </nav>
+
+  <h2 id="py-313-why">1. Why do we need to loop through a dictionary?</h2>
+  <p>We will use this dictionary of scores in most examples:</p>
+  <div class="py-313-kv">
+    <div class="py-313-kvrow">
+      <span class="py-313-key">&#x27;Ana&#x27;</span
+      ><span class="py-313-kvarrow">→</span><span class="py-313-val">80</span>
+    </div>
+    <div class="py-313-kvrow">
+      <span class="py-313-key">&#x27;Ben&#x27;</span
+      ><span class="py-313-kvarrow">→</span><span class="py-313-val">95</span>
+    </div>
+    <div class="py-313-kvrow">
+      <span class="py-313-key">&#x27;Cara&#x27;</span
+      ><span class="py-313-kvarrow">→</span><span class="py-313-val">65</span>
+    </div>
+  </div>
+  <pre class="py-313-code">scores = {"Ana": 80, "Ben": 95, "Cara": 65}</pre>
+  <p>
+    With what you knew until now, showing every score means typing every key by
+    hand: <code>scores["Ana"]</code>, <code>scores["Ben"]</code>,
+    <code>scores["Cara"]</code>. That is fine for three pairs, but impossible
+    for three thousand. A <code>for</code> loop visits <b>every pair</b> for us.
+    The only new question is: <b>what does the loop variable hold</b>: the key,
+    the value, or both? Python gives you all three options.
+  </p>
+
+  <h2 id="py-313-keys">2. Way one: loop over the keys</h2>
+  <p>
+    If you loop over the dictionary itself, you get its <b>keys</b>, one at a
+    time:
+  </p>
+  <pre class="py-313-code">
+scores = {"Ana": 80, "Ben": 95, "Cara": 65}
+for name in scores:
+    print(name)</pre
+  >
+  <pre class="py-313-out">
+Ana
+Ben
+Cara</pre
+  >
+  <p>
+    Once you have a key, you can fetch its value with square brackets, so a loop
+    over the keys gives you access to <b>both</b>:
+  </p>
+  <pre class="py-313-code">
+scores = {"Ana": 80, "Ben": 95, "Cara": 65}
+for name in scores:
+    print(name, scores[name])</pre
+  >
+  <pre class="py-313-out">
+Ana 80
+Ben 95
+Cara 65</pre
+  >
+  <p>
+    Looping directly over <code>scores</code> is the same as looping over
+    <code>scores.keys()</code>. Name the loop variable after what the keys
+    <em>are</em> (<code>name</code>, not <code>x</code>), so the loop reads like
+    English: “for each name in scores”.
+  </p>
+
+  <h2 id="py-313-values">3. Way two: loop over the values</h2>
+  <p>When you only care about the values, use <code>values()</code>:</p>
+  <pre class="py-313-code">
+scores = {"Ana": 80, "Ben": 95, "Cara": 65}
+total = 0
+for score in scores.values():
+    total = total + score
+print(total)</pre
+  >
+  <pre class="py-313-out">240</pre>
+  <p>
+    (You could use <code>sum(scores.values())</code> here, but the loop shows
+    how it works, and lets you do more than adding.) The catch: with this loop
+    you get the values, but <b>not</b> the keys, so you can’t tell
+    <em>whose</em> score you are looking at.
+  </p>
+
+  <h2 id="py-313-items">4. Way three: keys and values together with items()</h2>
+  <p>
+    The <code>items()</code> method hands out <b>one pair per round</b>. Catch
+    each pair with <b>two loop variables</b>, the key first and the value
+    second:
+  </p>
+  <pre class="py-313-code">
+scores = {"Ana": 80, "Ben": 95, "Cara": 65}
+for name, score in scores.items():
+    print(name, "scored", score)</pre
+  >
+  <pre class="py-313-out">
+Ana scored 80
+Ben scored 95
+Cara scored 65</pre
+  >
+  <div class="py-313-wrap">
+    <table>
+      <tr>
+        <th>Round</th>
+        <th><code>name</code></th>
+        <th><code>score</code></th>
+        <th>Output</th>
+      </tr>
+      <tr>
+        <td>1</td>
+        <td>"Ana"</td>
+        <td>80</td>
+        <td>Ana scored 80</td>
+      </tr>
+      <tr>
+        <td>2</td>
+        <td>"Ben"</td>
+        <td>95</td>
+        <td>Ben scored 95</td>
+      </tr>
+      <tr>
+        <td>3</td>
+        <td>"Cara"</td>
+        <td>65</td>
+        <td>Cara scored 65</td>
+      </tr>
+    </table>
+  </div>
+  <p>
+    This is the same idea as <code>enumerate</code>, which handed out a position
+    and a value. Here, each round hands out a <b>key and a value</b>. The two
+    names can be anything, but the <b>order is fixed</b>: the first catches the
+    key, and the second catches the value.
+  </p>
+
+  <h2 id="py-313-watch">5. Watch the three loops side by side</h2>
+  <p>
+    Pick a loop style, and press <b>Next step</b> to run it one round at a time.
+    Watch which pair is being visited, what the loop variables hold, and what
+    gets printed:
+  </p>
+  <div class="py-313-lab">
+    <label for="py-313-style">Loop style:</label>
+    <select id="py-313-style" class="py-313-style"></select>
+    <pre class="py-313-miniscode"></pre>
+    <div class="py-313-board"></div>
+    <div class="py-313-ret" aria-live="polite"></div>
+    <button type="button" class="py-313-next">Next step</button
+    ><button type="button" class="py-313-reset">Start again</button>
+    <pre class="py-313-printed"></pre>
+  </div>
+
+  <h2 id="py-313-which">6. Which way should I use?</h2>
+  <div class="py-313-wrap">
+    <table>
+      <tr>
+        <th>I need…</th>
+        <th>Loop</th>
+      </tr>
+      <tr>
+        <td>Only the <b>keys</b></td>
+        <td><code>for key in d:</code></td>
+      </tr>
+      <tr>
+        <td>Only the <b>values</b></td>
+        <td><code>for value in d.values():</code></td>
+      </tr>
+      <tr>
+        <td><b>Both</b> the key and the value</td>
+        <td><code>for key, value in d.items():</code> (clearest)</td>
+      </tr>
+      <tr>
+        <td>Both, and to <b>change</b> the value in the dictionary</td>
+        <td><code>for key in d:</code> then <code>d[key] = ...</code></td>
+      </tr>
+    </table>
+  </div>
+  <p>
+    When in doubt, use <code>items()</code>. It gives you everything, and the
+    names make the code easy to read.
+  </p>
+
+  <h2 id="py-313-order">7. Order, sorting and numbering</h2>
+  <p>
+    A loop visits the pairs in the <b>order they were added</b>. To change the
+    order, sort the keys:
+  </p>
+  <pre class="py-313-code">
+stock = {"pear": 3, "apple": 5, "fig": 2}
+for fruit in sorted(stock):
+    print(fruit, stock[fruit])</pre
+  >
+  <pre class="py-313-out">
+apple 5
+fig 2
+pear 3</pre
+  >
+  <p>
+    To go from <b>biggest value to smallest</b>, sort the keys
+    <em>by their values</em>. The trick is <code>key=stock.get</code>, which
+    tells <code>sorted</code> to look up each fruit’s amount and compare those:
+  </p>
+  <pre class="py-313-code">
+stock = {"pear": 3, "apple": 5, "fig": 2}
+for fruit in sorted(stock, key=stock.get, reverse=True):
+    print(fruit, stock[fruit])</pre
+  >
+  <pre class="py-313-out">
+apple 5
+pear 3
+fig 2</pre
+  >
+  <p>And <code>enumerate</code> adds numbers, as you have seen with lists:</p>
+  <pre class="py-313-code">
+scores = {"Ana": 80, "Ben": 95, "Cara": 65}
+for number, name in enumerate(scores, 1):
+    print(number, name)</pre
+  >
+  <pre class="py-313-out">
+1 Ana
+2 Ben
+3 Cara</pre
+  >
+
+  <h2 id="py-313-filter">8. Doing something only for some pairs</h2>
+  <p>
+    Put an <code>if</code> inside the loop to act on the pairs you care about.
+    You can print, or <b>collect them into a list</b>:
+  </p>
+  <pre class="py-313-code">
+scores = {"Ana": 80, "Ben": 95, "Cara": 65}
+passed = []
+for name, score in scores.items():
+    if score >= 70:
+        passed.append(name)
+print(passed)
+for name, score in scores.items():
+    if score >= 90:
+        print(name, "is excellent")</pre
+  >
+  <pre class="py-313-out">
+['Ana', 'Ben']
+Ben is excellent</pre
+  >
+  <p>
+    It is the recipe from the list lessons: make an empty list, loop,
+    <code>if</code>, <code>append</code>, use it afterwards. The only change is
+    that the loop reads a dictionary.
+  </p>
+
+  <h2 id="py-313-count">9. Adding up, counting and finding the best</h2>
+  <p>
+    Keep a variable <b>outside the loop</b> that remembers things from round to
+    round:
+  </p>
+  <pre class="py-313-code">
+scores = {"Ana": 80, "Ben": 95, "Cara": 65}
+total = 0
+count = 0
+for score in scores.values():
+    total = total + score
+    count = count + 1
+print(total, count, total / count)</pre
+  >
+  <pre class="py-313-out">240 3 80.0</pre>
+  <p>
+    To find the <b>best</b> pair, remember the best name and score seen so far,
+    and replace them whenever something beats them. Start from the first pair,
+    so it works for any scores:
+  </p>
+  <pre class="py-313-code">
+scores = {"Ana": 80, "Ben": 95, "Cara": 65}
+best_name = list(scores)[0]
+best_score = scores[best_name]
+for name, score in scores.items():
+    if score > best_score:
+        best_name = name
+        best_score = score
+print(best_name, best_score)</pre
+  >
+  <pre class="py-313-out">Ben 95</pre>
+  <p>
+    There is a shortcut for the name alone: <code>max()</code> with the same
+    <code>key=</code> trick as before:
+  </p>
+  <pre class="py-313-code">
+scores = {"Ana": 80, "Ben": 95, "Cara": 65}
+print(max(scores, key=scores.get))
+print(min(scores, key=scores.get))</pre
+  >
+  <pre class="py-313-out">
+Ben
+Cara</pre
+  >
+
+  <h2 id="py-313-build">10. Building a new dictionary while looping</h2>
+  <p>
+    Start with an <b>empty dictionary</b> <code>{}</code>, and add a pair each
+    round, just like <code>append</code> builds a list. Here we make a “curved”
+    copy, with 5 extra marks. The original stays the same:
+  </p>
+  <pre class="py-313-code">
+scores = {"Ana": 80, "Ben": 95, "Cara": 65}
+curved = {}
+for name, score in scores.items():
+    curved[name] = score + 5
+print(curved)
+print(scores)</pre
+  >
+  <pre class="py-313-out">
+{'Ana': 85, 'Ben': 100, 'Cara': 70}
+{'Ana': 80, 'Ben': 95, 'Cara': 65}</pre
+  >
+  <p>Add an <code>if</code>, and you <b>filter</b> into a new dictionary:</p>
+  <pre class="py-313-code">
+scores = {"Ana": 80, "Ben": 95, "Cara": 65}
+passed = {}
+for name, score in scores.items():
+    if score >= 70:
+        passed[name] = score
+print(passed)</pre
+  >
+  <pre class="py-313-out">{'Ana': 80, 'Ben': 95}</pre>
+
+  <h2 id="py-313-change">11. Changing the dictionary you are looping over</h2>
+  <p>
+    <b>Changing values is safe.</b> Loop over the keys, and assign to each one.
+    The keys don’t change, only the values:
+  </p>
+  <pre class="py-313-code">
+scores = {"Ana": 80, "Ben": 95, "Cara": 65}
+for name in scores:
+    scores[name] = scores[name] + 5
+print(scores)</pre
+  >
+  <pre class="py-313-out">{'Ana': 85, 'Ben': 100, 'Cara': 70}</pre>
+  <p>
+    But, as with lists, <b>the loop variable is just a copy</b>. This does
+    <em>not</em> change the dictionary:
+  </p>
+  <pre class="py-313-code">
+scores = {"Ana": 80, "Ben": 95, "Cara": 65}
+for name, score in scores.items():
+    score = score + 5
+print(scores)</pre
+  >
+  <pre class="py-313-out">{'Ana': 80, 'Ben': 95, 'Cara': 65}</pre>
+  <p>
+    <b>Adding or removing pairs is not safe.</b> Python stops you with an error,
+    because the dictionary would change size in the middle of the loop:
+  </p>
+  <pre class="py-313-code">
+scores = {"Ana": 80, "Ben": 95, "Cara": 65}
+for name in scores:
+    if scores[name] < 70:
+        del scores[name]</pre
+  >
+  <pre class="py-313-out">
+RuntimeError: dictionary changed size during iteration</pre
+  >
+  <p>
+    The safe fix is the same as with lists: <b>loop over a copy</b> of the keys,
+    and change the original. <code>list(scores)</code> makes a list of the keys:
+  </p>
+  <pre class="py-313-code">
+scores = {"Ana": 80, "Ben": 95, "Cara": 65}
+for name in list(scores):
+    if scores[name] < 70:
+        del scores[name]
+print(scores)</pre
+  >
+  <pre class="py-313-out">{'Ana': 80, 'Ben': 95}</pre>
+  <p>
+    Often, an even simpler option is to <b>build a new dictionary</b> of the
+    pairs you want to keep, as in section 10.
+  </p>
+
+  <h2 id="py-313-freq">12. Counting things: a dictionary as a tally</h2>
+  <p>
+    This is one of the most useful dictionary jobs. We loop over
+    <em>something else</em> (here, the letters of a word), and use a dictionary
+    to <b>count how many times each thing appears</b>. For each letter, add 1 to
+    its count. <code>get(letter, 0)</code> gives 0 the first time a letter is
+    seen:
+  </p>
+  <pre class="py-313-code">
+counts = {}
+for letter in "banana":
+    counts[letter] = counts.get(letter, 0) + 1
+print(counts)</pre
+  >
+  <pre class="py-313-out">{'b': 1, 'a': 3, 'n': 2}</pre>
+  <p>
+    Follow it round by round: <code>b</code> is new, so its count starts at 0 +
+    1. The first <code>a</code> becomes 1, then 2, then 3 as more come along.
+    Without <code>get</code>, the first time a letter appears would fail:
+  </p>
+  <pre class="py-313-code">
+counts = {}
+counts["a"] = counts["a"] + 1</pre
+  >
+  <pre class="py-313-out">KeyError: 'a'</pre>
+
+  <h2 id="py-313-group">13. Grouping into lists</h2>
+  <p>
+    A dictionary whose values are <b>lists</b> can sort things into groups. Make
+    the groups first, and then <code>append</code> to the right one:
+  </p>
+  <pre class="py-313-code">
+scores = {"Ana": 80, "Ben": 95, "Cara": 65}
+result = {"pass": [], "fail": []}
+for name, score in scores.items():
+    if score >= 70:
+        result["pass"].append(name)
+    else:
+        result["fail"].append(name)
+print(result)</pre
+  >
+  <pre class="py-313-out">{'pass': ['Ana', 'Ben'], 'fail': ['Cara']}</pre>
+
+  <h2 id="py-313-search">14. Searching</h2>
+  <p>
+    To find the <b>key</b> that has a certain value, loop over the pairs, test
+    the value, and <code>break</code> when you find it:
+  </p>
+  <pre class="py-313-code">
+scores = {"Ana": 80, "Ben": 95, "Cara": 65}
+for name, score in scores.items():
+    if score == 95:
+        print("Found", name)
+        break</pre
+  >
+  <pre class="py-313-out">Found Ben</pre>
+
+  <h2 id="py-313-nested">15. When the values are lists or dictionaries</h2>
+  <p>
+    The value you get from a loop can be a list, and then everything you know
+    about lists applies:
+  </p>
+  <pre class="py-313-code">
+marks = {"Ana": [80, 90], "Ben": [60, 90, 75]}
+for name, results in marks.items():
+    print(name, sum(results) / len(results))</pre
+  >
+  <pre class="py-313-out">
+Ana 85.0
+Ben 75.0</pre
+  >
+  <p>Or a dictionary. Then use the brackets on the value, to reach inside:</p>
+  <pre class="py-313-code">
+people = {"Ana": {"age": 8, "city": "Paris"}, "Ben": {"age": 25, "city": "Rome"}}
+for name, info in people.items():
+    print(name, info["age"], info["city"])</pre
+  >
+  <pre class="py-313-out">
+Ana 8 Paris
+Ben 25 Rome</pre
+  >
+
+  <h2 id="py-313-comp">16. Optional shortcut: dictionary comprehensions</h2>
+  <p>
+    You have met list comprehensions. The same idea builds a <b>dictionary</b>,
+    using curly braces and a <code>key: value</code> pair at the front. These
+    two lines do the jobs of sections 10 in one line each. Use them once the
+    loops above feel comfortable:
+  </p>
+  <pre class="py-313-code">
+scores = {"Ana": 80, "Ben": 95, "Cara": 65}
+curved = {name: score + 5 for name, score in scores.items()}
+passed = {name: score for name, score in scores.items() if score >= 70}
+print(curved)
+print(passed)</pre
+  >
+  <pre class="py-313-out">
+{'Ana': 85, 'Ben': 100, 'Cara': 70}
+{'Ana': 80, 'Ben': 95}</pre
+  >
+
+  <h2 id="py-313-mistakes">17. Common mistakes</h2>
+  <p>
+    Forgetting <code>items()</code> is the classic one. Looping over the
+    dictionary gives only the keys, so Python can’t split a key into two names:
+  </p>
+  <pre class="py-313-code">
+for name, score in {"Ana": 80}:
+    print(name)</pre
+  >
+  <pre class="py-313-out">
+ValueError: too many values to unpack (expected 2)</pre
+  >
+  <div class="py-313-wrap">
+    <table>
+      <tr>
+        <th>Mistake</th>
+        <th>What happens</th>
+        <th>Fix</th>
+      </tr>
+      <tr>
+        <td><code>for name, score in scores:</code></td>
+        <td><code>ValueError</code>, since you only get keys</td>
+        <td><code>scores.items()</code></td>
+      </tr>
+      <tr>
+        <td>Expecting <code>for x in d:</code> to give values</td>
+        <td><code>x</code> is the <b>key</b></td>
+        <td>Use <code>d.values()</code> or <code>d[x]</code></td>
+      </tr>
+      <tr>
+        <td>Changing the loop variable (<code>score = score + 5</code>)</td>
+        <td>The dictionary doesn’t change</td>
+        <td>Assign to <code>d[name]</code></td>
+      </tr>
+      <tr>
+        <td>Adding or deleting pairs while looping</td>
+        <td><code>RuntimeError</code></td>
+        <td>Loop over <code>list(d)</code>, or build a new dictionary</td>
+      </tr>
+      <tr>
+        <td><code>counts[x] = counts[x] + 1</code> for a new key</td>
+        <td><code>KeyError</code></td>
+        <td><code>counts.get(x, 0) + 1</code></td>
+      </tr>
+      <tr>
+        <td><code>total = 0</code> inside the loop</td>
+        <td>It resets every round</td>
+        <td>Set it once, before the loop</td>
+      </tr>
+      <tr>
+        <td>Making the result dictionary inside the loop</td>
+        <td>It restarts every round</td>
+        <td>Create <code>{}</code> before the loop</td>
+      </tr>
+      <tr>
+        <td>
+          Swapping the order <code>score, name</code> in <code>items()</code>
+        </td>
+        <td>The names hold the wrong things</td>
+        <td>Key first, value second</td>
+      </tr>
+    </table>
+  </div>
+
+  <h2 id="py-313-recap">18. Recap</h2>
+  <div class="py-313-wrap">
+    <table>
+      <tr>
+        <th>I want to…</th>
+        <th>Use</th>
+      </tr>
+      <tr>
+        <td>Visit every key</td>
+        <td><code>for key in d:</code></td>
+      </tr>
+      <tr>
+        <td>Visit every value</td>
+        <td><code>for value in d.values():</code></td>
+      </tr>
+      <tr>
+        <td>Visit every pair</td>
+        <td><code>for key, value in d.items():</code></td>
+      </tr>
+      <tr>
+        <td>Go through in sorted order</td>
+        <td>
+          <code>sorted(d)</code>, or
+          <code>sorted(d, key=d.get, reverse=True)</code>
+        </td>
+      </tr>
+      <tr>
+        <td>Add up, count, find the best</td>
+        <td>A variable before the loop; <code>max(d, key=d.get)</code></td>
+      </tr>
+      <tr>
+        <td>Build a new dictionary</td>
+        <td><code>new = {}</code> then <code>new[key] = value</code></td>
+      </tr>
+      <tr>
+        <td>Change values in place</td>
+        <td><code>for key in d:</code> then <code>d[key] = ...</code></td>
+      </tr>
+      <tr>
+        <td>Delete while looping</td>
+        <td>Loop over <code>list(d)</code></td>
+      </tr>
+      <tr>
+        <td>Count how often things appear</td>
+        <td><code>counts[x] = counts.get(x, 0) + 1</code></td>
+      </tr>
+      <tr>
+        <td>Group things</td>
+        <td>A dictionary of lists, and <code>append</code></td>
+      </tr>
+    </table>
+  </div>
+  <div class="py-313-good">
+    <p>
+      <b>Remember:</b> a loop over a dictionary gives you the <em>keys</em>. For
+      values, use <code>values()</code>. For both, use <code>items()</code> with
+      two names. Never add or remove pairs from the dictionary you are looping
+      over, and keep your totals, counters and result containers
+      <em>outside</em> the loop.
+    </p>
+  </div>
+</div>
+<script>
+  (function () {
+    var re =
+      /(#.*$)|(f?"[^"\n]*"|f?'[^'\n]*')|\b(print|input|int|str|range|len|list|max|min|sum|sorted|type|enumerate|slice|dict|enumerate)\b|\b(if|elif|else|and|or|not|True|False|None|match|case|as|for|in|break|continue|del)\b/gm;
+    document
+      .querySelectorAll(".py-313-lesson pre.py-313-code")
+      .forEach(function (el) {
+        var t = el.textContent
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;");
+        el.innerHTML = t.replace(re, function (m, c, s, b, k) {
+          return c
+            ? '<span class="py-313-c">' + c + "</span>"
+            : s
+              ? '<span class="py-313-s">' + s + "</span>"
+              : b
+                ? '<span class="py-313-b">' + b + "</span>"
+                : '<span class="py-313-k">' + k + "</span>";
+        });
+      });
+  })();
+</script>
+<script>
+  (function () {
+    var root = document.querySelector(".py-313-lab");
+    if (!root || root.getAttribute("data-ready")) return;
+    root.setAttribute("data-ready", "1");
+    var q = function (s) {
+      return root.querySelector(s);
+    };
+    var data = [
+      ["Ana", 80],
+      ["Ben", 95],
+      ["Cara", 65],
+    ];
+    var styles = [
+      {
+        t: "for name in scores:  (keys)",
+        code: "for name in scores:\n    print(name)",
+        vars: function (p) {
+          return "name = '" + p[0] + "'";
+        },
+        out: function (p) {
+          return p[0];
+        },
+      },
+      {
+        t: "for score in scores.values():  (values)",
+        code: "for score in scores.values():\n    print(score)",
+        vars: function (p) {
+          return "score = " + p[1];
+        },
+        out: function (p) {
+          return String(p[1]);
+        },
+      },
+      {
+        t: "for name, score in scores.items():  (both)",
+        code: "for name, score in scores.items():\n    print(name, score)",
+        vars: function (p) {
+          return "name = '" + p[0] + "',  score = " + p[1];
+        },
+        out: function (p) {
+          return p[0] + " " + p[1];
+        },
+      },
+    ];
+    var sel = q(".py-313-style"),
+      idx = 0;
+    styles.forEach(function (s, i) {
+      var o = document.createElement("option");
+      o.value = String(i);
+      o.textContent = s.t;
+      sel.appendChild(o);
+    });
+    function render() {
+      var s = styles[+sel.value],
+        h = '<div class="py-313-kv">',
+        i,
+        lines = [];
+      for (i = 0; i < data.length; i++) {
+        var c =
+          "py-313-kvrow" +
+          (i === idx - 1 ? " py-313-now" : "") +
+          (i < idx - 1 ? " py-313-done" : "");
+        h +=
+          '<div class="' +
+          c +
+          '"><span class="py-313-key">\'' +
+          data[i][0] +
+          '\'</span><span class="py-313-kvarrow">→</span><span class="py-313-val">' +
+          data[i][1] +
+          "</span></div>";
+      }
+      q(".py-313-board").innerHTML = h + "</div>";
+      q(".py-313-miniscode").textContent = s.code;
+      if (idx === 0) {
+        q(".py-313-ret").textContent =
+          "Press “Next step” to visit the first pair.";
+        q(".py-313-printed").textContent = "";
+      } else {
+        q(".py-313-ret").textContent =
+          "Round " +
+          idx +
+          ":   " +
+          s.vars(data[idx - 1]) +
+          (idx === data.length ? "   (last round)" : "");
+        for (i = 0; i < idx; i++) lines.push(s.out(data[i]));
+        q(".py-313-printed").textContent = lines.join("\n");
+      }
+      q(".py-313-next").disabled = idx >= data.length;
+    }
+    sel.addEventListener("change", function () {
+      idx = 0;
+      render();
+    });
+    q(".py-313-next").addEventListener("click", function () {
+      if (idx < data.length) {
+        idx++;
+        render();
+      }
+    });
+    q(".py-313-reset").addEventListener("click", function () {
+      idx = 0;
+      render();
+    });
+    render();
+  })();
+</script>
