@@ -1,0 +1,974 @@
+<style>
+  .py-313-practice-container {
+    max-width: 820px;
+    margin: 0 auto;
+    padding: 1rem 0 4rem;
+    font-family:
+      system-ui,
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      Roboto,
+      sans-serif;
+    color: #e2e8f0;
+  }
+  .py-313-practice-header {
+    background: linear-gradient(
+      135deg,
+      rgba(56, 189, 248, 0.12),
+      rgba(16, 185, 129, 0.08)
+    );
+    border: 1px solid rgba(56, 189, 248, 0.25);
+    border-radius: 16px;
+    padding: 1.75rem 2rem;
+    margin-bottom: 2.25rem;
+  }
+  .py-313-practice-header h1 {
+    font-size: 1.85rem;
+    font-weight: 800;
+    color: #f8fafc;
+    margin: 0 0 0.75rem 0;
+    letter-spacing: -0.02em;
+  }
+  .py-313-practice-rule {
+    background: rgba(245, 158, 11, 0.12);
+    border-left: 4px solid #f59e0b;
+    padding: 0.85rem 1.15rem;
+    border-radius: 0 10px 10px 0;
+    font-size: 1.05rem;
+    color: #fef3c7;
+    margin: 0;
+  }
+  .py-313-practice-rule code {
+    background: rgba(0, 0, 0, 0.35);
+    padding: 0.15rem 0.45rem;
+    border-radius: 6px;
+    color: #fcd34d;
+    font-weight: 600;
+  }
+  .py-313-question-card {
+    background: #0f172a;
+    border: 1px solid #1e293b;
+    border-left: 5px solid #38bdf8;
+    border-radius: 14px;
+    padding: 1.75rem 2rem;
+    margin-bottom: 1.75rem;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4);
+    transition:
+      transform 0.18s ease,
+      border-color 0.18s ease,
+      box-shadow 0.18s ease;
+  }
+  .py-313-question-card:hover {
+    border-color: #334155;
+    border-left-color: #7dd3fc;
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px -5px rgba(0, 0, 0, 0.55);
+  }
+  .py-313-q-top {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 0.9rem;
+  }
+  .py-313-q-badge {
+    background: rgba(56, 189, 248, 0.16);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.35);
+    font-size: 0.85rem;
+    font-weight: 800;
+    padding: 0.25rem 0.7rem;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .py-313-q-topic {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #94a3b8;
+  }
+  .py-313-q-prompt {
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.6;
+    color: #f8fafc;
+    margin: 0 0 1.15rem 0;
+  }
+  .py-313-q-prompt code {
+    background: #1e293b;
+    color: #7dd3fc;
+    padding: 0.2rem 0.5rem;
+    border-radius: 6px;
+    font-size: 1.1rem;
+    border: 1px solid #334155;
+  }
+  .py-313-prompt-code {
+    background: #020617;
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+    padding: 0.9rem 1.1rem;
+    font-size: 1.05rem;
+    font-weight: 400;
+    color: #f8fafc;
+    overflow-x: auto;
+    margin: 0.85rem 0 0 0;
+  }
+  .py-313-expected-box {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    background: #020617;
+    border: 1px dashed #334155;
+    border-radius: 10px;
+    padding: 0.85rem 1.15rem;
+    margin-bottom: 1.35rem;
+  }
+  .py-313-expected-label {
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #64748b;
+  }
+  .py-313-expected-output {
+    font-family:
+      ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #34d399;
+    background: rgba(16, 185, 129, 0.1);
+    padding: 0.25rem 0.65rem;
+    border-radius: 6px;
+  }
+  .py-313-help-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  details.py-313-clue-box,
+  details.py-313-answer-box {
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #1e293b;
+    background: rgba(15, 23, 42, 0.6);
+  }
+  details.py-313-clue-box summary,
+  details.py-313-answer-box summary {
+    list-style: none;
+    cursor: pointer;
+    padding: 0.8rem 1.1rem;
+    font-size: 0.98rem;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+    transition: background 0.15s ease;
+  }
+  details.py-313-clue-box summary::-webkit-details-marker,
+  details.py-313-answer-box summary::-webkit-details-marker {
+    display: none;
+  }
+  details.py-313-clue-box summary {
+    color: #fbbf24;
+    background: rgba(245, 158, 11, 0.08);
+  }
+  details.py-313-clue-box summary:hover {
+    background: rgba(245, 158, 11, 0.15);
+  }
+  details.py-313-answer-box summary {
+    color: #34d399;
+    background: rgba(16, 185, 129, 0.08);
+  }
+  details.py-313-answer-box summary:hover {
+    background: rgba(16, 185, 129, 0.15);
+  }
+  details.py-313-clue-box summary::after,
+  details.py-313-answer-box summary::after {
+    content: "Click to reveal";
+    font-size: 0.8rem;
+    font-weight: 500;
+    opacity: 0.75;
+  }
+  details.py-313-clue-box[open] summary::after,
+  details.py-313-answer-box[open] summary::after {
+    content: "Hide";
+  }
+  .py-313-drawer-content {
+    padding: 1.1rem 1.25rem;
+    border-top: 1px solid #1e293b;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #cbd5e1;
+    background: #090d16;
+  }
+  .py-313-drawer-content pre {
+    background: #020617;
+    border: 1px solid #1e293b;
+    border-radius: 8px;
+    padding: 0.9rem 1.1rem;
+    font-size: 1.05rem;
+    color: #f8fafc;
+    overflow-x: auto;
+    margin: 0 0 0.85rem 0;
+  }
+  .py-313-drawer-content code {
+    background: #1e293b;
+    color: #e2e8f0;
+    padding: 0.15rem 0.4rem;
+    border-radius: 5px;
+    font-size: 0.95rem;
+  }
+  .py-313-lesson-ref {
+    display: inline-block;
+    margin-top: 0.35rem;
+    font-size: 0.9rem;
+    color: #93c5fd;
+    background: rgba(59, 130, 246, 0.12);
+    border: 1px solid rgba(59, 130, 246, 0.25);
+    padding: 0.3rem 0.7rem;
+    border-radius: 6px;
+  }
+</style>
+<main class="py-313-practice-container">
+  <header class="py-313-practice-header">
+    <h1>Practice: Looping Through Dictionaries</h1>
+    <p class="py-313-practice-rule">
+      <span
+        ><strong>Rule:</strong> Use only <code>for</code> loops,
+        <code>if / else</code>, dictionaries and their methods
+        (<code>items()</code>, <code>values()</code>, <code>get()</code>…),
+        lists, <code>enumerate()</code>, <code>sorted()</code>,
+        <code>max()</code> and <code>print()</code>. No loops inside loops and
+        no <code>input()</code>. You <strong>MUST</strong> print
+        <strong>EXACTLY</strong> what each question asks for. Before you write
+        the loop, ask: do I need the <strong>key</strong>, the
+        <strong>value</strong>, or <strong>both</strong>?</span
+      >
+    </p>
+  </header>
+
+  <!-- Q1 -->
+  <article class="py-313-question-card">
+    <div class="py-313-q-top">
+      <span class="py-313-q-badge">Question 01</span
+      ><span class="py-313-q-topic">Every name</span>
+    </div>
+    <p class="py-313-q-prompt">
+      Create <code>scores = {"Ana": 80, "Ben": 95, "Cara": 65}</code>. Use a
+      loop to print <strong>every name</strong>, each on its own line.
+    </p>
+    <div class="py-313-expected-box">
+      <span class="py-313-expected-label">Expected Output</span
+      ><span class="py-313-expected-output">Ana<br />Ben<br />Cara</span>
+    </div>
+    <div class="py-313-help-actions">
+      <details class="py-313-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-313-drawer-content">
+          If you loop directly over a dictionary, the loop variable holds the
+          <strong>keys</strong>.
+        </div>
+      </details>
+      <details class="py-313-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-313-drawer-content">
+          <pre>
+scores = {"Ana": 80, "Ben": 95, "Cara": 65}
+for name in scores:
+    print(name)</pre
+          >
+          <p>
+            A loop over the dictionary itself hands out its keys, one per round,
+            in the order they were added.
+          </p>
+          <span class="py-313-lesson-ref"
+            >📖 Review in lesson: Section 2 (Way one: loop over the keys)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q2 -->
+  <article class="py-313-question-card">
+    <div class="py-313-q-top">
+      <span class="py-313-q-badge">Question 02</span
+      ><span class="py-313-q-topic">Who scored what</span>
+    </div>
+    <p class="py-313-q-prompt">
+      Using the same <code>scores</code> dictionary, print one line per person,
+      like <code>Ana scored 80</code>. You need <strong>both</strong> the key
+      and the value in each round.
+    </p>
+    <div class="py-313-expected-box">
+      <span class="py-313-expected-label">Expected Output</span
+      ><span class="py-313-expected-output"
+        >Ana scored 80<br />Ben scored 95<br />Cara scored 65</span
+      >
+    </div>
+    <div class="py-313-help-actions">
+      <details class="py-313-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-313-drawer-content">
+          Which dictionary method hands out one <strong>pair</strong> per round?
+          Catch it with two loop variables, the key first and the value second.
+        </div>
+      </details>
+      <details class="py-313-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-313-drawer-content">
+          <pre>
+scores = {"Ana": 80, "Ben": 95, "Cara": 65}
+for name, score in scores.items():
+    print(name, "scored", score)</pre
+          >
+          <p>
+            <code>items()</code> gives a pair each round. The first name catches
+            the key and the second catches the value.
+          </p>
+          <span class="py-313-lesson-ref"
+            >📖 Review in lesson: Section 4 (Way three: keys and values together
+            with items())</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q3 -->
+  <article class="py-313-question-card">
+    <div class="py-313-q-top">
+      <span class="py-313-q-badge">Question 03</span
+      ><span class="py-313-q-topic">Add them up</span>
+    </div>
+    <p class="py-313-q-prompt">
+      Using the same <code>scores</code> dictionary, add up all the scores with
+      a loop (do not use <code>sum()</code>), and print the total exactly as
+      shown.
+    </p>
+    <div class="py-313-expected-box">
+      <span class="py-313-expected-label">Expected Output</span
+      ><span class="py-313-expected-output">Total: 240</span>
+    </div>
+    <div class="py-313-help-actions">
+      <details class="py-313-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-313-drawer-content">
+          You only need the <strong>values</strong>. Start a variable at
+          <code>0</code> <em>before</em> the loop, and print it once
+          <em>after</em> the loop.
+        </div>
+      </details>
+      <details class="py-313-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-313-drawer-content">
+          <pre>
+scores = {"Ana": 80, "Ben": 95, "Cara": 65}
+total = 0
+for score in scores.values():
+    total = total + score
+print("Total:", total)</pre
+          >
+          <p>
+            <code>total</code> remembers its value from round to round: 80, 175,
+            240. The last <code>print</code> is not indented, so it runs once.
+          </p>
+          <span class="py-313-lesson-ref"
+            >📖 Review in lesson: Section 3 (Way two: loop over the
+            values)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q4 -->
+  <article class="py-313-question-card">
+    <div class="py-313-q-top">
+      <span class="py-313-q-badge">Question 04</span
+      ><span class="py-313-q-topic">The excellent ones</span>
+    </div>
+    <p class="py-313-q-prompt">
+      Using the same <code>scores</code> dictionary, print the
+      <strong>name</strong> of everyone whose score is
+      <strong>90 or more</strong>, each on its own line.
+    </p>
+    <div class="py-313-expected-box">
+      <span class="py-313-expected-label">Expected Output</span
+      ><span class="py-313-expected-output">Ben</span>
+    </div>
+    <div class="py-313-help-actions">
+      <details class="py-313-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-313-drawer-content">
+          You need the key (to print) and the value (to test), so loop over
+          <code>items()</code> and put an <code>if</code> inside the loop.
+        </div>
+      </details>
+      <details class="py-313-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-313-drawer-content">
+          <pre>
+scores = {"Ana": 80, "Ben": 95, "Cara": 65}
+for name, score in scores.items():
+    if score &gt;= 90:
+        print(name)</pre
+          >
+          <p>
+            Only Ben passes the test <code>score &gt;= 90</code>, so only his
+            name is printed.
+          </p>
+          <span class="py-313-lesson-ref"
+            >📖 Review in lesson: Section 8 (Doing something only for some
+            pairs)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q5 -->
+  <article class="py-313-question-card">
+    <div class="py-313-q-top">
+      <span class="py-313-q-badge">Question 05</span
+      ><span class="py-313-q-topic">A numbered list</span>
+    </div>
+    <p class="py-313-q-prompt">
+      Using the same <code>scores</code> dictionary, print the names as a
+      <strong>numbered list starting at 1</strong>, each on its own line, like
+      <code>1 Ana</code>.
+    </p>
+    <div class="py-313-expected-box">
+      <span class="py-313-expected-label">Expected Output</span
+      ><span class="py-313-expected-output">1 Ana<br />2 Ben<br />3 Cara</span>
+    </div>
+    <div class="py-313-help-actions">
+      <details class="py-313-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-313-drawer-content">
+          You already know a function that adds numbers to a loop. A second
+          number in it says where counting starts.
+        </div>
+      </details>
+      <details class="py-313-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-313-drawer-content">
+          <pre>
+scores = {"Ana": 80, "Ben": 95, "Cara": 65}
+for number, name in enumerate(scores, 1):
+    print(number, name)</pre
+          >
+          <p>
+            <code>enumerate(scores, 1)</code> hands out a number (from 1) and a
+            key in every round.
+          </p>
+          <span class="py-313-lesson-ref"
+            >📖 Review in lesson: Section 7 (Order, sorting and numbering)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q6 -->
+  <article class="py-313-question-card">
+    <div class="py-313-q-top">
+      <span class="py-313-q-badge">Question 06</span
+      ><span class="py-313-q-topic">Who passed?</span>
+    </div>
+    <p class="py-313-q-prompt">
+      Using the same <code>scores</code> dictionary, build a
+      <strong>list</strong> called <code>passed</code> with the names of
+      everyone who scored <strong>70 or more</strong>. Print the list.
+    </p>
+    <div class="py-313-expected-box">
+      <span class="py-313-expected-label">Expected Output</span
+      ><span class="py-313-expected-output">['Ana', 'Ben']</span>
+    </div>
+    <div class="py-313-help-actions">
+      <details class="py-313-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-313-drawer-content">
+          Make an empty list <strong>before</strong> the loop. Inside the loop,
+          <code>append</code> the <strong>name</strong> (the key) when the score
+          passes the test.
+        </div>
+      </details>
+      <details class="py-313-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-313-drawer-content">
+          <pre>
+scores = {"Ana": 80, "Ben": 95, "Cara": 65}
+passed = []
+for name, score in scores.items():
+    if score &gt;= 70:
+        passed.append(name)
+print(passed)</pre
+          >
+          <p>
+            This is the list recipe you already know: an empty list, a loop, an
+            <code>if</code>, and an <code>append</code>. Cara (65) is left out.
+          </p>
+          <span class="py-313-lesson-ref"
+            >📖 Review in lesson: Section 8 (Doing something only for some
+            pairs)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q7 -->
+  <article class="py-313-question-card">
+    <div class="py-313-q-top">
+      <span class="py-313-q-badge">Question 07</span
+      ><span class="py-313-q-topic">A curved copy</span>
+    </div>
+    <p class="py-313-q-prompt">
+      Using the same <code>scores</code> dictionary, build a
+      <strong>new dictionary</strong> called <code>curved</code> where every
+      score has <strong>5 added</strong>. Print <code>curved</code> on the first
+      line, and the <strong>original</strong> <code>scores</code> on the second
+      line.
+    </p>
+    <div class="py-313-expected-box">
+      <span class="py-313-expected-label">Expected Output</span
+      ><span class="py-313-expected-output"
+        >{'Ana': 85, 'Ben': 100, 'Cara': 70}<br />{'Ana': 80, 'Ben': 95, 'Cara':
+        65}</span
+      >
+    </div>
+    <div class="py-313-help-actions">
+      <details class="py-313-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-313-drawer-content">
+          Start with an empty dictionary <code>{}</code> before the loop, and
+          add one pair per round: <code>curved[name] = ...</code>.
+        </div>
+      </details>
+      <details class="py-313-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-313-drawer-content">
+          <pre>
+scores = {"Ana": 80, "Ben": 95, "Cara": 65}
+curved = {}
+for name, score in scores.items():
+    curved[name] = score + 5
+print(curved)
+print(scores)</pre
+          >
+          <p>
+            The new dictionary is filled one pair at a time. The original is
+            only read, so it stays unchanged.
+          </p>
+          <span class="py-313-lesson-ref"
+            >📖 Review in lesson: Section 10 (Building a new dictionary while
+            looping)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q8 -->
+  <article class="py-313-question-card">
+    <div class="py-313-q-top">
+      <span class="py-313-q-badge">Question 08</span
+      ><span class="py-313-q-topic">Keep the good ones</span>
+    </div>
+    <p class="py-313-q-prompt">
+      Using the same <code>scores</code> dictionary, build a new dictionary
+      called <code>passed</code> that holds <strong>only the pairs</strong> with
+      a score of <strong>70 or more</strong>. Print it.
+    </p>
+    <div class="py-313-expected-box">
+      <span class="py-313-expected-label">Expected Output</span
+      ><span class="py-313-expected-output">{'Ana': 80, 'Ben': 95}</span>
+    </div>
+    <div class="py-313-help-actions">
+      <details class="py-313-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-313-drawer-content">
+          Same idea as the previous question, but add an <code>if</code> before
+          you put the pair in the new dictionary.
+        </div>
+      </details>
+      <details class="py-313-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-313-drawer-content">
+          <pre>
+scores = {"Ana": 80, "Ben": 95, "Cara": 65}
+passed = {}
+for name, score in scores.items():
+    if score &gt;= 70:
+        passed[name] = score
+print(passed)</pre
+          >
+          <p>
+            Only the pairs that pass the test are added to <code>passed</code>.
+            Cara’s pair is left out.
+          </p>
+          <span class="py-313-lesson-ref"
+            >📖 Review in lesson: Section 10 (Building a new dictionary while
+            looping)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q9 -->
+  <article class="py-313-question-card">
+    <div class="py-313-q-top">
+      <span class="py-313-q-badge">Question 09</span
+      ><span class="py-313-q-topic">The best score, by hand</span>
+    </div>
+    <p class="py-313-q-prompt">
+      Using the same <code>scores</code> dictionary, find the
+      <strong>highest score</strong> and <strong>who got it</strong> using a
+      loop (do not use <code>max()</code>). Print the name and the score on one
+      line, like <code>Ben 95</code>.
+    </p>
+    <div class="py-313-expected-box">
+      <span class="py-313-expected-label">Expected Output</span
+      ><span class="py-313-expected-output">Ben 95</span>
+    </div>
+    <div class="py-313-help-actions">
+      <details class="py-313-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-313-drawer-content">
+          Remember the best name and score <strong>so far</strong> in two
+          variables. Start from the <strong>first pair</strong>, and replace
+          both whenever a score beats the best.
+        </div>
+      </details>
+      <details class="py-313-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-313-drawer-content">
+          <pre>
+scores = {"Ana": 80, "Ben": 95, "Cara": 65}
+best_name = list(scores)[0]
+best_score = scores[best_name]
+for name, score in scores.items():
+    if score &gt; best_score:
+        best_name = name
+        best_score = score
+print(best_name, best_score)</pre
+          >
+          <p>
+            <code>list(scores)[0]</code> is the first key. Every time a bigger
+            score appears, both variables are updated, so they always belong
+            together.
+          </p>
+          <span class="py-313-lesson-ref"
+            >📖 Review in lesson: Section 9 (Adding up, counting and finding the
+            best)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q10 -->
+  <article class="py-313-question-card">
+    <div class="py-313-q-top">
+      <span class="py-313-q-badge">Question 10</span
+      ><span class="py-313-q-topic">Highest to lowest</span>
+    </div>
+    <p class="py-313-q-prompt">
+      Using the same <code>scores</code> dictionary, print the names from the
+      <strong>highest score to the lowest</strong>, each on its own line.
+    </p>
+    <div class="py-313-expected-box">
+      <span class="py-313-expected-label">Expected Output</span
+      ><span class="py-313-expected-output">Ben<br />Ana<br />Cara</span>
+    </div>
+    <div class="py-313-help-actions">
+      <details class="py-313-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-313-drawer-content">
+          Sort the <strong>keys</strong> by their <strong>values</strong>. The
+          trick is <code>key=scores.get</code>, and you also need
+          <code>reverse=True</code> for biggest first.
+        </div>
+      </details>
+      <details class="py-313-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-313-drawer-content">
+          <pre>
+scores = {"Ana": 80, "Ben": 95, "Cara": 65}
+for name in sorted(scores, key=scores.get, reverse=True):
+    print(name)</pre
+          >
+          <p>
+            <code>key=scores.get</code> makes <code>sorted</code> compare the
+            scores instead of the names, and <code>reverse=True</code> puts the
+            biggest first.
+          </p>
+          <span class="py-313-lesson-ref"
+            >📖 Review in lesson: Section 7 (Order, sorting and numbering)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q11 -->
+  <article class="py-313-question-card">
+    <div class="py-313-q-top">
+      <span class="py-313-q-badge">Question 11</span
+      ><span class="py-313-q-topic">Forgot items()</span>
+    </div>
+    <div class="py-313-q-prompt">
+      This code stops with a <code>ValueError</code>. It should print each name
+      and score on its own line. Fix it by adding <strong>one thing</strong>.
+      <pre class="py-313-prompt-code">
+scores = {"Ana": 80, "Ben": 95, "Cara": 65}
+for name, score in scores:
+    print(name, score)</pre
+      >
+    </div>
+    <div class="py-313-expected-box">
+      <span class="py-313-expected-label">Expected Output</span
+      ><span class="py-313-expected-output"
+        >Ana 80<br />Ben 95<br />Cara 65</span
+      >
+    </div>
+    <div class="py-313-help-actions">
+      <details class="py-313-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-313-drawer-content">
+          Looping over a dictionary only gives the <strong>keys</strong>, so
+          Python can’t split a name into two variables. Which method hands out
+          pairs?
+        </div>
+      </details>
+      <details class="py-313-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-313-drawer-content">
+          <pre>
+scores = {"Ana": 80, "Ben": 95, "Cara": 65}
+for name, score in scores.items():
+    print(name, score)</pre
+          >
+          <p>
+            Adding <code>.items()</code> makes each round hand out a (key,
+            value) pair, which the two loop variables can catch.
+          </p>
+          <span class="py-313-lesson-ref"
+            >📖 Review in lesson: Section 17 (Common mistakes) &amp; Section 4
+            (items())</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q12 -->
+  <article class="py-313-question-card">
+    <div class="py-313-q-top">
+      <span class="py-313-q-badge">Question 12</span
+      ><span class="py-313-q-topic">Removing while looping</span>
+    </div>
+    <div class="py-313-q-prompt">
+      This code should remove everyone with a score
+      <strong>below 70</strong> and then print
+      <code>{'Ana': 80, 'Ben': 95}</code>. But it stops with a
+      <code>RuntimeError</code>. Fix it by changing
+      <strong>only the line with the <code>for</code></strong
+      >.
+      <pre class="py-313-prompt-code">
+scores = {"Ana": 80, "Ben": 95, "Cara": 65}
+for name in scores:
+    if scores[name] &lt; 70:
+        del scores[name]
+print(scores)</pre
+      >
+    </div>
+    <div class="py-313-expected-box">
+      <span class="py-313-expected-label">Expected Output</span
+      ><span class="py-313-expected-output">{'Ana': 80, 'Ben': 95}</span>
+    </div>
+    <div class="py-313-help-actions">
+      <details class="py-313-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-313-drawer-content">
+          You can’t add or remove pairs from the dictionary your loop is walking
+          through. What could the loop walk through instead, that doesn’t
+          change?
+        </div>
+      </details>
+      <details class="py-313-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-313-drawer-content">
+          <pre>
+scores = {"Ana": 80, "Ben": 95, "Cara": 65}
+for name in list(scores):
+    if scores[name] &lt; 70:
+        del scores[name]
+print(scores)</pre
+          >
+          <p>
+            <code>list(scores)</code> is a <strong>copy</strong> of the keys.
+            The loop walks through the copy, while the deletions happen on the
+            real dictionary.
+          </p>
+          <span class="py-313-lesson-ref"
+            >📖 Review in lesson: Section 11 (Changing the dictionary you are
+            looping over)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q13 -->
+  <article class="py-313-question-card">
+    <div class="py-313-q-top">
+      <span class="py-313-q-badge">Question 13</span
+      ><span class="py-313-q-topic">Count the letters</span>
+    </div>
+    <p class="py-313-q-prompt">
+      Create a dictionary called <code>counts</code> that holds
+      <strong>how many times each letter appears</strong> in the word
+      <code>"mississippi"</code>. Print it.
+    </p>
+    <div class="py-313-expected-box">
+      <span class="py-313-expected-label">Expected Output</span
+      ><span class="py-313-expected-output"
+        >{'m': 1, 'i': 4, 's': 4, 'p': 2}</span
+      >
+    </div>
+    <div class="py-313-help-actions">
+      <details class="py-313-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-313-drawer-content">
+          Loop over the <strong>letters of the word</strong>. For each letter,
+          add 1 to its count. The first time a letter is seen it isn’t in the
+          dictionary yet, so use <code>get(letter, 0)</code>.
+        </div>
+      </details>
+      <details class="py-313-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-313-drawer-content">
+          <pre>
+counts = {}
+for letter in "mississippi":
+    counts[letter] = counts.get(letter, 0) + 1
+print(counts)</pre
+          >
+          <p>
+            <code>counts.get(letter, 0)</code> gives 0 for a new letter, so
+            adding 1 starts its count at 1. Each later appearance adds another
+            1.
+          </p>
+          <span class="py-313-lesson-ref"
+            >📖 Review in lesson: Section 12 (Counting things: a dictionary as a
+            tally)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q14 -->
+  <article class="py-313-question-card">
+    <div class="py-313-q-top">
+      <span class="py-313-q-badge">Question 14</span
+      ><span class="py-313-q-topic">Pass and fail groups</span>
+    </div>
+    <p class="py-313-q-prompt">
+      Create
+      <code
+        >scores = {"Ana": 80, "Ben": 95, "Cara": 65, "Dan": 50, "Eve": 70}</code
+      >. Sort the names into two lists inside a dictionary called
+      <code>result</code>, with the keys <code>"pass"</code> (70 or more) and
+      <code>"fail"</code>. Print the pass list on the first line and the fail
+      list on the second line.
+    </p>
+    <div class="py-313-expected-box">
+      <span class="py-313-expected-label">Expected Output</span
+      ><span class="py-313-expected-output"
+        >['Ana', 'Ben', 'Eve']<br />['Cara', 'Dan']</span
+      >
+    </div>
+    <div class="py-313-help-actions">
+      <details class="py-313-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-313-drawer-content">
+          Make the dictionary with <strong>two empty lists</strong> before the
+          loop. Inside the loop, use an <code>if / else</code> and
+          <code>append</code> the name to the matching list.
+        </div>
+      </details>
+      <details class="py-313-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-313-drawer-content">
+          <pre>
+scores = {"Ana": 80, "Ben": 95, "Cara": 65, "Dan": 50, "Eve": 70}
+result = {"pass": [], "fail": []}
+for name, score in scores.items():
+    if score &gt;= 70:
+        result["pass"].append(name)
+    else:
+        result["fail"].append(name)
+print(result["pass"])
+print(result["fail"])</pre
+          >
+          <p>
+            Eve scores exactly 70, which is <em>not</em> below 70, so she
+            passes. Every name goes into exactly one of the two lists.
+          </p>
+          <span class="py-313-lesson-ref"
+            >📖 Review in lesson: Section 13 (Grouping into lists)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+  <!-- Q15 -->
+  <article class="py-313-question-card">
+    <div class="py-313-q-top">
+      <span class="py-313-q-badge">Question 15</span
+      ><span class="py-313-q-topic">The class report</span>
+    </div>
+    <p class="py-313-q-prompt">
+      Create
+      <code>marks = {"Ana": [80, 90], "Ben": [60, 90, 75], "Cara": [100]}</code
+      >. In <strong>one loop</strong>, work out each person’s
+      <strong>average</strong>, store it in a new dictionary called
+      <code>averages</code>, and print the name and average on one line. After
+      the loop, print <code>Best:</code> followed by the name with the highest
+      average.
+    </p>
+    <div class="py-313-expected-box">
+      <span class="py-313-expected-label">Expected Output</span
+      ><span class="py-313-expected-output"
+        >Ana 85.0<br />Ben 75.0<br />Cara 100.0<br />Best: Cara</span
+      >
+    </div>
+    <div class="py-313-help-actions">
+      <details class="py-313-clue-box">
+        <summary>💡 Step 1: Need a clue?</summary>
+        <div class="py-313-drawer-content">
+          Each value is a <strong>list</strong>, so <code>sum()</code> and
+          <code>len()</code> work on it. Fill <code>averages</code> inside the
+          loop. For the best name, use the
+          <code>max(..., key=....get)</code> trick on <code>averages</code>.
+        </div>
+      </details>
+      <details class="py-313-answer-box">
+        <summary>✅ Step 2: Still stuck? Show answer &amp; explanation</summary>
+        <div class="py-313-drawer-content">
+          <pre>
+marks = {"Ana": [80, 90], "Ben": [60, 90, 75], "Cara": [100]}
+averages = {}
+for name, results in marks.items():
+    averages[name] = sum(results) / len(results)
+    print(name, averages[name])
+print("Best:", max(averages, key=averages.get))</pre
+          >
+          <p>
+            The loop builds a new dictionary and prints at the same time. After
+            the loop, <code>max(averages, key=averages.get)</code> returns the
+            key with the biggest value.
+          </p>
+          <span class="py-313-lesson-ref"
+            >📖 Review in lesson: Sections 9, 10 &amp; 15 (totals and best, a
+            new dictionary, nested values)</span
+          >
+        </div>
+      </details>
+    </div>
+  </article>
+</main>
